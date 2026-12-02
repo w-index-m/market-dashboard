@@ -7333,7 +7333,109 @@
     "usdjpy": "down"
    },
    "scenario": "160円接近で介入警戒が強まり円高。米株は反発も日本株は円高で下落、米金利は高値から低下。"
+  },
+  {
+   "id": "2026-12-02-groq",
+   "date": "2026-12-02",
+   "model": "Groq (openai/gpt-oss-20b)",
+   "snapshot": {
+    "sp500": {
+     "value": 7420.15,
+     "chg20_pct": -1.97,
+     "date": "2026-12-02"
+    },
+    "nikkei": {
+     "value": 60355.852,
+     "chg20_pct": -4.64,
+     "date": "2026-12-01"
+    },
+    "tnx": {
+     "value": 5.068,
+     "chg20_pct": 2.34,
+     "date": "2026-12-02"
+    },
+    "usdjpy": {
+     "value": 160.81,
+     "chg20_pct": 1.48,
+     "date": "2026-12-02"
+    }
+   },
+   "calls": {
+    "sp500": "up",
+    "nikkei": "down",
+    "tnx": "up",
+    "usdjpy": "down"
+   },
+   "scenario": "米国金利上昇と日銀金融緩和継続で円安圧力が弱まり、米国株は利回り上昇でリスク資産が回復。"
+  },
+  {
+   "id": "2026-12-02-mistral",
+   "date": "2026-12-02",
+   "model": "Mistral (open-mistral-nemo)",
+   "snapshot": {
+    "sp500": {
+     "value": 7420.15,
+     "chg20_pct": -1.97,
+     "date": "2026-12-02"
+    },
+    "nikkei": {
+     "value": 60355.852,
+     "chg20_pct": -4.64,
+     "date": "2026-12-01"
+    },
+    "tnx": {
+     "value": 5.068,
+     "chg20_pct": 2.34,
+     "date": "2026-12-02"
+    },
+    "usdjpy": {
+     "value": 160.81,
+     "chg20_pct": 1.48,
+     "date": "2026-12-02"
+    }
+   },
+   "calls": {
+    "sp500": "up",
+    "nikkei": "up",
+    "tnx": "down",
+    "usdjpy": "up"
+   },
+   "scenario": "米利下げ期待強まり（Fedのテーパリング懸念）で長期金利低下、リスク資産回復。日米金利差縮小で円安が継続。日経は企業業績改善と米景気回復で上昇。"
+  },
+  {
+   "id": "2026-12-02-openrouter",
+   "date": "2026-12-02",
+   "model": "OpenRouter (recursive/flint-v1.0:free)",
+   "snapshot": {
+    "sp500": {
+     "value": 7420.15,
+     "chg20_pct": -1.97,
+     "date": "2026-12-02"
+    },
+    "nikkei": {
+     "value": 60355.852,
+     "chg20_pct": -4.64,
+     "date": "2026-12-01"
+    },
+    "tnx": {
+     "value": 5.068,
+     "chg20_pct": 2.34,
+     "date": "2026-12-02"
+    },
+    "usdjpy": {
+     "value": 160.81,
+     "chg20_pct": 1.48,
+     "date": "2026-12-02"
+    }
+   },
+   "calls": {
+    "sp500": "down",
+    "nikkei": "down",
+    "tnx": "up",
+    "usdjpy": "down"
+   },
+   "scenario": "米国景気軟着でリスク資産は下落、日経も弱含み、金利は高止まり、円は一時高値"
   }
  ],
- "updated_at": "2026-12-01T11:08:33Z"
+ "updated_at": "2026-12-02T17:47:17Z"
 }
