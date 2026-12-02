@@ -154,17 +154,42 @@
    "title": "425 Lumentum Holdings Inc.  (LITE)  (CIK 0001633978)",
    "url": "https://www.sec.gov/Archives/edgar/data/1633978/000119312526476165/",
    "date": "2026-11-24"
+  },
+  "0001193125-26-483918": {
+   "title": "425 Lumentum Holdings Inc.  (LITE)  (CIK 0001633978)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1633978/000119312526483918/",
+   "date": "2026-12-01"
+  },
+  "0001104659-26-133342": {
+   "title": "425 Lumentum Holdings Inc.  (LITE)  (CIK 0001633978), Marvell Technology, Inc.  (CIK 0001835632)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926133342/",
+   "date": "2026-12-01"
+  },
+  "0001104659-26-133358": {
+   "title": "S-4 Marvell Technology, Inc.  (MRVL)  (CIK 0001835632)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1835632/000110465926133358/",
+   "date": "2026-12-01"
+  },
+  "0001104659-26-133394": {
+   "title": "425 Marvell Technology, Inc.  (MRVL)  (CIK 0001835632)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1835632/000110465926133394/",
+   "date": "2026-12-01"
+  },
+  "0001104659-26-133339": {
+   "title": "8-K Marvell Technology, Inc.  (MRVL)  (CIK 0001835632)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1835632/000110465926133339/",
+   "date": "2026-12-01"
   }
  },
  "log": [],
  "initialized": true,
- "last_check": "2026-11-27T08:37:22Z",
+ "last_check": "2026-12-02T02:35:53Z",
  "diag": [
   "fts:Anthropic:200:19",
   "atom:Anthropic:S-1:200:0",
   "atom:Anthropic:S-1/A:200:0",
   "atom:Anthropic:424B4:200:0",
-  "fts:Lumentum:200:27",
-  "fts:Marvell:200:20"
+  "fts:Lumentum:200:29",
+  "fts:Marvell:200:31"
  ]
 }
