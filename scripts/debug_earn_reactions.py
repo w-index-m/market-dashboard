@@ -1,5 +1,4 @@
 """決算後の値動きの計算を、app.pyの関数そのもので、代表銘柄に対して試す。"""
-import logging
 import pandas as pd
 import yfinance as yf
 

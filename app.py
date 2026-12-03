@@ -169,9 +169,9 @@ _SEO_META = """
 <meta name="google-site-verification" content="Q8ES9p_0ajIKz1P0jSWTLC1lYGoke5raHQUyTJTaU0M" />
 
 <meta name="description"
-  content="Market Dashboard — 日米株式・為替・コモディティのリアルタイム価格、AI Sentiment Index (Claude Edition)、Fear&Greed Index、NAAIM Exposure Index、日経平均予測スコアを一画面で確認できる無料マーケット情報ツール。">
+  content="Market Dashboard — 日米株式・為替・コモディティのリアルタイム価格、AI Sentiment Index (Claude Edition)、Fear&Greed Index、日経平均予測スコアを一画面で確認できる無料マーケット情報ツール。">
 <meta name="keywords"
-  content="Market Dashboard, 株価, リアルタイム, Fear Greed Index, センチメント, AI Sentiment Index, Claude, 日経平均, S&P500, VIX, NAAIM, 為替, 投資, 市場分析">
+  content="Market Dashboard, 株価, リアルタイム, Fear Greed Index, センチメント, AI Sentiment Index, Claude, 日経平均, S&P500, VIX, 為替, 投資, 市場分析">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Market Dashboard">
 <meta name="theme-color" content="#1f77b4">
@@ -179,7 +179,7 @@ _SEO_META = """
 <!-- OGP (Open Graph) -->
 <meta property="og:type"        content="website">
 <meta property="og:title"       content="Market Dashboard | リアルタイム株価・AIセンチメント・Fear&Greed">
-<meta property="og:description" content="日米株式・為替・コモディティのリアルタイム価格と AI Sentiment Index (Claude Edition) を一画面で。Fear&Greed Index・NAAIM・日経予測スコアも収録。">
+<meta property="og:description" content="日米株式・為替・コモディティのリアルタイム価格と AI Sentiment Index (Claude Edition) を一画面で。Fear&Greed Index・日経予測スコアも収録。">
 <meta property="og:image"       content="https://market-dashboard.streamlit.app/app/static/og_image.png">
 <meta property="og:url"         content="https://market-dashboard.streamlit.app/">
 <meta property="og:site_name"   content="Market Dashboard">
@@ -258,7 +258,7 @@ def inject_seo_meta():
 
             // その他メタタグを親フレームheadに注入
             var metas = [
-                ['description', 'Market Dashboard — 日米株式・為替・コモディティのリアルタイム価格、AI Sentiment Index (Claude Edition)、Fear&Greed Index、NAAIM Exposure Index'],
+                ['description', 'Market Dashboard — 日米株式・為替・コモディティのリアルタイム価格、AI Sentiment Index (Claude Edition)、Fear&Greed Index'],
                 ['robots', 'index, follow'],
             ];
             metas.forEach(function(pair) {
@@ -1457,7 +1457,7 @@ def compute_ai_consensus_stance(date_str: str) -> dict:
     _prompt = f"""市場データを分析し投資スタンスをJSONのみで回答（日本語・余分なテキスト不要）。
 
 Fear&Greed: {_fg_sc:.0f} ({_fg_lbl})
-VIX: {_vix:.1f}  NAAIM: {_naaim:.0f}%
+VIX: {_vix:.1f}
 クラッシュリスク: {_crash_sc}/10 ({_crash_lbl})
 日経225予測: {_nk_pred}  米国市場予測: {_us_pred}
 RRG先行セクター: {_leading}
@@ -6370,7 +6370,7 @@ _MARKS_PRINCIPLES = """
 2. 価格と価値の関係は、渡された数字（予想PER・成長率など）だけで判断し、数字が無い銘柄の割高・割安を断定しない。利益が景気で大きく振れる銘柄は、PERが低い時は利益のピーク、高い時は谷の可能性があるため、PERだけで判断しない。
 3. 誤りの許容範囲（安全域）を重視する。想定が外れても耐えられる価格・財務・分散になっているかを評価する。
 ■ 市場と心理
-4. 予測より「今、サイクルのどの位置にいるか」を把握する。渡された市場指標（Fear&Greed・NAAIM・VIX・クラッシュリスク等）から現在地を一言で述べ、過熱側なら守り、悲観側なら攻めに調整する。ただし天井や底は当てられないので、急ぎすぎず、待つ忍耐も選択肢に入れる。
+4. 予測より「今、サイクルのどの位置にいるか」を把握する。渡された市場指標（Fear&Greed・VIX・クラッシュリスク等）から現在地を一言で述べ、過熱側なら守り、悲観側なら攻めに調整する。ただし天井や底は当てられないので、急ぎすぎず、待つ忍耐も選択肢に入れる。
 5. 「絶対に損しない」「今回は違う」「まだ上がる」「周りに遅れる」は過熱や心理的圧力のサイン。強気の理屈にも真理の種はあるが、新しい理屈ほど懐疑心を持ち、理屈の正しさと価格の妥当さを分けて評価する。
 6. 資金が余って競い合っている局面（買いが集中、リスク軽視）のテーマは、価格がつり上がり誤りの許容範囲が狭い。より慎重に評価する。
 ■ リスクと分散
@@ -6889,7 +6889,7 @@ def render_model_validation_report():
         "2. **金融政策**：FF金利・10年債・イールドカーブの形（長期金利主導か短期金利主導か）・テイラールール\n"
         "3. **割高度**：株式益回りと債券の比較、シラーPER\n"
         "4. **信用**：ハイイールド債と投資適格債の差（企業の資金繰り不安）\n"
-        "5. **需給・心理**：VIX、Fear & Greed、NAAIM、セクターローテーション\n"
+        "5. **需給・心理**：VIX、Fear & Greed、セクターローテーション\n"
         "6. **為替**（円で投資する場合）：ドル円と日米金利差。金利差が縮むと円高・円キャリー巻き戻しのリスク\n\n"
         "外資系の運用会社などは、これに加えて**需給**（CTAやオプションのヘッジによる機械的な売買）、"
         "**流動性**（中央銀行の資産規模・国債の発行量）、**株と債券の相関**を重視し、"
@@ -8374,377 +8374,6 @@ def compute_composite_sentiment() -> Dict[str, Any]:
     except Exception as e:
         logger.error(f"compute_composite_sentiment error: {e}")
         return {"ok": False, "reason": str(e)[:200]}
-
-# ===========================
-# NAAIM Exposure Index
-# ===========================
-@st.cache_data(ttl=3600 * 6, show_spinner=False)
-def fetch_naaim_data() -> pd.DataFrame:
-    """
-    NAAIM Exposure Index 取得。全体を30秒でハードタイムアウト。
-    NAAIMサーベイは毎週水曜更新のみなので、TTL_DAILY（1h）でスクレイピングし
-    続けるのはデータの更新頻度に対して過剰。6hに緩めて負荷を減らす。
-    手法1: 公式ページHTMLからXLSXリンクを動的抽出
-    手法2: HTMLテーブルをBeautifulSoupで解析
-    """
-    import re as _re
-    from io import BytesIO
-
-    HARD_TIMEOUT = 8   # 秒（この時間を超えたら諦める）
-    _deadline = time.time() + HARD_TIMEOUT
-
-    def _over():
-        return time.time() > _deadline
-
-    HEADERS = {
-        "User-Agent": (
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-            "AppleWebKit/537.36 (KHTML, like Gecko) "
-            "Chrome/124.0.0.0 Safari/537.36"
-        ),
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    }
-
-    def _parse_xlsx(content_bytes: bytes) -> pd.DataFrame:
-        df = pd.read_excel(BytesIO(content_bytes), engine="openpyxl")
-        df.columns = [str(c).strip() for c in df.columns]
-        date_col = next(
-            (c for c in df.columns if any(k in c.lower() for k in ["date", "week", "ending"])), None
-        )
-        if date_col:
-            df = df.rename(columns={date_col: "Date"})
-            df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
-            df = df.dropna(subset=["Date"]).sort_values("Date")
-        num_col = next(
-            (c for c in df.columns if any(k in c.lower() for k in ["number", "mean", "average", "naaim", "exposure"])), None
-        )
-        if num_col:
-            df = df.rename(columns={num_col: "NAAIM"})
-        elif len(df.columns) >= 2:
-            df = df.rename(columns={df.columns[1]: "NAAIM"})
-        if "NAAIM" not in df.columns or "Date" not in df.columns:
-            return pd.DataFrame()
-        df["NAAIM"] = pd.to_numeric(df["NAAIM"], errors="coerce")
-        df = df.dropna(subset=["NAAIM"])
-        return df[["Date", "NAAIM"]].tail(156) if not df.empty else pd.DataFrame()
-
-    # ── 手法1: 公式ページからXLSXリンクを動的抽出 ──────────
-    if not _over():
-        try:
-            remaining = max(2, int(_deadline - time.time()))
-            page_url = "https://naaim.org/programs/naaim-exposure-index/"
-            r = requests.get(page_url, headers=HEADERS, timeout=min(6, remaining))
-            if r.status_code == 200:
-                patterns = [
-                    r'https://naaim\.org/wp-content/uploads/[^\s"\'<>]+\.xlsx',
-                    r'https://naaim\.org/wp-content/uploads/[^\s"\'<>]+\.xls',
-                    r'"(https://[^"]+naaim[^"]+\.xlsx)"',
-                ]
-                xlsx_url = None
-                for pat in patterns:
-                    m = _re.search(pat, r.text, _re.IGNORECASE)
-                    if m:
-                        xlsx_url = m.group(1) if m.lastindex else m.group(0)
-                        break
-                if xlsx_url and not _over():
-                    remaining2 = max(4, int(_deadline - time.time()))
-                    r2 = requests.get(xlsx_url, headers=HEADERS, timeout=min(6, remaining2))
-                    if r2.status_code == 200:
-                        df = _parse_xlsx(r2.content)
-                        if not df.empty:
-                            logger.info(f"[NAAIM] 手法1 成功: {len(df)}件")
-                            return df
-        except Exception as e:
-            logger.warning(f"[NAAIM] 手法1 失敗: {e}")
-
-    # ── 手法2: HTMLテーブルをスクレイピング ──────────────────
-    if not _over():
-        try:
-            remaining = max(2, int(_deadline - time.time()))
-            page_url = "https://naaim.org/programs/naaim-exposure-index/"
-            r = requests.get(page_url, headers=HEADERS, timeout=min(6, remaining))
-            if r.status_code == 200:
-                soup = BeautifulSoup(r.text, "html.parser")
-                for tbl in soup.find_all("table"):
-                    if _over():
-                        break
-                    try:
-                        df = pd.read_html(str(tbl))[0]
-                        df.columns = [str(c).strip() for c in df.columns]
-                        date_col = next((c for c in df.columns if any(k in str(c).lower() for k in ["date", "week"])), None)
-                        num_col  = next((c for c in df.columns if any(k in str(c).lower() for k in ["number", "naaim", "exposure", "mean"])), None)
-                        if date_col and num_col:
-                            df = df.rename(columns={date_col: "Date", num_col: "NAAIM"})
-                            df["Date"]  = pd.to_datetime(df["Date"],  errors="coerce")
-                            df["NAAIM"] = pd.to_numeric(df["NAAIM"], errors="coerce")
-                            df = df.dropna(subset=["Date", "NAAIM"]).sort_values("Date")
-                            if len(df) >= 5:
-                                logger.info(f"[NAAIM] 手法2 成功: {len(df)}件")
-                                return df[["Date", "NAAIM"]].tail(156)
-                    except Exception:
-                        continue
-        except Exception as e:
-            logger.warning(f"[NAAIM] 手法2 失敗: {e}")
-
-    logger.error("[NAAIM] 全手法で取得失敗 or タイムアウト")
-    return pd.DataFrame()
-
-
-def render_naaim_section():
-    """NAAIM Exposure Index セクション描画（並行取得・遅延表示対応）"""
-    st.subheader(t("📡 NAAIM Exposure Index（機関投資家エクスポージャー）",
-                   "📡 NAAIM Exposure Index (Institutional Positioning)"))
-    st.caption(t(
-        "全米アクティブ投資マネージャー協会（NAAIM）が毎週水曜公表。"
-        "プロの運用者が実際にどれだけ米株ロングを持っているかを示す逆張り指標。"
-        "高値圏（>80）は過熱・天井警戒、低値圏（<30）は恐怖・底値候補。",
-        "Published weekly by NAAIM (National Association of Active Investment Managers). "
-        "Shows how much net long exposure professional managers carry — a contrarian indicator. "
-        ">80: overheated / top risk; <30: fear / potential bottom.",
-    ))
-
-    # ─────────────────────────────────────────────────────────
-    # セッションキャッシュ方式（rerunループなし）:
-    #   初回: スレッドで最大10秒バックグラウンド取得。完了したら描画。
-    #   2回目以降: session_stateから即描画（待機ゼロ）。
-    # ─────────────────────────────────────────────────────────
-    import threading as _threading
-
-    _cache_key  = "_naaim_df_cache"
-    _status_key = "_naaim_status"   # None | "fetching" | "done" | "error"
-
-    status = st.session_state.get(_status_key)
-
-    if status in ("done", "error"):
-        # キャッシュから即取得（待機なし）
-        _cached = st.session_state.get(_cache_key)
-        df_naaim = _cached if isinstance(_cached, pd.DataFrame) else pd.DataFrame()
-
-    else:
-        # 未取得 or fetching → スレッドで取得して最大10秒待つ（1回限り、rerunなし）
-        _result = {"df": None, "done": False}
-
-        def _bg_fetch():
-            try:
-                _result["df"] = fetch_naaim_data()
-            except Exception as _e:
-                logger.error(f"[NAAIM] thread error: {_e}")
-                _result["df"] = pd.DataFrame()
-            finally:
-                _result["done"] = True
-
-        _t = _threading.Thread(target=_bg_fetch, daemon=True)
-        _t.start()
-
-        with st.spinner("NAAIM データを取得中...（最大10秒）"):
-            _t.join(timeout=9)   # 最大10秒で強制打ち切り
-
-        df_naaim = _result["df"] if _result["df"] is not None else pd.DataFrame()
-
-        # セッションキャッシュに保存（次回は即表示）
-        st.session_state[_cache_key]  = df_naaim
-        st.session_state[_status_key] = "done" if not df_naaim.empty else "error"
-
-    if df_naaim.empty:
-        st.warning(
-            "⚠️ NAAIMデータを取得できませんでした\n\n"
-            "原因: NAAIM公式サイトのXLSXリンク構造変更・ネットワークタイムアウトなど。"
-            "しばらく待ってから再読み込みしてください。"
-        )
-        st.markdown(
-            '<a href="https://naaim.org/programs/naaim-exposure-index/" '
-            'target="_blank" style="font-size:13px;">📎 NAAIM公式ページで確認する</a>',
-            unsafe_allow_html=True,
-        )
-        return
-
-    # 最新値・前週比
-    latest  = float(df_naaim["NAAIM"].iloc[-1])
-    prev    = float(df_naaim["NAAIM"].iloc[-2]) if len(df_naaim) >= 2 else None
-    q4_avg  = float(df_naaim["NAAIM"].tail(13).mean())  # 直近13週≒1四半期
-    latest_date = df_naaim["Date"].iloc[-1].strftime("%Y-%m-%d")
-
-    # 判定ロジック（詳細版）
-    if latest >= 90:
-        level_label  = "🔴 極度の強気（バブル警戒）"
-        level_color  = "#b71c1c"
-        level_detail = (
-            "**90以上：機関投資家がほぼフルポジション。**\n\n"
-            "歴史的にこの水準はバブル的な過熱を示すことが多く、"
-            "短期的な天井・急落リスクが非常に高い状態です。\n"
-            "逆張り売り・利益確定のタイミングとして警戒が必要です。\n"
-            "過去に90超から急落した例：2018年1月（VIXショック直前）、2021年末（インフレ懸念前）。"
-        )
-    elif latest >= 80:
-        level_label  = "🟠 過熱（強気過多・天井警戒）"
-        level_color  = "#d1242f"
-        level_detail = (
-            "**80〜90：強気相場の終盤サイン。**\n\n"
-            "アクティブマネージャーの多くが高いロングポジションを保有しており、"
-            "新規の買い手が少なくなりつつある状態です。\n"
-            "相場の上値が重くなりやすく、何らかのネガティブ材料で"
-            "急速に調整が入りやすいフェーズです。\n"
-            "慎重にポジション管理し、利益確定を検討する水準です。"
-        )
-    elif latest >= 60:
-        level_label  = "🟡 やや強気（中立上限）"
-        level_color  = "#f57c00"
-        level_detail = (
-            "**60〜80：強気優勢だが過熱ではない。**\n\n"
-            "機関投資家は積極的にロングを積んでいますが、まだ過熱域ではありません。\n"
-            "トレンド継続中であれば押し目買いが機能しやすい水準です。\n"
-            "ただし80に近づくにつれて慎重さを増すのが合理的です。"
-        )
-    elif latest >= 40:
-        level_label  = "⚪ 中立"
-        level_color  = "#888888"
-        level_detail = (
-            "**40〜60：中立域。強気でも弱気でもない。**\n\n"
-            "機関投資家がほぼ等分にロング・リスクオフ姿勢を持っており、"
-            "相場の方向感が定まっていない状態です。\n"
-            "レンジ相場になりやすく、方向性が出るまで待ちの姿勢が有効です。\n"
-            "50近辺は歴史的な中央値であり、通常の市場環境を示します。"
-        )
-    elif latest >= 25:
-        level_label  = "🟢 弱気（慎重・リスクオフ）"
-        level_color  = "#2e7d32"
-        level_detail = (
-            "**25〜40：機関投資家が慎重姿勢に転換。弱気相場入りの傾向。**\n\n"
-            "アクティブマネージャーの多くがロングポジションを減らし、"
-            "現金比率を高めている状態です。\n"
-            "この水準は弱気相場（ベア相場）の初期〜中盤に多く見られます。\n"
-            "逆張り投資家にとっては「仕込み始め」の検討エリアですが、"
-            "さらに下落する可能性もあるため、分割買いが有効です。\n"
-            "現在値 **{:.1f}** は過去のベア相場（2022年・2020年3月等）でも見られた水準です。".format(latest)
-        )
-    elif latest >= 10:
-        level_label  = "🟢 強い弱気（パニック・底値候補）"
-        level_color  = "#1565c0"
-        level_detail = (
-            "**10〜25：パニック的な売り・強烈な弱気相場。**\n\n"
-            "機関投資家が大幅にポジションを削減しており、恐怖感が市場を支配しています。\n"
-            "歴史的に見ると、この水準は**相場の底値圏に近い**ことが多く、"
-            "逆張りの買い場として機能しやすいです。\n"
-            "ただし経済環境が悪化している場合はさらに下落することもあり、"
-            "マクロ環境（景気後退の有無）と合わせて判断が必要です。\n"
-            "過去の例：2022年9〜10月（FRB利上げ急加速時）、2020年3月（コロナショック）。"
-        )
-    else:
-        level_label  = "🔵 極度の恐怖（歴史的底値圏）"
-        level_color  = "#0d47a1"
-        level_detail = (
-            "**10以下：歴史的に極めてまれな恐怖水準。**\n\n"
-            "機関投資家がほぼポジションをゼロもしくはショートに転換しており、"
-            "市場全体がパニック状態に近いです。\n"
-            "過去のデータではこの水準から**数ヶ月以内に大幅反発**することが多く、"
-            "長期投資家にとっては歴史的な買い場になる可能性が高いです。\n"
-            "ただし底値を確認するまでは慎重に、分割・積立での参入が推奨されます。\n"
-            "過去の例：2008年リーマンショック直後、2011年欧州債務危機時。"
-        )
-
-    col1, col2, col3, col4 = st.columns(4)
-    col1.metric(
-        f"最新値（{latest_date}）",
-        f"{latest:.2f}",
-        delta=f"{latest - prev:+.2f}" if prev is not None else None,
-        delta_color="normal"
-    )
-    col2.metric("直近13週平均", f"{q4_avg:.2f}")
-    col3.metric("水準判定", level_label)
-    col4.metric("データ件数", f"{len(df_naaim)}週")
-
-    # 水準解説カード
-    border_color = level_color
-    st.markdown(
-        f'<div style="background:#f8f9fa;border-left:5px solid {border_color};'
-        f'border-radius:6px;padding:14px 18px;margin:12px 0;font-size:13px;line-height:1.7;">'
-        f'<strong style="color:{border_color};font-size:14px;">現在の市場環境：{level_label}</strong><br><br>'
-        + level_detail.replace("\n", "<br>") +
-        '</div>',
-        unsafe_allow_html=True,
-    )
-
-    # タブで期間切替
-    tab_1y, tab_2y, tab_all = st.tabs(["1年", "2年", "全期間"])
-
-    def _draw_naaim(plot_df: pd.DataFrame, title: str):
-        if plot_df.empty:
-            st.info("期間内データなし")
-            return
-        fig, ax = plt.subplots(figsize=(12, 4))
-        ax.plot(plot_df["Date"], plot_df["NAAIM"],
-                color="#1565c0", linewidth=2, label="NAAIM Number")
-        # 2週移動平均
-        ma2 = plot_df["NAAIM"].rolling(2).mean()
-        ax.plot(plot_df["Date"], ma2,
-                color="#e91e63", linewidth=1.5, linestyle="--", label="2-Week MA")
-        # ゾーン色分け（固定値）
-        ax.axhspan(80, 130, alpha=0.07, color="#d1242f")
-        ax.axhspan(60, 80, alpha=0.04, color="#f57c00")
-        ax.axhspan(0,  25, alpha=0.07, color="#1a7f37")
-        ax.axhspan(-50, 0, alpha=0.10, color="#1565c0")
-        # 境界線
-        for val, lbl, clr in [(80, "80 過熱", "#d1242f"), (25, "25 弱気", "#2e7d32")]:
-            ax.axhline(val, color=clr, linestyle="--", alpha=0.5, linewidth=1)
-            ax.text(plot_df["Date"].iloc[0], val + 1, lbl,
-                    fontsize=8, color=clr, fontfamily="DejaVu Sans")
-        ax.axhline(50, color="gray", linestyle=":", alpha=0.5)
-        # 最新値アノテーション
-        ax.annotate(
-            f"{float(plot_df['NAAIM'].iloc[-1]):.1f}",
-            xy=(plot_df["Date"].iloc[-1], float(plot_df["NAAIM"].iloc[-1])),
-            xytext=(8, 0), textcoords="offset points",
-            fontsize=11, fontweight="bold",
-            color=level_color, va="center",
-            fontfamily="DejaVu Sans"
-        )
-        ax.set_ylim(-60, 130)
-        ax.set_title(title, fontsize=11)
-        ax.set_ylabel("NAAIM Number")
-        ax.legend(fontsize=9, loc="upper left")
-        ax.grid(True, alpha=0.25)
-        plt.xticks(rotation=45)
-        plt.tight_layout()
-        st.pyplot(fig, clear_figure=True)
-        st.caption(
-            f"最新: {float(plot_df['NAAIM'].iloc[-1]):.2f} | "
-            f"平均: {plot_df['NAAIM'].mean():.2f} | "
-            f"最高: {plot_df['NAAIM'].max():.2f} | "
-            f"最低: {plot_df['NAAIM'].min():.2f}"
-        )
-
-    now = pd.Timestamp.now()
-    with tab_1y:
-        _draw_naaim(
-            df_naaim[df_naaim["Date"] >= now - pd.DateOffset(years=1)],
-            "NAAIM Exposure Index (1 Year)"
-        )
-    with tab_2y:
-        _draw_naaim(
-            df_naaim[df_naaim["Date"] >= now - pd.DateOffset(years=2)],
-            "NAAIM Exposure Index (2 Years)"
-        )
-    with tab_all:
-        _draw_naaim(df_naaim, "NAAIM Exposure Index (All)")
-
-    # 水準早見表
-    with st.expander("📋 NAAIM水準早見表（目安）", expanded=False):
-        st.markdown("""
-| 水準 | 判定 | 意味 | 投資行動の目安 |
-|------|------|------|----------------|
-| **90以上** | 🔴 極度の強気 | バブル的過熱・フルロング | 利確・ヘッジ検討 |
-| **80〜90** | 🟠 過熱 | 天井警戒・買い手枯渇 | 慎重・利確優先 |
-| **60〜80** | 🟡 やや強気 | トレンド継続中 | 押し目買い有効 |
-| **40〜60** | ⚪ 中立 | 方向感なし | 様子見・レンジ想定 |
-| **25〜40** | 🟢 弱気 | ベア相場傾向・慎重 | 分割仕込み検討 |
-| **10〜25** | 🟢 強い弱気 | パニック・底値候補 | 逆張り買い検討 |
-| **10以下** | 🔵 極度の恐怖 | 歴史的底値圏 | 長期買い場の可能性 |
-
-> **注意**: NAAIMはあくまで機関投資家のポジション調査であり、相場予測指標ではありません。
-> 他の指標（VIX・F&G・マクロ環境）と合わせて総合判断してください。
-        """)
-
-
 
 # =====================================================
 # ★ 4指標相関分析 + AIコメント
@@ -33043,14 +32672,7 @@ def _fetch_market_context_for_trading() -> dict:
         return None
 
     def _naaim():
-        try:
-            df = fetch_naaim_data()
-            if df is not None and not df.empty:
-                latest = df.iloc[-1]
-                return {"date": str(latest["Date"])[:10], "exposure": float(latest["NAAIM"])}
-        except Exception:
-            pass
-        return None
+        return None   # NAAIMは公式サイトから安定して取得できないため廃止（2026-12）。値は0として扱い、プロンプトにも出さない
 
     def _sector():
         try:
@@ -34511,7 +34133,7 @@ def _analyze_macro_agent(
         _prompt = f"""市場データを分析し投資スタンスをJSONのみで回答（日本語・余分なテキスト不要）。
 
 Fear&Greed: {fg_score:.0f} ({fg_label})
-VIX: {vix_val:.1f}  NAAIM: {naaim_exp:.0f}%
+VIX: {vix_val:.1f}
 クラッシュリスク: {crash_score}/10 ({crash_label})
 日経225予測: {nk_pred}  米国市場予測: {us_pred}
 RRG先行セクター: {leading_str}
@@ -36342,7 +35964,7 @@ def _generate_investment_portfolio_rec(
             f"⚠️ クラッシュ前兆シグナル検出（{_sig_str}）。"
             f"予算の{_cash_reserve}%（¥{int(budget*_cash_reserve/100):,}）を現金として保持し、"
             f"残り{_invest_pct}%（¥{int(budget*_invest_pct/100):,}）のみを投資に充てること。"
-            "歴史的に急落前にはF&G急騰・NAAIM過剰・VIX上昇が重なるパターンが多い。"
+            "歴史的に急落前にはF&G急騰・VIX上昇が重なるパターンが多い。"
         )
 
     budget_str = f"{budget:,}円"
@@ -36678,7 +36300,7 @@ ETF候補例: QQQ(NDX100), SPY/VOO(S&P500), VGT(テクノロジー), XLF(金融)
 注目セクター: {_aa_sectors or "不明"}
 リスク要因: {_aa_risks or "なし"}
 コメント: {_aa_comment}
-クラッシュリスク: {_crash_score}/10  VIX: {_vix_val:.1f}  NAAIM: {_naaim_exp:.0f}%
+クラッシュリスク: {_crash_score}/10  VIX: {_vix_val:.1f}
 
 【Agent B: 銘柄別分析結果（キャッシュ済・スコア順）】
 {_ab_str}
@@ -36764,7 +36386,7 @@ else ""}
 
 【キャッシュ留保指示（必ず守ること）】
 {_cash_note}
-・クラッシュリスクスコア: {_crash_score}/10（{_crash_label}）　VIX: {_vix_val:.1f}　NAAIM: {_naaim_exp:.0f}%
+・クラッシュリスクスコア: {_crash_score}/10（{_crash_label}）　VIX: {_vix_val:.1f}
 
 【提案ルール】
 ・銘柄数: {_n_stocks}銘柄{"(ETF混合)" if model_type == "etf" else ""}（{_budget_note}）
@@ -37094,7 +36716,7 @@ def _generate_full_portfolio_recommendation(
 ━━━ 出力形式（必ずこの構成で日本語で回答）━━━
 
 ## 📊 市場環境サマリー
-Fear&Greed指数・NAAIM・セクターRRG・Nikkei/US予測モデルの具体的な数値を引用しながら、現在の相場環境（リスクオン/中立/リスクオフ）を3〜4文で説明すること。
+Fear&Greed指数・セクターRRG・Nikkei/US予測モデルの具体的な数値を引用しながら、現在の相場環境（リスクオン/中立/リスクオフ）を3〜4文で説明すること。
 
 ---
 
@@ -37137,7 +36759,7 @@ Fear&Greed指数・NAAIM・セクターRRG・Nikkei/US予測モデルの具体�
 ## 🎯 総合アクションプラン
 1. **今週中にやること**: 最優先アクション（銘柄・金額・条件）
 2. **来月までに検討すること**: 中期的なポートフォリオ調整方向
-3. **市場環境が変わったらやること**: Fear&Greed/NAAIM/VIXが逆転したときのトリガーと対応
+3. **市場環境が変わったらやること**: Fear&Greed/VIXが逆転したときのトリガーと対応
 """
     try:
         text2, _model_used2 = _call_ai_for_trading(
@@ -38618,7 +38240,7 @@ def render_claude_trading_project():
             st.markdown(
                 '<div style="background:#1a0a2e;border:1px solid #4c1d95;border-radius:8px;'
                 'padding:10px 14px;margin-bottom:10px;font-size:12px;color:#c4b5fd">'
-                '📡 windexの市場予測モデル（Fear&Greed / NAAIM / セクターRRG / 日経・米国予測）と'
+                '📡 windexの市場予測モデル（Fear&Greed / セクターRRG / 日経・米国予測）と'
                 '各保有銘柄の最新IR・テクニカルを組み合わせて、AI が総合的な推奨アクションを生成します。'
                 '</div>',
                 unsafe_allow_html=True,
@@ -39097,7 +38719,7 @@ def render_claude_trading_project():
                 f'<div style="font-size:13px;font-weight:700;color:{_crs_bar_c}">'
                 f'📊 クラッシュリスク: {_crs_label}　スコア {_crs_score}/10</div>'
                 f'<div style="font-size:11px;color:#94a3b8">'
-                f'VIX: {_crs_vix:.1f}　NAAIM: {_crs_naaim:.0f}%　'
+                f'VIX: {_crs_vix:.1f}　'
                 f'推奨キャッシュ: <b style="color:{_crs_bar_c}">{_crs_cash}%</b></div>'
                 f'</div>'
                 f'<div style="background:#1e293b;border-radius:4px;height:6px;margin-bottom:6px">'
@@ -43867,7 +43489,6 @@ def main():
                 _fetch_event_market_reactions,
                 compute_nikkei_prediction,
                 compute_sector_rotation,
-                fetch_naaim_data,
             ]:
                 try:
                     fn.clear()
@@ -44226,10 +43847,6 @@ SENDGRID_FROM_EMAIL = "you@example.com"  # SendGridでSingle Sender Verification
         # ── 4指標相関分析 + AIコメント ────────────────────────
         render_4indicator_correlation()
         st.divider()
-
-        # ── NAAIMはプレースホルダーで後から描画 ──────────────────
-        with st.container():
-            render_naaim_section()
 
         # ─── 7指標詳細 ─────────────────────────────
         st.divider()

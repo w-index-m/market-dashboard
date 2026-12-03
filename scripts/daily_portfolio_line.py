@@ -139,7 +139,7 @@ def build_market_summary_message(market_ctx: dict, today: str) -> str:
         lines.append(f"😨 Fear&Greed: {fg_score:.0f} {fg_label} {chg_str}")
     if vix is not None:
         lines.append(f"📉 VIX: {vix:.1f}")
-    if naaim is not None:
+    if naaim:   # 0は未取得（NAAIMは廃止）
         lines.append(f"📊 NAAIM機関投資家エクスポージャー: {naaim:.0f}%")
     if crash_score is not None:
         lines.append(f"⚠️ クラッシュリスクスコア: {crash_score}/10 {crash_label}")

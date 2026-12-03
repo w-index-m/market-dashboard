@@ -39,7 +39,7 @@
 - 日経平均・NYダウ・S&P500・NASDAQ・SOX指数・VIX・為替・コモディティ・米国債利回り（5年/10年/30年）などを
   一覧のウォッチリストカードで表示（スパークライン付き）
 - Shiller CAPE・OECD景気先行指数（LEI）・次回FOMCの利上げ/利下げ織り込み確率（Fed Funds先物ベース）
-- Fear & Greed指数、NAAIM機関投資家エクスポージャー、複合センチメントスコア
+- Fear & Greed指数、複合センチメントスコア
 - 🐻 弱気相場リスク判定、📉 過去の暴落局面（リーマン・コロナショック等）との複合指標パターンマッチング
 - 🔄 セクターローテーション（RRGチャート）、日経225/S&P500の値動き予測モデル（アンサンブル方式）
 - 📅 日米の経済指標カレンダー（雇用統計・CPI・FOMC等の発表日と実績値の自動突合）
@@ -106,7 +106,7 @@ Agent A（マクロ分析）─┐
 | 段階 | 役割 | 入力 | 出力 |
 |---|---|---|---|
 | 候補選定 | 価格モメンタムでスコアリング（**AI不使用**） | 3ヶ月/6ヶ月/1年リターン、予算内購入可否 | 上位15〜18銘柄 |
-| Agent A | マクロ市場環境の分析 | Fear&Greed・VIX・NAAIM・クラッシュリスク・セクターRRG | 強気/弱気スタンス・注目セクター |
+| Agent A | マクロ市場環境の分析 | Fear&Greed・VIX・クラッシュリスク・セクターRRG | 強気/弱気スタンス・注目セクター |
 | Agent B | 個別銘柄分析（銘柄数だけ並列実行） | 価格・リターン + Agent Aのスタンス | スコア・merits/demerits・買い/様子見/除外 |
 | 検証 | Agent Bの出力を実データと突合 | Agent Bの結論とスコア・リターン方向の整合性 | 矛盾があれば選定除外 |
 | Agent C | 最終ポートフォリオ組み立て | Agent A + 検証済みAgent Bの全結果 | 銘柄配分・エントリー価格・損切ライン |
@@ -341,7 +341,7 @@ DeepSeek/NVIDIA/OpenRouter, and more) working together. See
   US Treasury yields (5Y/10Y/30Y)
 - Shiller CAPE, OECD Composite Leading Indicator (CLI), and the next FOMC meeting's implied hike/cut
   probability (derived from Fed Funds futures)
-- Fear & Greed Index, NAAIM institutional exposure, and a composite sentiment score
+- Fear & Greed Index and a composite sentiment score
 - 🐻 Bear-market risk gauge, 📉 pattern matching against historical crash episodes (2008, COVID, etc.)
   using a composite of indicators
 - 🔄 Sector rotation (RRG chart), ensemble price-direction models for Nikkei 225 and the US market
@@ -422,7 +422,7 @@ Candidate scoring ─────────┘        │
 | Stage | Role | Input | Output |
 |---|---|---|---|
 | Candidate scoring | Score by price momentum (**no AI**) | 3m/6m/1y returns, budget affordability | Top 15–18 tickers |
-| Agent A | Macro market analysis | Fear&Greed, VIX, NAAIM, crash risk, sector RRG | Bullish/bearish stance, sectors to watch |
+| Agent A | Macro market analysis | Fear&Greed, VIX, crash risk, sector RRG | Bullish/bearish stance, sectors to watch |
 | Agent B | Per-stock analysis (parallel, one call per ticker) | Price/returns + Agent A's stance | Score, merits/demerits, buy/hold/exclude |
 | Verification | Cross-checks Agent B's output against the real data | Agent B's conclusion vs. its score/return direction | Drops contradictory picks |
 | Agent C | Final portfolio assembly | Agent A + verified Agent B results | Allocation, entry prices, stop-loss levels |
