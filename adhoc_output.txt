@@ -1,0 +1,6 @@
+Run: 47158544411 script=debug_auth_check.py
+secrets: sheet_id True | service_account True
+users sheet ok | rows: 2 | header: ['username', 'password_hash', 'display_name']
+admin rows: 1
+  hash_len 64 | = sha256('admin') False | = sha256('admin123') True | has_email False | email_verified False
+usernames with whitespace issues: 0
