@@ -20650,11 +20650,12 @@ def _fetch_breadth_returns() -> dict:
 
 
 @st.cache_data(ttl=TTL_RSS, show_spinner=False)
-def _finnhub_latest_headline(sym: str) -> str:
-    """Finnhubの銘柄別ニュースから、直近3日の最新見出しを返す。キー未設定・取得失敗時は空文字。"""
+def _finnhub_latest_news(sym: str) -> dict:
+    """Finnhubの銘柄別ニュースから、直近3日の最新記事（見出し・リンク・配信元・日時）を返す。キー未設定・取得失敗時は {}。
+    見出しにその銘柄のティッカーが含まれる記事があれば、それを優先する（他社の記事が紐づくことがあるため）。"""
     api_key = get_env_var("FINNHUB_API_KEY", "")
     if not api_key:
-        return ""
+        return {}
     try:
         end = datetime.now()
         r = requests.get("https://finnhub.io/api/v1/company-news",
@@ -20663,10 +20664,19 @@ def _finnhub_latest_headline(sym: str) -> str:
         arr = r.json() if r.status_code == 200 else []
         if isinstance(arr, list) and arr:
             arr.sort(key=lambda x: x.get("datetime", 0), reverse=True)
-            return str(arr[0].get("headline", ""))[:110]
+            own = [x for x in arr if re.search(rf"\b{re.escape(sym)}\b", str(x.get("headline", "")))]
+            x = (own or arr)[0]
+            ts = x.get("datetime")
+            return {"headline": str(x.get("headline", ""))[:110], "url": str(x.get("url", "")), "source": str(x.get("source", "")),
+                    "time": datetime.fromtimestamp(ts, JST).strftime("%m/%d %H:%M") if ts else ""}
     except Exception:
-        return ""
-    return ""
+        return {}
+    return {}
+
+
+def _finnhub_latest_headline(sym: str) -> str:
+    """最新の見出しだけを返す（AIの材料用）。"""
+    return (_finnhub_latest_news(sym) or {}).get("headline", "")
 
 
 @st.cache_data(ttl=86400, show_spinner=False)
@@ -22011,21 +22021,27 @@ def render_selloff_breadth():
         alert.sort(key=lambda x: abs(x[2]), reverse=True)
         arows = []
         for sy, g, r_, v_ in alert[:12]:
-            hl = _finnhub_latest_headline(sy)
+            nw = _finnhub_latest_news(sy)
+            hl = nw.get("headline", "")
+            if hl and nw.get("url", "").startswith("http"):
+                hl_html = (f'<a href="{html.escape(nw["url"])}" target="_blank" style="color:#93c5fd;text-decoration:none">{html.escape(hl)}</a>'
+                           f'<span style="color:#64748b;font-size:10px">　{html.escape(nw.get("source", ""))} {nw.get("time", "")}</span>')
+            else:
+                hl_html = html.escape(hl) if hl else "（見出しなし／未取得）"
             col = "#f87171" if r_ < 0 else "#4ade80"
             vtxt = "—" if v_ is None else f"{v_:.1f}倍"
             vcol = "#fbbf24" if (v_ or 0) >= 1.8 else "#cbd5e1"
             arows.append(
                 f'<tr style="border-top:1px solid #1e293b;vertical-align:top"><td style="padding:6px 8px;font-weight:700">{sy}'
                 f'<div style="font-size:10px;color:#94a3b8">{g}</div></td><td style="color:{col};font-weight:700">{r_:+.1f}%</td>'
-                f'<td style="color:{vcol}">{vtxt}</td><td style="font-size:11px;color:#cbd5e1">{html.escape(hl) if hl else "（見出しなし／未取得）"}</td></tr>')
+                f'<td style="color:{vcol}">{vtxt}</td><td style="font-size:11px;color:#cbd5e1">{hl_html}</td></tr>')
         st.markdown(
             '<div style="margin-top:12px;font-weight:700;color:#e2e8f0">⚡ 値動き・出来高が大きい銘柄（±5%以上、または出来高が直近20日平均の1.8倍以上）</div>'
             '<table style="width:100%;border-collapse:collapse;font-size:12px;color:#e2e8f0;margin-top:4px"><thead><tr style="color:#cbd5e1;text-align:left">'
             '<th style="padding:6px 8px">銘柄</th><th>騰落</th><th>出来高倍率</th><th>直近3日の最新ニュース見出し（Finnhub）</th></tr></thead>'
             f'<tbody>{"".join(arows)}</tbody></table>', unsafe_allow_html=True)
         st.caption("※ 出来高が増えた日は、決算・ニュース・機関の売買などがあった可能性を示すだけで、理由の断定はできません。"
-                   "見出しは最新1件で、その値動きの原因とは限りません。")
+                   "見出しは最新1件（その銘柄名を含む記事を優先）で、その値動きの原因とは限りません。見出しをタップすると元の記事を開きます。")
     st.caption("※ 判定は単純なルール（市場-1.5%以下／半導体ETF-2.5%以下／グループ中央値-2%以下）によるもので、原因（ニュース・決算など）は分かりません。"
                "時間外の動きは含みません。")
     with st.expander("📓 毎日の記録（急落の広がりの判定の履歴）", expanded=False):
