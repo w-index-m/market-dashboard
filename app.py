@@ -3211,7 +3211,7 @@ def draw_trend_chart(
                     fig.add_hrect(
                         y0=y0, y1=y1, fillcolor=fc, line_width=0,
                         annotation_text=nm, annotation_position="right",
-                        annotation_font_size=9, annotation_font_color="#888",
+                        annotation_font_size=10, annotation_font_color="#374151",
                     )
                 fig.add_hline(
                     y=50, line_dash="dash",
@@ -3245,15 +3245,18 @@ def draw_trend_chart(
                 hoverinfo="skip",
             ))
 
+            # 白背景なので、文字はすべて濃い色にする（アプリ全体のダーク設定で白文字になり読めないため）
+            _dk = "#111827"
             fig.update_layout(
-                title=dict(text=title, font=dict(size=12)),
-                yaxis=dict(range=[y_min, y_max], title=ylabel,
-                           gridcolor="rgba(200,200,200,0.3)"),
-                xaxis=dict(gridcolor="rgba(200,200,200,0.2)"),
+                title=dict(text=title, font=dict(size=13, color=_dk)),
+                font=dict(color=_dk),
+                yaxis=dict(range=[y_min, y_max], title=dict(text=ylabel, font=dict(color=_dk)),
+                           tickfont=dict(color=_dk), gridcolor="rgba(200,200,200,0.3)"),
+                xaxis=dict(tickfont=dict(color=_dk), gridcolor="rgba(200,200,200,0.2)"),
                 plot_bgcolor="white",
                 paper_bgcolor="white",
                 hovermode="x unified",
-                hoverlabel=dict(bgcolor="white", font_size=12),
+                hoverlabel=dict(bgcolor="white", bordercolor="#dc2626", font=dict(size=12, color=_dk)),
                 margin=dict(l=50, r=80, t=40, b=40),
                 height=360,
                 showlegend=False,
@@ -17272,7 +17275,7 @@ def render_composite_sentiment():
                         annotation_text=name,
                         annotation_position="right",
                         annotation_font_size=9,
-                        annotation_font_color="#9ca3af",
+                        annotation_font_color="#374151",
                     )
 
                 # 中立ライン
@@ -17380,18 +17383,19 @@ def render_composite_sentiment():
 
                 fig.update_layout(
                     title=dict(text=chart_title, font=dict(size=13, color="#111827")),
-                    yaxis=dict(range=[0, 100], title="AI Sentiment Score",
+                    font=dict(color="#111827"),
+                    yaxis=dict(range=[0, 100], title=dict(text="AI Sentiment Score", font=dict(color="#111827")),
                                gridcolor="rgba(209,213,219,0.4)",
-                               tickfont=dict(size=10)),
+                               tickfont=dict(size=10, color="#111827")),
                     xaxis=dict(gridcolor="rgba(209,213,219,0.3)",
-                               tickfont=dict(size=10)),
+                               tickfont=dict(size=10, color="#111827")),
                     plot_bgcolor="#f9fafb",
                     paper_bgcolor="#f9fafb",
                     hovermode="x unified",
                     hoverlabel=dict(
                         bgcolor="white",
                         bordercolor="#e879a0",
-                        font_size=12,
+                        font=dict(size=12, color="#111827"),
                     ),
                     margin=dict(l=50, r=80, t=40, b=60),
                     height=420,
@@ -17400,7 +17404,7 @@ def render_composite_sentiment():
                         orientation="h",
                         yanchor="bottom", y=-0.18,
                         xanchor="left", x=0,
-                        font=dict(size=11),
+                        font=dict(size=11, color="#111827"),
                     ),
                 )
                 st.plotly_chart(fig, width="stretch")
