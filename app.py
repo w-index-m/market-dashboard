@@ -43635,6 +43635,133 @@ SENDGRID_FROM_EMAIL = "you@example.com"  # SendGridでSingle Sender Verification
     # ★ Today's Market Snapshot（全体概要 — 最初に表示）
     # ===================================================
     render_market_summary()
+    # 分かりやすいセンチメント指標（Fear & Greed・AI Sentiment Index）は、市場サマリーの直下に置く
+    # ===================================================
+    # ★ Fear & Greed Index（米国・日本）
+    # ===================================================
+    st.markdown('<a id="fear-greed"></a>', unsafe_allow_html=True)
+    st.header("😱 Fear & Greed Index")
+    tab_us, tab_jp = st.tabs([
+        t("🇺🇸 米国版", "🇺🇸 US"),
+        t("🇯🇵 日本版", "🇯🇵 Japan"),
+    ])
+
+    with tab_us:
+        st.subheader(t("米国市場の投資家心理（CNN Fear & Greed Index）",
+                       "US Market Sentiment (CNN Fear & Greed Index)"))
+        with st.spinner(t("Fear & Greed Indexを取得中...", "Loading Fear & Greed Index...")):
+            fg_data = fetch_fear_greed_index()
+
+        if fg_data:
+            score = fg_data["score"]
+            rating = fg_data["rating"]
+            prev_close = fg_data.get("previous_close")
+            hist_df = fg_data.get("historical")
+            score_change = (score - prev_close) if prev_close is not None else None
+            label, color = get_fear_greed_label(score)
+
+            col1, col2, col3 = st.columns([2, 1, 1])
+            with col1:
+                png_bytes = make_fear_greed_gauge(score)
+                if isinstance(png_bytes, bytes):
+                    st.image(png_bytes)
+                else:
+                    st.pyplot(png_bytes, clear_figure=True)
+            with col2:
+                st.metric(t("現在スコア", "Current Score"), f"{score:.0f}/100",
+                          delta=f"{score_change:+.1f}" if score_change else None,
+                          delta_color="inverse")
+                st.markdown(f"**{t('状態', 'Status')}:** <span style='color:{color};font-weight:bold'>{label}</span>", unsafe_allow_html=True)
+                st.caption(f"{t('レーティング', 'Rating')}: {rating}")
+            with col3:
+                st.markdown(f"**📊 {t('指標の見方', 'Scale')}**")
+                st.caption("0-25: Extreme Fear")
+                st.caption("25-45: Fear")
+                st.caption("45-55: Neutral")
+                st.caption("55-75: Greed")
+                st.caption("75-100: Extreme Greed")
+
+            if hist_df is not None and not hist_df.empty:
+                with st.expander(t("📈 履歴トレンド", "📈 Historical Trend"), expanded=True):
+                    draw_trend_chart(
+                        hist_df,
+                        title=t("米国 Fear & Greed Index 推移", "US Fear & Greed Index History"),
+                        ylabel="Fear & Greed Score",
+                        y_min=0, y_max=100,
+                        add_fg_bands=True,
+                        color=LINE_NEUTRAL,
+                    )
+                    st.markdown(DASHBOARD_LINKS_HTML, unsafe_allow_html=True)
+        else:
+            st.error(t("⚠️ Fear & Greed Indexを取得できませんでした",
+                       "⚠️ Failed to load Fear & Greed Index"))
+
+        st.divider()
+        st.caption(t("🤖 CNN Fear & Greed Indexとは別手法で、市場全体を総合評価した参考スコアです。",
+                     "🤖 An independent composite score evaluating overall market sentiment."))
+
+        # ── AI Sentiment Index を先に描画（重いNAAIMを待たない） ──
+        render_composite_sentiment()
+        st.divider()
+
+    with tab_jp:
+        st.subheader("日本市場の投資家心理（複合指標ベース）")
+        st.caption("日経平均のボラティリティ、モメンタム、移動平均からスコアを算出")
+        with st.spinner("日本市場データを取得中..."):
+            jp_fg_data = fetch_japan_fear_greed_index()
+
+        if jp_fg_data:
+            score = jp_fg_data["score"]
+            prev_close = jp_fg_data.get("previous_close")
+            hist_df = jp_fg_data.get("historical")
+            volatility = jp_fg_data.get("volatility")
+            momentum = jp_fg_data.get("momentum")
+            ma_diff = jp_fg_data.get("ma_diff")
+            score_change = (score - prev_close) if prev_close is not None else None
+            label, color = get_fear_greed_label(score)
+
+            col1, col2, col3 = st.columns([2, 1, 1])
+            with col1:
+                png_bytes = make_fear_greed_gauge(score)
+                if isinstance(png_bytes, bytes):
+                    st.image(png_bytes)
+                else:
+                    st.pyplot(png_bytes, clear_figure=True)
+            with col2:
+                st.metric("現在スコア", f"{score:.0f}/100",
+                          delta=f"{score_change:+.1f}" if score_change else None,
+                          delta_color="inverse")
+                st.markdown(f"**状態:** <span style='color:{color};font-weight:bold'>{label}</span>", unsafe_allow_html=True)
+            with col3:
+                st.markdown("**📊 構成指標**")
+                st.caption(f"ボラティリティ: {volatility:.2f}%")
+                st.caption(f"モメンタム(30日): {momentum:+.2f}%")
+                st.caption(f"MA50乖離率: {ma_diff:+.2f}%")
+
+            with st.expander("ℹ️ 指標の算出方法", expanded=False):
+                st.markdown("""
+**日本版Fear & Greedスコアの計算方法:**
+1. **ボラティリティ（40%）**: 過去30日の日次変動率の標準偏差
+2. **モメンタム（40%）**: 過去30日間のリターン
+3. **移動平均乖離率（20%）**: 50日移動平均との差
+                """)
+
+            # ★ 日本版も4期間タブで表示
+            if hist_df is not None and not hist_df.empty:
+                with st.expander("📈 履歴トレンド", expanded=True):
+                    draw_trend_chart(
+                        hist_df,
+                        title="日本版 Fear & Greed Index 推移",
+                        ylabel="Fear & Greed Score",
+                        y_min=0, y_max=100,
+                        add_fg_bands=True,
+                        color="#e91e63",  # ピンク系で米国版と区別
+                    )
+        else:
+            st.error("⚠️ 日本市場データを取得できませんでした")
+
+    st.divider()
+
 
     # ★ 光通信・AIインフラ株 今日の背景（大きく動いた日だけAIが要約）
     render_optical_brief()
@@ -43773,333 +43900,213 @@ SENDGRID_FROM_EMAIL = "you@example.com"  # SendGridでSingle Sender Verification
     render_marks_backtest()
 
     # ===================================================
-    # ★ Fear & Greed Index（米国・日本）
+    # ★ センチメントの詳細（AI合意度・4指標相関・構成7指標）— 上の Fear & Greed / AI Sentiment Index の詳しい内訳
     # ===================================================
-    st.markdown('<a id="fear-greed"></a>', unsafe_allow_html=True)
-    st.header("😱 Fear & Greed Index")
-    tab_us, tab_jp = st.tabs([
-        t("🇺🇸 米国版", "🇺🇸 US"),
-        t("🇯🇵 日本版", "🇯🇵 Japan"),
-    ])
+    st.header("🔬 センチメントの詳細（AI合意度・指標の相関・構成7指標）")
+    # ── AIマルチモデル合意度 ──────────────────────────────
+    render_ai_consensus()
+    st.divider()
 
-    with tab_us:
-        st.subheader(t("米国市場の投資家心理（CNN Fear & Greed Index）",
-                       "US Market Sentiment (CNN Fear & Greed Index)"))
-        with st.spinner(t("Fear & Greed Indexを取得中...", "Loading Fear & Greed Index...")):
-            fg_data = fetch_fear_greed_index()
+    # ── 4指標相関分析 + AIコメント ────────────────────────
+    render_4indicator_correlation()
+    st.divider()
 
-        if fg_data:
-            score = fg_data["score"]
-            rating = fg_data["rating"]
-            prev_close = fg_data.get("previous_close")
-            hist_df = fg_data.get("historical")
-            score_change = (score - prev_close) if prev_close is not None else None
-            label, color = get_fear_greed_label(score)
+    # ─── 7指標詳細 ─────────────────────────────
+    st.divider()
+    st.markdown("#### 🔬 構成7指標の詳細")
+    st.caption("CNNと同じ7指標をYahoo Financeデータから独自算出しています。")
 
-            col1, col2, col3 = st.columns([2, 1, 1])
-            with col1:
-                png_bytes = make_fear_greed_gauge(score)
-                if isinstance(png_bytes, bytes):
-                    st.image(png_bytes)
-                else:
-                    st.pyplot(png_bytes, clear_figure=True)
-            with col2:
-                st.metric(t("現在スコア", "Current Score"), f"{score:.0f}/100",
-                          delta=f"{score_change:+.1f}" if score_change else None,
-                          delta_color="inverse")
-                st.markdown(f"**{t('状態', 'Status')}:** <span style='color:{color};font-weight:bold'>{label}</span>", unsafe_allow_html=True)
-                st.caption(f"{t('レーティング', 'Rating')}: {rating}")
-            with col3:
-                st.markdown(f"**📊 {t('指標の見方', 'Scale')}**")
-                st.caption("0-25: Extreme Fear")
-                st.caption("25-45: Fear")
-                st.caption("45-55: Neutral")
-                st.caption("55-75: Greed")
-                st.caption("75-100: Extreme Greed")
+    # 最初から開いた状態で表示
+    if "show_fg_components" not in st.session_state:
+        st.session_state["show_fg_components"] = True
+    if False:  # ボタンは使用しない
+        pass
+    else:
+        with st.spinner("7指標を計算中（初回30秒ほどかかります）..."):
+            comps = fetch_fg_components()
+        # 指標定義
+        COMP_META = [
+        {
+            "key":   "momentum",
+            "title": "① Market Momentum",
+            "sub":   "S&P 500 vs 125-Day Moving Average",
+            "icon":  "📈",
+            "color": "#1565c0",
+            "desc":  (
+                "S&P500の現値が過去125営業日の移動平均より**上**にあれば強気モメンタム（Greed）、"
+                "**下**にあれば投資家が慎重になっているサイン（Fear）。"
+                "CNNはこの移動平均乖離を主要シグナルとして使用。"
+            ),
+            "metric_fn": lambda c: (
+                f"S&P500: {c['sp500']:,.0f}",
+                f"MA125: {c['ma125']:,.0f}",
+                f"乖離: {c['pct_diff']:+.2f}%",
+            ),
+        },
+        {
+            "key":   "strength",
+            "title": "② Stock Price Strength",
+            "sub":   "Net New 52-Week Highs and Lows on the NYSE",
+            "icon":  "💪",
+            "color": "#2e7d32",
+            "desc":  (
+                "NYSE銘柄の52週高値更新数と52週安値更新数の差。"
+                "高値更新>安値更新が多いほど強気（Greed）。"
+                "一部の大型株だけでなく市場全体の方向性を確認する指標。"
+            ),
+            "metric_fn": lambda c: (
+                f"高値圏ETF: {c['new_highs']}銘柄",
+                f"安値圏ETF: {c['new_lows']}銘柄",
+                f"净差: {c['net']:+d}",
+            ),
+        },
+        {
+            "key":   "breadth",
+            "title": "③ Stock Price Breadth",
+            "sub":   "McClellan Volume Summation Index",
+            "icon":  "📊",
+            "color": "#6a1b9a",
+            "desc":  (
+                "NYSE上昇銘柄出来高と下落銘柄出来高の差から算出するMcClellan Volume Summation Index。"
+                "正（プラス）なら市場全体が強く（Greed）、負（マイナス）なら弱い（Fear）。"
+            ),
+            "metric_fn": lambda c: (
+                f"MSI: {c['msi']:+.1f}",
+                "正=市場強", "負=市場弱",
+            ),
+        },
+        {
+            "key":   "put_call",
+            "title": "④ Put and Call Options",
+            "sub":   "CBOE Put/Call Ratio",
+            "icon":  "📋",
+            "color": "#e65100",
+            "desc":  (
+                "プット（売る権利）とコール（買う権利）の比率。"
+                "P/C比が上昇している＝投資家が守りに入っている＝Fear。"
+                "**P/C > 1.0** は弱気（Bearish）シグナル。"
+            ),
+            "metric_fn": lambda c: (
+                f"Ratio: {c['ratio']:.3f}",
+                f"Source: {c.get('source','CBOE')}",
+                "High=Fear / Low=Greed",
+            ),
+        },
+        {
+            "key":   "volatility",
+            "title": "⑤ Market Volatility",
+            "sub":   "CBOE Volatility Index (VIX)",
+            "icon":  "😰",
+            "color": "#b71c1c",
+            "desc":  (
+                "VIXは今後30日間のS&P500オプションの予想変動率。"
+                "上昇相場ではVIXが低下し、急落時に急騰する。"
+                "**VIX > 25** はFear警戒ゾーン。長期平均との比較も重要。"
+            ),
+            "metric_fn": lambda c: (
+                f"VIX: {c['vix']:.2f}",
+                f"MA50: {c['ma50']:.2f}",
+                "25超=Fear圏",
+            ),
+        },
+        {
+            "key":   "safe_haven",
+            "title": "⑥ Safe Haven Demand",
+            "sub":   "Treasury Bond vs Stock Returns (20 days)",
+            "icon":  "🏦",
+            "color": "#004d40",
+            "desc":  (
+                "過去20営業日の米国債(TLT)と株式(SPY)のリターン差。"
+                "投資家が怖がっているとき、安全資産の国債を買い株を売るため"
+                "TLTがSPYをアウトパフォームする＝**Safe Haven Demand増加＝Fear**。"
+            ),
+            "metric_fn": lambda c: (
+                f"TLT 20日: {c['tlt_ret20']:+.2f}%",
+                f"SPY 20日: {c['spy_ret20']:+.2f}%",
+                f"差: {c['spread']:+.2f}%pt",
+            ),
+        },
+        {
+            "key":   "junk_bond",
+            "title": "⑦ Junk Bond Demand",
+            "sub":   "High Yield (HYG) vs Investment Grade (LQD)",
+            "icon":  "💰",
+            "color": "#37474f",
+            "desc":  (
+                "ジャンク債（高利回り）は高リスク。投資家がリスクを取りたいとき"
+                "ジャンク債を買うため利回りが低下しIGとのスプレッドが縮まる＝**Greed**。"
+                "スプレッド拡大は慎重ムード＝Fear。HYG/LQD比率で追跡。"
+            ),
+            "metric_fn": lambda c: (
+                f"HYG/LQD: {c['ratio']:.3f}",
+                f"MA20比: {c['spread']:+.2f}%",
+                "上昇=Greed",
+            ),
+        },
+    ]
 
-            if hist_df is not None and not hist_df.empty:
-                with st.expander(t("📈 履歴トレンド", "📈 Historical Trend"), expanded=True):
-                    draw_trend_chart(
-                        hist_df,
-                        title=t("米国 Fear & Greed Index 推移", "US Fear & Greed Index History"),
-                        ylabel="Fear & Greed Score",
-                        y_min=0, y_max=100,
-                        add_fg_bands=True,
-                        color=LINE_NEUTRAL,
+        # 2列グリッドで表示
+        # 最後の1件（例: Junk Bond）も横幅が広がりすぎないよう、常に2列を確保する
+        for i in range(0, len(COMP_META), 2):
+            row_metas = COMP_META[i:i+2]
+            cols = st.columns(2)
+            for col, meta in zip(cols, row_metas):
+                with col:
+                    comp = comps.get(meta["key"], {})
+                    comp_score = comp.get("score")
+                    comp_label = comp.get("label", "N/A")
+                    comp_color = meta["color"]
+
+                    if comp_score is not None:
+                        fg_label, fg_color = get_fear_greed_label(comp_score)
+                        score_text = f"{comp_score:.0f}/100"
+                    else:
+                        fg_label, fg_color = "N/A", "#999"
+                        score_text = "N/A"
+
+                    # カードHTML
+                    st.markdown(
+                        f'<div style="border:1px solid #ddd;border-radius:10px;'
+                        f'padding:12px 14px;margin-bottom:4px;'
+                        f'border-left:4px solid {comp_color};">'
+                        f'<div style="font-size:15px;font-weight:700;color:{comp_color};">'
+                        f'{meta["icon"]} {meta["title"]}</div>'
+                        f'<div style="font-size:11px;color:#888;margin-bottom:6px;">'
+                        f'{meta["sub"]}</div>'
+                        f'<div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">'
+                        f'<span style="font-size:22px;font-weight:900;color:{fg_color};">'
+                        f'{score_text}</span>'
+                        f'<span style="font-size:13px;color:{fg_color};font-weight:700;">'
+                        f'{fg_label}</span>'
+                        f'</div>'
+                        f'<div style="font-size:11px;color:#555;margin-bottom:8px;">'
+                        f'{comp_label}</div>'
+                        f'</div>',
+                        unsafe_allow_html=True
                     )
-                    st.markdown(DASHBOARD_LINKS_HTML, unsafe_allow_html=True)
-        else:
-            st.error(t("⚠️ Fear & Greed Indexを取得できませんでした",
-                       "⚠️ Failed to load Fear & Greed Index"))
 
-        st.divider()
-        st.caption(t("🤖 CNN Fear & Greed Indexとは別手法で、市場全体を総合評価した参考スコアです。",
-                     "🤖 An independent composite score evaluating overall market sentiment."))
+                    # サブメトリクス
+                    if comp and meta.get("metric_fn"):
+                        try:
+                            m1, m2, m3 = meta["metric_fn"](comp)
+                            mc1, mc2, mc3 = st.columns(3)
+                            mc1.caption(m1)
+                            mc2.caption(m2)
+                            mc3.caption(m3)
+                        except Exception:
+                            pass
 
-        # ── AI Sentiment Index を先に描画（重いNAAIMを待たない） ──
-        render_composite_sentiment()
-        st.divider()
+                    # 説明（折りたたみ）
+                    with st.expander("📖 指標説明", expanded=False):
+                        st.markdown(meta["desc"])
 
-        # ── AIマルチモデル合意度 ──────────────────────────────
-        render_ai_consensus()
-        st.divider()
+                    # ミニチャート
+                    if comp.get("hist_df") is not None and not comp["hist_df"].empty:
+                        _draw_component_chart(comp, meta["key"], comp_color)
 
-        # ── 4指標相関分析 + AIコメント ────────────────────────
-        render_4indicator_correlation()
-        st.divider()
-
-        # ─── 7指標詳細 ─────────────────────────────
-        st.divider()
-        st.markdown("#### 🔬 構成7指標の詳細")
-        st.caption("CNNと同じ7指標をYahoo Financeデータから独自算出しています。")
-
-        # 最初から開いた状態で表示
-        if "show_fg_components" not in st.session_state:
-            st.session_state["show_fg_components"] = True
-        if False:  # ボタンは使用しない
-            pass
-        else:
-            with st.spinner("7指標を計算中（初回30秒ほどかかります）..."):
-                comps = fetch_fg_components()
-            # 指標定義
-            COMP_META = [
-            {
-                "key":   "momentum",
-                "title": "① Market Momentum",
-                "sub":   "S&P 500 vs 125-Day Moving Average",
-                "icon":  "📈",
-                "color": "#1565c0",
-                "desc":  (
-                    "S&P500の現値が過去125営業日の移動平均より**上**にあれば強気モメンタム（Greed）、"
-                    "**下**にあれば投資家が慎重になっているサイン（Fear）。"
-                    "CNNはこの移動平均乖離を主要シグナルとして使用。"
-                ),
-                "metric_fn": lambda c: (
-                    f"S&P500: {c['sp500']:,.0f}",
-                    f"MA125: {c['ma125']:,.0f}",
-                    f"乖離: {c['pct_diff']:+.2f}%",
-                ),
-            },
-            {
-                "key":   "strength",
-                "title": "② Stock Price Strength",
-                "sub":   "Net New 52-Week Highs and Lows on the NYSE",
-                "icon":  "💪",
-                "color": "#2e7d32",
-                "desc":  (
-                    "NYSE銘柄の52週高値更新数と52週安値更新数の差。"
-                    "高値更新>安値更新が多いほど強気（Greed）。"
-                    "一部の大型株だけでなく市場全体の方向性を確認する指標。"
-                ),
-                "metric_fn": lambda c: (
-                    f"高値圏ETF: {c['new_highs']}銘柄",
-                    f"安値圏ETF: {c['new_lows']}銘柄",
-                    f"净差: {c['net']:+d}",
-                ),
-            },
-            {
-                "key":   "breadth",
-                "title": "③ Stock Price Breadth",
-                "sub":   "McClellan Volume Summation Index",
-                "icon":  "📊",
-                "color": "#6a1b9a",
-                "desc":  (
-                    "NYSE上昇銘柄出来高と下落銘柄出来高の差から算出するMcClellan Volume Summation Index。"
-                    "正（プラス）なら市場全体が強く（Greed）、負（マイナス）なら弱い（Fear）。"
-                ),
-                "metric_fn": lambda c: (
-                    f"MSI: {c['msi']:+.1f}",
-                    "正=市場強", "負=市場弱",
-                ),
-            },
-            {
-                "key":   "put_call",
-                "title": "④ Put and Call Options",
-                "sub":   "CBOE Put/Call Ratio",
-                "icon":  "📋",
-                "color": "#e65100",
-                "desc":  (
-                    "プット（売る権利）とコール（買う権利）の比率。"
-                    "P/C比が上昇している＝投資家が守りに入っている＝Fear。"
-                    "**P/C > 1.0** は弱気（Bearish）シグナル。"
-                ),
-                "metric_fn": lambda c: (
-                    f"Ratio: {c['ratio']:.3f}",
-                    f"Source: {c.get('source','CBOE')}",
-                    "High=Fear / Low=Greed",
-                ),
-            },
-            {
-                "key":   "volatility",
-                "title": "⑤ Market Volatility",
-                "sub":   "CBOE Volatility Index (VIX)",
-                "icon":  "😰",
-                "color": "#b71c1c",
-                "desc":  (
-                    "VIXは今後30日間のS&P500オプションの予想変動率。"
-                    "上昇相場ではVIXが低下し、急落時に急騰する。"
-                    "**VIX > 25** はFear警戒ゾーン。長期平均との比較も重要。"
-                ),
-                "metric_fn": lambda c: (
-                    f"VIX: {c['vix']:.2f}",
-                    f"MA50: {c['ma50']:.2f}",
-                    "25超=Fear圏",
-                ),
-            },
-            {
-                "key":   "safe_haven",
-                "title": "⑥ Safe Haven Demand",
-                "sub":   "Treasury Bond vs Stock Returns (20 days)",
-                "icon":  "🏦",
-                "color": "#004d40",
-                "desc":  (
-                    "過去20営業日の米国債(TLT)と株式(SPY)のリターン差。"
-                    "投資家が怖がっているとき、安全資産の国債を買い株を売るため"
-                    "TLTがSPYをアウトパフォームする＝**Safe Haven Demand増加＝Fear**。"
-                ),
-                "metric_fn": lambda c: (
-                    f"TLT 20日: {c['tlt_ret20']:+.2f}%",
-                    f"SPY 20日: {c['spy_ret20']:+.2f}%",
-                    f"差: {c['spread']:+.2f}%pt",
-                ),
-            },
-            {
-                "key":   "junk_bond",
-                "title": "⑦ Junk Bond Demand",
-                "sub":   "High Yield (HYG) vs Investment Grade (LQD)",
-                "icon":  "💰",
-                "color": "#37474f",
-                "desc":  (
-                    "ジャンク債（高利回り）は高リスク。投資家がリスクを取りたいとき"
-                    "ジャンク債を買うため利回りが低下しIGとのスプレッドが縮まる＝**Greed**。"
-                    "スプレッド拡大は慎重ムード＝Fear。HYG/LQD比率で追跡。"
-                ),
-                "metric_fn": lambda c: (
-                    f"HYG/LQD: {c['ratio']:.3f}",
-                    f"MA20比: {c['spread']:+.2f}%",
-                    "上昇=Greed",
-                ),
-            },
-        ]
-
-            # 2列グリッドで表示
-            # 最後の1件（例: Junk Bond）も横幅が広がりすぎないよう、常に2列を確保する
-            for i in range(0, len(COMP_META), 2):
-                row_metas = COMP_META[i:i+2]
-                cols = st.columns(2)
-                for col, meta in zip(cols, row_metas):
-                    with col:
-                        comp = comps.get(meta["key"], {})
-                        comp_score = comp.get("score")
-                        comp_label = comp.get("label", "N/A")
-                        comp_color = meta["color"]
-
-                        if comp_score is not None:
-                            fg_label, fg_color = get_fear_greed_label(comp_score)
-                            score_text = f"{comp_score:.0f}/100"
-                        else:
-                            fg_label, fg_color = "N/A", "#999"
-                            score_text = "N/A"
-
-                        # カードHTML
-                        st.markdown(
-                            f'<div style="border:1px solid #ddd;border-radius:10px;'
-                            f'padding:12px 14px;margin-bottom:4px;'
-                            f'border-left:4px solid {comp_color};">'
-                            f'<div style="font-size:15px;font-weight:700;color:{comp_color};">'
-                            f'{meta["icon"]} {meta["title"]}</div>'
-                            f'<div style="font-size:11px;color:#888;margin-bottom:6px;">'
-                            f'{meta["sub"]}</div>'
-                            f'<div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">'
-                            f'<span style="font-size:22px;font-weight:900;color:{fg_color};">'
-                            f'{score_text}</span>'
-                            f'<span style="font-size:13px;color:{fg_color};font-weight:700;">'
-                            f'{fg_label}</span>'
-                            f'</div>'
-                            f'<div style="font-size:11px;color:#555;margin-bottom:8px;">'
-                            f'{comp_label}</div>'
-                            f'</div>',
-                            unsafe_allow_html=True
-                        )
-
-                        # サブメトリクス
-                        if comp and meta.get("metric_fn"):
-                            try:
-                                m1, m2, m3 = meta["metric_fn"](comp)
-                                mc1, mc2, mc3 = st.columns(3)
-                                mc1.caption(m1)
-                                mc2.caption(m2)
-                                mc3.caption(m3)
-                            except Exception:
-                                pass
-
-                        # 説明（折りたたみ）
-                        with st.expander("📖 指標説明", expanded=False):
-                            st.markdown(meta["desc"])
-
-                        # ミニチャート
-                        if comp.get("hist_df") is not None and not comp["hist_df"].empty:
-                            _draw_component_chart(comp, meta["key"], comp_color)
-
-            # 末尾ソースリンク
-            st.caption("📌 スコアはYahoo Financeデータから独自計算。CNN公式値と若干差異があります。")
-            st.markdown(DASHBOARD_LINKS_HTML, unsafe_allow_html=True)
-
-    with tab_jp:
-        st.subheader("日本市場の投資家心理（複合指標ベース）")
-        st.caption("日経平均のボラティリティ、モメンタム、移動平均からスコアを算出")
-        with st.spinner("日本市場データを取得中..."):
-            jp_fg_data = fetch_japan_fear_greed_index()
-
-        if jp_fg_data:
-            score = jp_fg_data["score"]
-            prev_close = jp_fg_data.get("previous_close")
-            hist_df = jp_fg_data.get("historical")
-            volatility = jp_fg_data.get("volatility")
-            momentum = jp_fg_data.get("momentum")
-            ma_diff = jp_fg_data.get("ma_diff")
-            score_change = (score - prev_close) if prev_close is not None else None
-            label, color = get_fear_greed_label(score)
-
-            col1, col2, col3 = st.columns([2, 1, 1])
-            with col1:
-                png_bytes = make_fear_greed_gauge(score)
-                if isinstance(png_bytes, bytes):
-                    st.image(png_bytes)
-                else:
-                    st.pyplot(png_bytes, clear_figure=True)
-            with col2:
-                st.metric("現在スコア", f"{score:.0f}/100",
-                          delta=f"{score_change:+.1f}" if score_change else None,
-                          delta_color="inverse")
-                st.markdown(f"**状態:** <span style='color:{color};font-weight:bold'>{label}</span>", unsafe_allow_html=True)
-            with col3:
-                st.markdown("**📊 構成指標**")
-                st.caption(f"ボラティリティ: {volatility:.2f}%")
-                st.caption(f"モメンタム(30日): {momentum:+.2f}%")
-                st.caption(f"MA50乖離率: {ma_diff:+.2f}%")
-
-            with st.expander("ℹ️ 指標の算出方法", expanded=False):
-                st.markdown("""
-**日本版Fear & Greedスコアの計算方法:**
-1. **ボラティリティ（40%）**: 過去30日の日次変動率の標準偏差
-2. **モメンタム（40%）**: 過去30日間のリターン
-3. **移動平均乖離率（20%）**: 50日移動平均との差
-                """)
-
-            # ★ 日本版も4期間タブで表示
-            if hist_df is not None and not hist_df.empty:
-                with st.expander("📈 履歴トレンド", expanded=True):
-                    draw_trend_chart(
-                        hist_df,
-                        title="日本版 Fear & Greed Index 推移",
-                        ylabel="Fear & Greed Score",
-                        y_min=0, y_max=100,
-                        add_fg_bands=True,
-                        color="#e91e63",  # ピンク系で米国版と区別
-                    )
-        else:
-            st.error("⚠️ 日本市場データを取得できませんでした")
+        # 末尾ソースリンク
+        st.caption("📌 スコアはYahoo Financeデータから独自計算。CNN公式値と若干差異があります。")
+        st.markdown(DASHBOARD_LINKS_HTML, unsafe_allow_html=True)
 
     st.divider()
 

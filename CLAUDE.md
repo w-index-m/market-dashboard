@@ -31,14 +31,14 @@ Private helpers use a `_` prefix (e.g., `_fetch_eco_actuals_fmp`).
 
 ```
 render_market_summary()
+→ Fear & Greed（米国・日本タブ。米国タブ内に render_composite_sentiment = AI Sentiment Index・米日内訳・推移）
 → [ThreadPoolExecutor prefetch for calendar data]
 → st.empty() placeholder  ← calendar fills in here at end of main()
 render_macro_indicators()
 render_bear_market_checker()
 render_momentum_ranking()
 render_optical_vs_semi()
-Fear & Greed section (inline)
-render_composite_sentiment()
+センチメントの詳細（render_ai_consensus・4指標相関・構成7指標。重いので下側）
 render_sector_rotation()
 render_nikkei_prediction()
 render_us_prediction()
