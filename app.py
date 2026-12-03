@@ -20900,14 +20900,16 @@ def _adr_yen_table(close: pd.DataFrame, pairs: dict, fx_col: str = "JPY=X") -> l
         j = pd.concat([t.rename("t"), a.rename("a"), fx.rename("fx")], axis=1, sort=True).dropna()
         if len(j) < 15 or t.empty or a.empty:
             continue
-        ratio = float((j["t"] / (j["a"] * j["fx"])).median())
+        ratio = float((j["t"] / (j["a"] * j["fx"])).tail(20).median())   # 直近20日で推定（株式分割の後に早く追いつくため）
         snap = min(_ADR_SNAP_RATIOS, key=lambda x: abs(np.log(x / ratio)))
         if abs(np.log(snap / ratio)) > 0.12:
             continue   # 丸めた比率と実際が大きくずれる銘柄は、信頼できないので出さない
         adr_yen = float(a.iloc[-1]) * float(fx.iloc[-1]) * snap
         tse = float(t.iloc[-1])
-        rows.append({"code": code, "name": name, "adr": adr, "tse": tse, "adr_yen": adr_yen, "diff_pct": (adr_yen / tse - 1) * 100,
-                     "ratio": snap, "adr_date": str(a.index[-1].date()), "tse_date": str(t.index[-1].date())})
+        diff = (adr_yen / tse - 1) * 100
+        rows.append({"code": code, "name": name, "adr": adr, "tse": tse, "adr_yen": adr_yen, "diff_pct": diff,
+                     "ratio": snap, "adr_date": str(a.index[-1].date()), "tse_date": str(t.index[-1].date()),
+                     "suspect": abs(diff) > 30})   # 30%を超える差は、株式分割の直後などでデータがそろっていない可能性が高い
     return rows
 
 
@@ -21003,9 +21005,16 @@ def render_jp_night_card():
             f'<div style="font-size:20px;font-weight:900;color:{col}">{fut["last"]:,.0f}円　{fut["pct"]:+.2f}%'
             f'<span style="font-size:11px;color:#94a3b8;font-weight:400">　（{fut["ref_ts"]}の東証引け前後 {fut["ref"]:,.0f}円 → {fut["last_ts"]}）</span></div></div>',
             unsafe_allow_html=True)
-    rows = sorted(rows, key=lambda r: r["diff_pct"], reverse=True)
+    suspect = [r for r in rows if r.get("suspect")]
+    rows = sorted([r for r in rows if not r.get("suspect")], key=lambda r: r["diff_pct"], reverse=True)
+    if not rows:
+        st.info("表示できる銘柄がありません。")
+        return
+    _lk = 'style="color:#38bdf8;text-decoration:none" target="_blank"'
     tr = "".join(
-        f'<tr style="border-top:1px solid #1e293b"><td style="padding:6px 8px;font-weight:600">{r["name"]}<div style="font-size:10px;color:#94a3b8">{r["code"]} ／ ADR {r["adr"]}</div></td>'
+        f'<tr style="border-top:1px solid #1e293b"><td style="padding:6px 8px;font-weight:600">{r["name"]}<div style="font-size:10px;color:#94a3b8">'
+        f'<a href="https://finance.yahoo.co.jp/quote/{r["code"]}" {_lk}>{r["code"]}</a> ／ ADR '
+        f'<a href="https://finance.yahoo.com/quote/{r["adr"]}" {_lk}>{r["adr"]}</a>（1枚={r["ratio"]:g}株）</div></td>'
         f'<td>{r["tse"]:,.0f}</td><td>{r["adr_yen"]:,.0f}</td>'
         f'<td style="color:{"#4ade80" if r["diff_pct"] >= 0 else "#f87171"};font-weight:700">{r["diff_pct"]:+.1f}%</td>'
         f'<td style="font-size:11px;color:#94a3b8">{r["adr_date"]}</td></tr>' for r in rows)
@@ -21013,6 +21022,13 @@ def render_jp_night_card():
         '<table style="width:100%;border-collapse:collapse;font-size:12px;color:#e2e8f0"><thead><tr style="color:#cbd5e1;text-align:left">'
         '<th style="padding:6px 8px">銘柄</th><th>東証の終値（円）</th><th>ADRの円換算</th><th>差</th><th>ADRの日付（米国）</th></tr></thead>'
         f'<tbody>{tr}</tbody></table>', unsafe_allow_html=True)
+    st.markdown(
+        '<div style="font-size:11px;color:#94a3b8;margin-top:4px">データの出所（Yahoo Finance、yfinance経由で取得）: 東証の終値は銘柄コード、ADRはティッカーのリンク先。'
+        f'ドル円 <a href="https://finance.yahoo.com/quote/JPY%3DX" {_lk}>JPY=X</a>、日経225先物（CME・円建て） <a href="https://finance.yahoo.com/quote/NIY%3DF" {_lk}>NIY=F</a>。</div>',
+        unsafe_allow_html=True)
+    if suspect:
+        st.caption("※ 差が30%を超えたため非表示: " + "、".join(f'{r["name"]}（{r["diff_pct"]:+.0f}%）' for r in suspect)
+                   + "。株式分割の直後などで、東証とADRの価格がそろっていない可能性が高いです。")
     # ── チャート（東証の5分足 ＋ ADRの円換算）──
     import plotly.graph_objects as go
     by_name = {r["name"]: r for r in rows}

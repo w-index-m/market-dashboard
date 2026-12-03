@@ -52,7 +52,7 @@ def gaps(close: pd.DataFrame) -> list:
         j = pd.concat([t.rename("t"), a.rename("a"), fx.rename("fx")], axis=1, sort=True).dropna()
         if len(j) < 15 or t.empty or a.empty:
             continue
-        ratio = float((j["t"] / (j["a"] * j["fx"])).median())
+        ratio = float((j["t"] / (j["a"] * j["fx"])).tail(20).median())   # 直近20日で推定（株式分割の後に早く追いつくため）
         snap = min(SNAP, key=lambda x: abs(np.log(x / ratio)))
         if abs(np.log(snap / ratio)) > 0.12:
             continue
@@ -80,7 +80,7 @@ def main() -> None:
     raw = yf.download(syms, period="3mo", interval="1d", auto_adjust=False, progress=False, group_by="column")
     close = raw["Close"].dropna(how="all")
     rows = gaps(close)
-    big = sorted([r for r in rows if abs(r[4]) >= gap_th], key=lambda r: -abs(r[4]))
+    big = sorted([r for r in rows if gap_th <= abs(r[4]) <= 30], key=lambda r: -abs(r[4]))   # 30%超は株式分割の直後などのデータ不整合とみなして通知しない
     try:
         fm = fut_move()
     except Exception as e:
