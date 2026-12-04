@@ -184,17 +184,27 @@
    "title": "425 Marvell Technology, Inc.  (MRVL)  (CIK 0001835632)",
    "url": "https://www.sec.gov/Archives/edgar/data/1835632/000110465926133817/",
    "date": "2026-12-02"
+  },
+  "0001193125-26-485724": {
+   "title": "425 Lumentum Holdings Inc.  (LITE)  (CIK 0001633978)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1633978/000119312526485724/",
+   "date": "2026-12-03"
+  },
+  "0001104659-26-133996": {
+   "title": "425 Marvell Technology, Inc.  (MRVL)  (CIK 0001835632)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1835632/000110465926133996/",
+   "date": "2026-12-03"
   }
  },
  "log": [],
  "initialized": true,
- "last_check": "2026-12-03T07:25:58Z",
+ "last_check": "2026-12-04T07:56:57Z",
  "diag": [
   "fts:Anthropic:200:19",
   "atom:Anthropic:S-1:200:0",
   "atom:Anthropic:S-1/A:200:0",
   "atom:Anthropic:424B4:200:0",
-  "fts:Lumentum:200:29",
-  "fts:Marvell:200:32"
+  "fts:Lumentum:200:30",
+  "fts:Marvell:200:33"
  ]
 }
