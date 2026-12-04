@@ -198,13 +198,13 @@
  },
  "log": [],
  "initialized": true,
- "last_check": "2026-12-04T07:56:57Z",
+ "last_check": "2026-12-04T20:53:05Z",
  "diag": [
-  "fts:Anthropic:200:19",
+  "fts:Anthropic:500:0",
   "atom:Anthropic:S-1:200:0",
   "atom:Anthropic:S-1/A:200:0",
   "atom:Anthropic:424B4:200:0",
-  "fts:Lumentum:200:30",
+  "fts:Lumentum:500:0",
   "fts:Marvell:200:33"
  ]
 }
