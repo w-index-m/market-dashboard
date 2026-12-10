@@ -8473,7 +8473,75 @@
     "usdjpy": "up"
    },
    "scenario": "米FRB利上げピーク論が高まり、インフレ減速で利下げ期待強まる。米景気減速懸念からリスク資産回復、米長期金利低下。日米金利差縮小で円安が継続。"
+  },
+  {
+   "id": "2026-12-10-groq",
+   "date": "2026-12-10",
+   "model": "Groq (openai/gpt-oss-20b)",
+   "snapshot": {
+    "sp500": {
+     "value": 7258.07,
+     "chg20_pct": -3.5,
+     "date": "2026-12-09"
+    },
+    "nikkei": {
+     "value": 59814.039,
+     "chg20_pct": -2.34,
+     "date": "2026-12-10"
+    },
+    "tnx": {
+     "value": 4.937,
+     "chg20_pct": -0.92,
+     "date": "2026-12-09"
+    },
+    "usdjpy": {
+     "value": 161.106,
+     "chg20_pct": 0.86,
+     "date": "2026-12-10"
+    }
+   },
+   "calls": {
+    "sp500": "up",
+    "nikkei": "up",
+    "tnx": "down",
+    "usdjpy": "up"
+   },
+   "scenario": "米国景気回復期待と金利低下で株価上昇、円安進行。"
+  },
+  {
+   "id": "2026-12-10-mistral",
+   "date": "2026-12-10",
+   "model": "Mistral (open-mistral-nemo)",
+   "snapshot": {
+    "sp500": {
+     "value": 7258.07,
+     "chg20_pct": -3.5,
+     "date": "2026-12-09"
+    },
+    "nikkei": {
+     "value": 59814.039,
+     "chg20_pct": -2.34,
+     "date": "2026-12-10"
+    },
+    "tnx": {
+     "value": 4.937,
+     "chg20_pct": -0.92,
+     "date": "2026-12-09"
+    },
+    "usdjpy": {
+     "value": 161.106,
+     "chg20_pct": 0.86,
+     "date": "2026-12-10"
+    }
+   },
+   "calls": {
+    "sp500": "up",
+    "nikkei": "up",
+    "tnx": "down",
+    "usdjpy": "up"
+   },
+   "scenario": "Fed利下げ期待強まり、米景気減速懸念で長期金利低下。日米株高、円安傾向。ただし、米政情不透明性はリスク要因。"
   }
  ],
- "updated_at": "2026-12-09T07:04:15Z"
+ "updated_at": "2026-12-10T10:44:57Z"
 }
