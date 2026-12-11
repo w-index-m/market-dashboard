@@ -315,6 +315,9 @@ OPENROUTER_API_KEY = get_env_var("OPENROUTER_API_KEY", "")
 NVIDIA_API_KEY      = get_env_var("NVIDIA_API_KEY", "")
 DEEPSEEK_API_KEY    = get_env_var("DEEPSEEK_API_KEY", "")
 MISTRAL_API_KEY     = get_env_var("MISTRAL_API_KEY", "")
+# ローカル/自前の Ollama（例: http://localhost:11434）。設定したときだけ最初に試す
+OLLAMA_URL          = get_env_var("OLLAMA_URL", "").rstrip("/")
+OLLAMA_MODEL        = get_env_var("OLLAMA_MODEL", "")
 FINNHUB_API_KEY    = get_env_var("FINNHUB_API_KEY", "")
 ALPHA_VANTAGE_KEY  = get_env_var("ALPHA_VANTAGE_KEY", "")
 FMP_API_KEY        = get_env_var("FMP_API_KEY", "")
@@ -790,7 +793,7 @@ def _gemini_generate(client, **kwargs):
 
 
 _AI_USAGE_LABELS = {"gemini": "Gemini", "groq": "Groq", "mistral": "Mistral", "nvidia": "NVIDIA", "openrouter": "OpenRouter",
-                    "deepseek": "DeepSeek"}
+                    "deepseek": "DeepSeek", "ollama": "Ollama"}
 
 
 def _read_server_metrics() -> dict:
@@ -989,6 +992,32 @@ def render_ai_usage_panel() -> None:
                 columns={"ts": "時刻", "category": "分類", "reason": "詳細"}), use_container_width=True, hide_index=True)
         st.caption("Geminiは内部でモデルを順に試すため、1回の依頼でも複数回と数えることがあります。"
                    "他のAIは1回の依頼を1回と数えます。")
+
+
+@_track_summarize("ollama")
+def summarize_with_ollama(prompt: str, max_tokens: int = 1500, temperature: float = 0.3) -> Tuple[str, str]:
+    """Ollama の /api/chat を呼ぶ。OLLAMA_MODEL が空ならサーバーにある最初のモデルを使う。"""
+    if not OLLAMA_URL:
+        return "⚠️ OLLAMA_URL が設定されていません", ""
+    model = OLLAMA_MODEL
+    try:
+        if not model:
+            tags = requests.get(f"{OLLAMA_URL}/api/tags", timeout=5).json().get("models", [])
+            if not tags:
+                return "⚠️ Ollama にモデルがありません（ollama pull で入れてください）", ""
+            model = tags[0]["name"]
+        resp = requests.post(
+            f"{OLLAMA_URL}/api/chat",
+            json={"model": model, "messages": [{"role": "user", "content": prompt}], "stream": False,
+                  "options": {"num_predict": max_tokens, "temperature": temperature}},
+            timeout=180,
+        )
+        if resp.status_code != 200:
+            return f"⚠️ Ollama {resp.status_code}: {resp.text[:150]}", ""
+        text = (resp.json().get("message") or {}).get("content", "").strip()
+        return (text, model) if text else ("⚠️ Ollama: 空レスポンス", "")
+    except Exception as e:
+        return f"⚠️ Ollama に接続できません: {str(e)[:150]}", ""
 
 
 @_track_summarize("groq")
@@ -1319,6 +1348,11 @@ def summarize_with_mistral(prompt: str, max_tokens: int = 1500, temperature: flo
 # AI呼び出し統合関数
 # ===========================
 def call_ai_with_fallback(prompt: str, max_output_tokens: int = 1500, temperature: float = 0.3) -> Tuple[str, str]:
+    if OLLAMA_URL:
+        # Ollama を設定しているときはローカルを優先し、失敗したら従来どおりクラウドへ
+        _text, _model = summarize_with_ollama(prompt, max_tokens=max_output_tokens, temperature=temperature)
+        if _model:
+            return _text, f"Ollama ({_model})"
     if GENAI_AVAILABLE and GEMINI_API_KEY:
         last_error_msg = ""
         quota_exceeded = False
@@ -1528,11 +1562,11 @@ RRG改善セクター: {_improving}
 _PROVIDER_CALLERS = {
     "groq": summarize_with_groq, "deepseek": summarize_with_deepseek,
     "nvidia": summarize_with_nvidia, "openrouter": summarize_with_openrouter,
-    "mistral": summarize_with_mistral,
+    "mistral": summarize_with_mistral, "ollama": summarize_with_ollama,
 }
 _PROVIDER_LABELS = {
     "groq": "Groq", "deepseek": "DeepSeek", "nvidia": "NVIDIA", "openrouter": "OpenRouter",
-    "mistral": "Mistral",
+    "mistral": "Mistral", "ollama": "Ollama",
 }
 
 
@@ -43314,6 +43348,625 @@ def _disable_browser_translate() -> None:
     )
 
 
+
+# =====================================================
+# ★ クオンツ・ラボ（VaR/GARCH・モンテカルロ・ペアトレード・ファクター回帰・
+#   ウォークフォワード・ポジションサイズ・効率的フロンティア・月別季節性）
+#   計算は numpy/pandas のみ。_qt_ 接頭辞の関数が計算、render_quant_lab が描画。
+# =====================================================
+
+_QT_TD = 252
+_QT_Z = {0.95: 1.6449, 0.99: 2.3263}
+_QT_DEFAULT_TICKERS = "5803.T, 6857.T, VRT, MU, NVDA"
+_QT_EG_CRIT = {"1%": -3.90, "5%": -3.34, "10%": -3.04}  # Engle-Granger 2変数・定数あり（MacKinnon）
+# Kenneth French Data Library（米国の公式ファクター、日次・%表記の CSV を zip で配布）
+_QT_FRENCH_URLS = {
+    "3f": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_daily_CSV.zip",
+    "mom": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Momentum_Factor_daily_CSV.zip",
+}
+# French のデータが取れないときの米国の代用（ETF のロング − ショート）
+_QT_US_ETF_PROXIES = {"MKT": ("SPY", None), "SMB": ("IWM", "SPY"), "HML": ("IWD", "IWF"), "MOM": ("MTUM", "SPY")}
+
+
+def _qt_parse_tickers(text: str) -> list:
+    return list(dict.fromkeys(t.strip().upper() for t in re.split(r"[,\s、]+", text or "") if t.strip()))
+
+
+@st.cache_data(ttl=TTL_DAILY, show_spinner=False)
+def fetch_qt_closes(tickers: tuple, years: int = 5) -> pd.DataFrame:
+    """調整後終値を横に並べる（取れなかった銘柄は列ごと欠ける）。"""
+    if not tickers:
+        return pd.DataFrame()
+    try:
+        raw = yf.download(list(tickers), period=f"{years}y", auto_adjust=True,
+                          progress=False, threads=True)
+    except Exception as e:
+        logger.warning(f"fetch_qt_closes: {e}")
+        return pd.DataFrame()
+    if raw is None or raw.empty:
+        return pd.DataFrame()
+    close = raw["Close"] if isinstance(raw.columns, pd.MultiIndex) else raw[["Close"]].rename(columns={"Close": tickers[0]})
+    if isinstance(close, pd.Series):
+        close = close.to_frame(tickers[0])
+    close.index = pd.to_datetime(close.index).tz_localize(None) if getattr(close.index, "tz", None) else pd.to_datetime(close.index)
+    return close.dropna(how="all", axis=1).sort_index()
+
+
+def _qt_dark(fig, height: int = 380):
+    fig.update_layout(
+        height=height, margin=dict(t=30, b=10, l=10, r=10),
+        paper_bgcolor="#0f172a", plot_bgcolor="#0f172a",
+        font=dict(color="#e2e8f0"),
+        yaxis=dict(tickfont=dict(color="#e2e8f0"), title=dict(font=dict(color="#e2e8f0")), gridcolor="#334155"),
+        xaxis=dict(tickfont=dict(color="#e2e8f0"), gridcolor="#334155"),
+        legend=dict(font=dict(color="#e2e8f0")),
+        hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")),
+    )
+    return fig
+
+
+# ── リスク ───────────────────────────────────────────
+def _qt_var(ret: pd.Series, level: float = 0.95) -> dict:
+    r = ret.dropna()
+    q = r.quantile(1 - level)
+    return {"ヒストリカルVaR": -q,
+            "パラメトリックVaR": -(r.mean() - _QT_Z[level] * r.std()),
+            "CVaR(期待ショートフォール)": -r[r <= q].mean()}
+
+
+def _qt_garch11(ret: pd.Series, horizon: int = 20) -> dict:
+    """分散ターゲティング付き GARCH(1,1)。α・β を格子探索の最尤法で推定する。"""
+    s = ret.dropna()
+    r = (s * 100).to_numpy()
+    r = r - r.mean()
+    var = r.var()
+    grid_a, grid_b = np.meshgrid(np.linspace(0.01, 0.30, 30), np.linspace(0.40, 0.995, 70))
+    mask = (grid_a + grid_b) < 0.999
+    a, b = grid_a[mask], grid_b[mask]
+    omega = var * (1 - a - b)
+    s2 = np.full_like(a, var)
+    ll = np.zeros_like(a)
+    for x in r:
+        ll += -0.5 * (np.log(s2) + x * x / s2)
+        s2 = omega + a * x * x + b * s2
+    i = int(np.argmax(ll))
+    a, b, w = float(a[i]), float(b[i]), float(omega[i])
+    cond = np.empty(len(r) + 1)
+    cond[0] = var
+    for t, x in enumerate(r):
+        cond[t + 1] = w + a * x * x + b * cond[t]
+    pers = a + b
+    h = np.arange(1, horizon + 1)
+    fc = var + pers ** (h - 1) * (cond[-1] - var)
+    return {"alpha": a, "beta": b, "persistence": pers,
+            "half_life": np.log(0.5) / np.log(pers) if pers < 1 else np.inf,
+            "long_vol": np.sqrt(var * _QT_TD) / 100,
+            "cond_vol": pd.Series(np.sqrt(cond[1:] * _QT_TD) / 100, index=s.index),
+            "forecast": pd.Series(np.sqrt(fc * _QT_TD) / 100, index=h),
+            "period_vol": np.sqrt(fc.sum()) / 100}
+
+
+# ── モンテカルロ ────────────────────────────────────
+def _qt_monte_carlo(rets: pd.DataFrame, weights, days: int, n: int, method: str, seed: int = 0) -> np.ndarray:
+    """資産倍率のパス (n, days+1)。ブートストラップは同じ日を全銘柄そろって抜き出し相関を保つ。"""
+    rng = np.random.default_rng(seed)
+    r = rets.dropna().to_numpy()
+    w = np.asarray(weights, dtype=float)
+    if method == "bootstrap":
+        draws = r[rng.integers(0, len(r), (n, days))] @ w
+    else:
+        mu, sd = float(r.mean(0) @ w), float(np.sqrt(w @ np.cov(r.T, ndmin=2) @ w))
+        draws = rng.normal(mu, sd, (n, days))
+    return np.hstack([np.ones((n, 1)), np.cumprod(1 + draws, axis=1)])
+
+
+# ── 回帰・共和分 ────────────────────────────────────
+def _qt_ols(y: pd.Series, X: pd.DataFrame) -> pd.DataFrame:
+    df = pd.concat([y, X], axis=1, join="inner").dropna()
+    yv = df.iloc[:, 0].to_numpy()
+    Xv = np.column_stack([np.ones(len(df)), df.iloc[:, 1:].to_numpy()])
+    coef, *_ = np.linalg.lstsq(Xv, yv, rcond=None)
+    resid = yv - Xv @ coef
+    s2 = resid @ resid / max(len(yv) - Xv.shape[1], 1)
+    se = np.sqrt(np.diag(s2 * np.linalg.pinv(Xv.T @ Xv)))
+    out = pd.DataFrame({"係数": coef, "t値": coef / se}, index=["α(切片)"] + list(X.columns))
+    out.attrs["r2"] = 1 - resid.var() / yv.var() if yv.var() > 0 else np.nan
+    out.attrs["n"] = len(yv)
+    return out
+
+
+def _qt_adf_t(x: np.ndarray, lags: int = 1) -> float:
+    dx = np.diff(x)
+    y = dx[lags:]
+    cols = [x[lags:-1]] + [dx[lags - k:-k] for k in range(1, lags + 1)]
+    X = np.column_stack([np.ones(len(y))] + cols)
+    coef, *_ = np.linalg.lstsq(X, y, rcond=None)
+    resid = y - X @ coef
+    s2 = resid @ resid / max(len(y) - X.shape[1], 1)
+    se = np.sqrt(np.diag(s2 * np.linalg.pinv(X.T @ X)))
+    return float(coef[1] / se[1])
+
+
+def _qt_engle_granger(y: pd.Series, x: pd.Series) -> dict:
+    """log 価格で y = a + b·x を回帰し、残差（スプレッド）の単位根を ADF で調べる。"""
+    df = pd.concat([np.log(y), np.log(x)], axis=1, join="inner").dropna()
+    yv, xv = df.iloc[:, 0].to_numpy(), df.iloc[:, 1].to_numpy()
+    b, a = np.polyfit(xv, yv, 1)
+    spread = pd.Series(yv - (a + b * xv), index=df.index)
+    t = _qt_adf_t(spread.to_numpy())
+    lag = spread.shift().dropna()
+    k = np.polyfit(lag, spread.diff().dropna().loc[lag.index], 1)[0]
+    level = next((lv for lv, c in _QT_EG_CRIT.items() if t < c), None)
+    return {"beta": float(b), "t": t, "verdict": f"共和分あり（{level}水準）" if level else "共和分なし",
+            "half_life": -np.log(2) / k if k < 0 else np.inf, "spread": spread}
+
+
+def _qt_pairs_backtest(y: pd.Series, x: pd.Series, beta: float, spread: pd.Series,
+                       win: int, entry: float, exit_: float) -> pd.DataFrame:
+    z = (spread - spread.rolling(win).mean()) / spread.rolling(win).std()
+    pos, state = [], 0
+    for v in z.to_numpy():
+        if np.isnan(v):
+            state = 0
+        elif state == 0 and v < -entry:
+            state = 1
+        elif state == 0 and v > entry:
+            state = -1
+        elif state != 0 and abs(v) < exit_:
+            state = 0
+        pos.append(state)
+    pos = pd.Series(pos, index=z.index, dtype=float).shift(1).fillna(0)
+    ry, rx = y.pct_change().reindex(z.index), x.pct_change().reindex(z.index)
+    ret = (pos * (ry - beta * rx) / (1 + abs(beta))).fillna(0)
+    return pd.DataFrame({"z": z, "position": pos, "ret": ret, "equity": (1 + ret).cumprod()})
+
+
+# ── 戦略とウォークフォワード ────────────────────────
+def _qt_rsi(c: pd.Series, n: int = 14) -> pd.Series:
+    d = c.diff()
+    up = d.clip(lower=0).ewm(alpha=1 / n, adjust=False, min_periods=n).mean()
+    dn = (-d.clip(upper=0)).ewm(alpha=1 / n, adjust=False, min_periods=n).mean()
+    return 100 - 100 / (1 + up / dn.replace(0, np.nan))
+
+
+def _qt_hold_state(entry: pd.Series, exit_: pd.Series) -> pd.Series:
+    pos, state = [], 0
+    for e, x in zip(entry.to_numpy(), exit_.to_numpy()):
+        state = 1 if (state == 0 and e) else (0 if (state == 1 and x) else state)
+        pos.append(state)
+    return pd.Series(pos, index=entry.index, dtype=float)
+
+
+def _qt_signal(c: pd.Series, name: str, p: dict) -> pd.Series:
+    if name == "移動平均クロス":
+        return (c.rolling(p["fast"]).mean() > c.rolling(p["slow"]).mean()).astype(float)
+    if name == "RSI逆張り":
+        r = _qt_rsi(c, p["n"])
+        return _qt_hold_state(r < p["low"], r > p["high"])
+    mid = c.rolling(p["n"]).mean()
+    sd = c.rolling(p["n"]).std(ddof=0)
+    return _qt_hold_state(c < mid - p["k"] * sd, c > mid)
+
+
+_QT_GRIDS = {
+    "移動平均クロス": [{"fast": f, "slow": s} for f in (5, 10, 20, 30, 50) for s in (50, 75, 100, 150, 200) if f < s],
+    "RSI逆張り": [{"n": n, "low": lo, "high": hi} for n in (7, 14, 21) for lo in (20, 25, 30, 35) for hi in (60, 65, 70, 75)],
+    "ボリンジャー逆張り": [{"n": n, "k": k} for n in (10, 20, 30, 40) for k in (1.5, 2.0, 2.5)],
+}
+
+
+def _qt_strategy_returns(c: pd.Series, name: str, p: dict, cost_bps: float) -> pd.Series:
+    held = _qt_signal(c, name, p).shift(1).fillna(0)          # 当日終値で判定し翌日から保有
+    turnover = held.diff().abs().fillna(held.iloc[0])
+    return held * c.pct_change().fillna(0) - turnover * cost_bps / 10_000
+
+
+def _qt_sharpe(r: pd.Series) -> float:
+    sd = r.std()
+    return float(r.mean() / sd * np.sqrt(_QT_TD)) if sd and sd > 0 else np.nan
+
+
+@st.cache_data(ttl=TTL_DAILY, show_spinner=False)
+def compute_qt_walk_forward(c: pd.Series, name: str, train: int, test: int, cost_bps: float):
+    """学習窓でシャープ最大のパラメータを選び、直後の検証窓だけで使うのを前へずらして繰り返す。"""
+    c = c.dropna()
+    runs = [(p, _qt_strategy_returns(c, name, p, cost_bps)) for p in _QT_GRIDS[name]]
+    oos, rows, start = [], [], train
+    while start + 20 <= len(c):
+        tr, te = c.index[start - train:start], c.index[start:start + test]
+        scored = [(_qt_sharpe(r.loc[tr]), p, r) for p, r in runs]
+        scored = [s for s in scored if s[0] == s[0]]
+        if not scored:
+            break
+        best_s, best_p, best_r = max(scored, key=lambda s: s[0])
+        seg = best_r.loc[te]
+        oos.append(seg)
+        rows.append({"検証開始": str(te[0].date()), "検証終了": str(te[-1].date()),
+                     "選んだパラメータ": ", ".join(f"{k}={v}" for k, v in best_p.items()),
+                     "学習シャープ": best_s, "検証リターン": float((1 + seg).prod() - 1),
+                     "検証シャープ": _qt_sharpe(seg)})
+        start += test
+    return (pd.concat(oos) if oos else pd.Series(dtype=float)), pd.DataFrame(rows)
+
+
+# ── 描画 ─────────────────────────────────────────────
+def _qt_pct_table(df: pd.DataFrame, pct_cols=(), num_cols=()):
+    fmt = {c: "{:.1%}" for c in pct_cols if c in df.columns}
+    fmt.update({c: "{:.2f}" for c in num_cols if c in df.columns})
+    return df.style.format(fmt, na_rep="—")
+
+
+def _qt_render_risk(closes: pd.DataFrame, tk: str, rets: pd.DataFrame):
+    level = st.radio("信頼水準", [0.95, 0.99], horizontal=True, format_func=lambda v: f"{v:.0%}", key="qt_var_level")
+    rows = []
+    for t in closes.columns:
+        r = rets[t].dropna()
+        v = _qt_var(r, level)
+        dd = closes[t].dropna() / closes[t].dropna().cummax() - 1
+        rows.append({"銘柄": t, **v, "年率ボラ": r.std() * np.sqrt(_QT_TD), "最大DD": dd.min()})
+    tbl = pd.DataFrame(rows).set_index("銘柄")
+    st.dataframe(_qt_pct_table(tbl, pct_cols=tbl.columns), width="stretch")
+    st.caption("VaR・CVaR は1日あたりの損失率。ヒストリカルは過去の分布そのまま、パラメトリックは正規分布を仮定。")
+
+    g = _qt_garch11(rets[tk])
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("今のボラ（GARCH・年率）", f"{g['cond_vol'].iloc[-1]:.1%}")
+    c2.metric("20日後の予測ボラ", f"{g['forecast'].iloc[-1]:.1%}")
+    c3.metric("長期平均ボラ", f"{g['long_vol']:.1%}")
+    c4.metric("ショックの半減期", f"{g['half_life']:.0f}日" if np.isfinite(g["half_life"]) else "—")
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(x=g["cond_vol"].index, y=g["cond_vol"], name="GARCH 条件付きボラ", line=dict(color="#38bdf8")))
+    fig.add_trace(go.Scatter(x=g["cond_vol"].index, y=rets[tk].dropna().rolling(20).std() * np.sqrt(_QT_TD),
+                             name="20日実現ボラ", line=dict(color="#94a3b8", width=1)))
+    fig.update_yaxes(tickformat=".0%")
+    st.plotly_chart(_qt_dark(fig), width="stretch")
+    st.caption(f"GARCH(1,1): α={g['alpha']:.3f}, β={g['beta']:.3f}, 持続性 α+β={g['persistence']:.3f}。"
+               f"今後20営業日の合計の値動きの目安は ±{g['period_vol']:.1%}（1σ）。")
+
+
+def _qt_render_mc(closes: pd.DataFrame, rets: pd.DataFrame):
+    c1, c2, c3 = st.columns(3)
+    days = c1.select_slider("期間（営業日）", [21, 63, 126, 252, 504], value=252, key="qt_mc_days")
+    n = c2.select_slider("試行回数", [500, 1000, 2000, 5000], value=2000, key="qt_mc_n")
+    method = c3.radio("方法", ["bootstrap", "normal"], horizontal=True, key="qt_mc_method",
+                      format_func=lambda m: "過去の日次をランダム抽出" if m == "bootstrap" else "正規分布")
+    w = np.full(rets.shape[1], 1 / rets.shape[1])
+    paths = _qt_monte_carlo(rets, w, days, n, method)
+    end = paths[:, -1]
+    pct = np.percentile(paths, [5, 25, 50, 75, 95], axis=0)
+    x = np.arange(days + 1)
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(x=x, y=pct[4], line=dict(width=0), showlegend=False))
+    fig.add_trace(go.Scatter(x=x, y=pct[0], fill="tonexty", fillcolor="rgba(56,189,248,0.15)",
+                             line=dict(width=0), name="5〜95%"))
+    fig.add_trace(go.Scatter(x=x, y=pct[3], line=dict(width=0), showlegend=False))
+    fig.add_trace(go.Scatter(x=x, y=pct[1], fill="tonexty", fillcolor="rgba(56,189,248,0.3)",
+                             line=dict(width=0), name="25〜75%"))
+    fig.add_trace(go.Scatter(x=x, y=pct[2], name="中央値", line=dict(color="#38bdf8")))
+    fig.update_layout(xaxis_title="営業日", yaxis_title="資産倍率（初期=1）")
+    st.plotly_chart(_qt_dark(fig), width="stretch")
+    dd_hit = ((paths / np.maximum.accumulate(paths, axis=1)).min(1) < 0.8).mean()
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("中央値", f"{np.median(end) - 1:+.1%}")
+    m2.metric("5%点（悪いほう）", f"{np.quantile(end, 0.05) - 1:+.1%}")
+    m3.metric("損失になる確率", f"{(end < 1).mean():.0%}")
+    m4.metric("途中で−20%を経験する確率", f"{dd_hit:.0%}")
+    st.caption(f"{', '.join(rets.columns)} の均等配分（毎日リバランス）。過去のリターン分布が続く前提の目安です。")
+
+
+def _qt_render_pairs(closes: pd.DataFrame):
+    if closes.shape[1] < 2:
+        st.info("2銘柄以上を入れてください。")
+        return
+    from itertools import combinations
+    rows = []
+    for a, b in combinations(closes.columns, 2):
+        pair = closes[[a, b]].dropna()
+        if len(pair) < 120:
+            continue
+        r = _qt_engle_granger(pair[a], pair[b])
+        rows.append({"Y": a, "X": b, "ADF t値": r["t"], "判定": r["verdict"],
+                     "ヘッジ比率β": r["beta"], "半減期(日)": r["half_life"]})
+    if not rows:
+        st.info("共通の取引日が足りません。")
+        return
+    scan = pd.DataFrame(rows).sort_values("ADF t値").reset_index(drop=True)
+    st.dataframe(_qt_pct_table(scan, num_cols=["ADF t値", "ヘッジ比率β", "半減期(日)"]), width="stretch")
+    st.caption(f"Engle-Granger 法。ADF t値が臨界値（1%: {_QT_EG_CRIT['1%']}, 5%: {_QT_EG_CRIT['5%']}, "
+               f"10%: {_QT_EG_CRIT['10%']}）より小さいほど、2銘柄の差が平均に戻りやすい。")
+    labels = [f"{r.Y} / {r.X}" for r in scan.itertuples()]
+    pick = st.selectbox("詳しく見るペア", labels, key="qt_pair_pick")
+    y_t, x_t = pick.split(" / ")
+    c1, c2, c3 = st.columns(3)
+    win = c1.slider("zスコアの期間", 20, 120, 60, key="qt_pair_win")
+    entry = c2.slider("エントリー |z|", 1.0, 3.0, 2.0, 0.25, key="qt_pair_entry")
+    exit_ = c3.slider("手仕舞い |z|", 0.0, 1.5, 0.5, 0.25, key="qt_pair_exit")
+    pair = closes[[y_t, x_t]].dropna()
+    eg = _qt_engle_granger(pair[y_t], pair[x_t])
+    bt = _qt_pairs_backtest(pair[y_t], pair[x_t], eg["beta"], eg["spread"], win, entry, exit_)
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(x=bt.index, y=bt["z"], name="スプレッドの z", line=dict(color="#38bdf8")))
+    for lv in (entry, -entry):
+        fig.add_hline(y=lv, line_dash="dash", line_color="#f87171")
+    fig.add_hline(y=0, line_color="#64748b")
+    st.plotly_chart(_qt_dark(fig, 300), width="stretch")
+    fig2 = go.Figure(go.Scatter(x=bt.index, y=bt["equity"], name="ペアトレード資産", line=dict(color="#4ade80")))
+    st.plotly_chart(_qt_dark(fig2, 260), width="stretch")
+    tot = bt["equity"].iloc[-1] - 1
+    st.caption(f"z < −{entry} で {y_t} 買い・{x_t} 売り（β={eg['beta']:.2f}倍）、z > {entry} で逆。"
+               f"|z| < {exit_} で手仕舞い。累積 {tot:+.1%}、シャープ {_qt_sharpe(bt['ret']):.2f}（コスト・空売り費用は含まない）。")
+
+
+def _qt_parse_french_csv(text: str) -> pd.DataFrame:
+    """French ライブラリの CSV（前書き → ',Mkt-RF,…' の見出し → YYYYMMDD 行）を % → 小数で読む。"""
+    lines = text.splitlines()
+    head = next((i for i, ln in enumerate(lines) if ln.startswith(",")), None)
+    if head is None:
+        return pd.DataFrame()
+    cols = [c.strip() for c in lines[head].split(",")[1:]]
+    rows = []
+    for ln in lines[head + 1:]:
+        parts = [x.strip() for x in ln.split(",")]
+        if len(parts) != len(cols) + 1 or not re.fullmatch(r"\d{8}", parts[0]):
+            break
+        rows.append(parts)
+    if not rows:
+        return pd.DataFrame()
+    df = pd.DataFrame([r[1:] for r in rows], columns=cols,
+                      index=pd.to_datetime([r[0] for r in rows], format="%Y%m%d")).astype(float) / 100
+    return df.rename(columns={"Mkt-RF": "MKT", "Mom": "MOM"})
+
+
+@st.cache_data(ttl=TTL_DAILY, show_spinner=False)
+def fetch_qt_french_factors() -> pd.DataFrame:
+    """米国の日次ファクター（MKT=市場−無リスク, SMB, HML, MOM, RF）。取れなければ空。"""
+    import zipfile
+    frames = []
+    for key, url in _QT_FRENCH_URLS.items():
+        try:
+            r = requests.get(url, timeout=20)
+            r.raise_for_status()
+            with zipfile.ZipFile(io.BytesIO(r.content)) as z:
+                text = z.read(z.namelist()[0]).decode("latin-1")
+            df = _qt_parse_french_csv(text)
+        except Exception as e:
+            logger.warning(f"fetch_qt_french_factors({key}): {e}")
+            df = pd.DataFrame()
+        if df.empty and key == "3f":
+            return pd.DataFrame()
+        frames.append(df)
+    return pd.concat(frames, axis=1, join="inner") if len(frames) > 1 and not frames[1].empty else frames[0]
+
+
+@st.cache_data(ttl=TTL_DAILY, show_spinner=False)
+def compute_qt_jp_factors(years: int) -> pd.DataFrame:
+    """日本の日次ファクター。SMB/HML はアプリ既存の日経225ユニバース（_compute_jp_factor_universe）の
+    時価総額・PBR で上下30%のバスケットを作り、等ウェイトの差を取る。MKT は TOPIX ETF（1306.T）。"""
+    uni = _compute_jp_factor_universe()
+    if uni is None or uni.empty:
+        return pd.DataFrame()
+
+    def _ends(col):
+        d = uni.dropna(subset=[col])
+        d = d[d[col] > 0].sort_values(col)
+        n = max(int(len(d) * 0.3), 3)
+        return list(d.head(n)["ティッカー"]), list(d.tail(n)["ティッカー"])
+
+    small, large = _ends("時価総額")
+    cheap, rich = _ends("PBR")
+    closes = fetch_qt_closes(tuple(sorted(set(small + large + cheap + rich + ["1306.T"]))), years)
+    if closes.empty or "1306.T" not in closes:
+        return pd.DataFrame()
+    r = closes.ffill().pct_change()
+
+    def _basket(tks):
+        return r[[t for t in tks if t in r.columns]].mean(axis=1)
+
+    return pd.DataFrame({"MKT": r["1306.T"], "SMB": _basket(small) - _basket(large),
+                         "HML": _basket(cheap) - _basket(rich)}).dropna()
+
+
+def _qt_etf_factors(years: int) -> pd.DataFrame:
+    etfs = tuple(sorted({e for pair in _QT_US_ETF_PROXIES.values() for e in pair if e}))
+    r = fetch_qt_closes(etfs, years).ffill().pct_change()
+    out = {k: r[a] - (r[b] if b else 0) for k, (a, b) in _QT_US_ETF_PROXIES.items()
+           if a in r and (b is None or b in r)}
+    return pd.DataFrame(out).dropna()
+
+
+def _qt_render_factor(closes: pd.DataFrame, tk: str, years: int):
+    region = st.radio("ファクター", ["米国", "日本"], horizontal=True, key="qt_ff_region",
+                      index=1 if tk.endswith(".T") else 0)
+    if region == "米国":
+        fac = fetch_qt_french_factors()
+        source = "Kenneth French Data Library の日次ファクター（市場は無リスク金利を引いた超過リターン）"
+        if fac.empty:
+            fac = _qt_etf_factors(years)
+            source = "French のデータを取得できなかったため ETF の差で近似: SMB=IWM−SPY, HML=IWD−IWF, MOM=MTUM−SPY"
+    else:
+        if not st.session_state.get("qt_jp_factor_on"):
+            st.caption("日経225主要銘柄の時価総額・PBR を集めて SMB・HML を作ります（初回は時間がかかります）。")
+            if st.button("日本のファクターを計算", key="qt_jp_factor_btn"):
+                st.session_state["qt_jp_factor_on"] = True
+                st.rerun()
+            return
+        with st.spinner("日経225銘柄のファクターを計算中…"):
+            fac = compute_qt_jp_factors(years)
+        source = "アプリ既存の日経225ユニバースから作成: SMB=時価総額の下位30%−上位30%、HML=低PBR30%−高PBR30%、MKT=1306.T"
+    if fac.empty:
+        st.warning("ファクターのデータを取得できませんでした。")
+        return
+    y = closes[tk].ffill().pct_change().rename(tk)
+    if "RF" in fac:
+        y = y - fac["RF"].reindex(y.index)
+        fac = fac.drop(columns="RF")
+    def _wk(s):
+        return s.add(1).resample("W-FRI").prod(min_count=1).sub(1)
+
+    res = _qt_ols(_wk(y), fac.apply(_wk))
+    st.dataframe(_qt_pct_table(res, num_cols=["係数", "t値"]), width="stretch")
+    st.caption(f"週次 {res.attrs['n']} 本、決定係数 R²={res.attrs['r2']:.2f}。係数がそのファクターへの感応度で、"
+               f"|t値|>2 なら統計的に意味がある目安。α(切片)は年率で約 {res.loc['α(切片)', '係数'] * 52:+.1%}。"
+               f"データ: {source}。")
+
+
+def _qt_render_walk_forward(closes: pd.DataFrame, tk: str):
+    c1, c2, c3, c4 = st.columns(4)
+    name = c1.selectbox("戦略", list(_QT_GRIDS), key="qt_wf_strat")
+    train = c2.select_slider("学習窓（営業日）", [252, 378, 504, 756], value=504, key="qt_wf_train")
+    test = c3.select_slider("検証窓（営業日）", [63, 126, 252], value=126, key="qt_wf_test")
+    cost = c4.number_input("片道コスト(bps)", value=10.0, step=5.0, min_value=0.0, key="qt_wf_cost")
+    c = closes[tk].dropna()
+    if len(c) < train + 40:
+        st.info("データが短すぎます。期間を長くするか学習窓を短くしてください。")
+        return
+    oos, table = compute_qt_walk_forward(c, name, train, test, cost)
+    if oos.empty:
+        st.info("検証窓を作れませんでした。")
+        return
+    bh = c.pct_change().reindex(oos.index).fillna(0)
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(x=oos.index, y=(1 + oos).cumprod(), name="ウォークフォワード（検証窓のみ）", line=dict(color="#4ade80")))
+    fig.add_trace(go.Scatter(x=oos.index, y=(1 + bh).cumprod(), name="バイ&ホールド", line=dict(color="#94a3b8", dash="dash")))
+    st.plotly_chart(_qt_dark(fig), width="stretch")
+    st.dataframe(_qt_pct_table(table, pct_cols=["検証リターン"], num_cols=["学習シャープ", "検証シャープ"]), width="stretch")
+    st.caption(f"検証窓だけをつないだ成績: シャープ {_qt_sharpe(oos):.2f}（バイ&ホールド {_qt_sharpe(bh):.2f}）。"
+               "学習シャープより検証シャープが大きく落ちる窓が多いほど、過剰最適化の疑いが強い。")
+
+
+def _qt_render_sizing(closes: pd.DataFrame, tk: str, rets: pd.DataFrame):
+    r = rets[tk].dropna()
+    kelly = r.mean() / r.var() if r.var() > 0 else np.nan
+    c1, c2 = st.columns(2)
+    c1.metric(f"{tk} の連続版ケリー（μ/σ²）", f"{kelly:.2f}倍" if kelly == kelly else "—")
+    c2.metric("ハーフケリー", f"{kelly / 2:.2f}倍" if kelly == kelly else "—")
+    st.caption("ケリーは過去の平均と分散をそのまま将来に当てはめた最大成長の目安で、推定誤差に弱い。"
+               "1倍を超える値はレバレッジを意味します。実務では1/2〜1/4に抑えるのが一般的です。")
+    st.markdown("**リスク一定のポジションサイズ**（1回の損失を資金の一定割合に抑える）")
+    last = float(closes[tk].dropna().iloc[-1])
+    hl = closes[tk].dropna()
+    atr = float(hl.diff().abs().rolling(14).mean().iloc[-1])  # 終値ベースの簡易ATR
+    a1, a2, a3, a4 = st.columns(4)
+    equity = a1.number_input("運用資金", value=1_000_000.0, step=100_000.0, min_value=0.0, key="qt_sz_eq")
+    risk = a2.number_input("1回のリスク（%）", value=1.0, step=0.25, min_value=0.05, key="qt_sz_risk") / 100
+    entry = a3.number_input("買値", value=round(last, 2), key="qt_sz_entry")
+    stop = a4.number_input("損切り値", value=round(last - 2 * atr, 2), key="qt_sz_stop",
+                           help="初期値は買値 − 2×ATR(14日、終値ベース)")
+    lot = 100 if tk.endswith(".T") else 1
+    per_share = abs(entry - stop)
+    if per_share <= 0 or entry <= 0:
+        st.info("買値と損切り値を別の値にしてください。")
+        return
+    shares = int(equity * risk / per_share // lot * lot)
+    b1, b2, b3 = st.columns(3)
+    b1.metric("株数", f"{shares:,}" + ("（100株単位）" if lot == 100 else ""))
+    b2.metric("投資額", f"{shares * entry:,.0f}", f"資金の {shares * entry / equity:.0%}" if equity else None)
+    b3.metric("損切り時の損失", f"{shares * per_share:,.0f}")
+
+
+def _qt_render_frontier(rets: pd.DataFrame):
+    if rets.shape[1] < 2:
+        st.info("2銘柄以上を入れてください。")
+        return
+    c1, c2 = st.columns(2)
+    rf = c1.number_input("無リスク金利（年率 %）", value=0.5, step=0.25, key="qt_ef_rf") / 100
+    n = c2.select_slider("試行回数", [2000, 5000, 10000], value=5000, key="qt_ef_n")
+    wk = rets.add(1).resample("W-FRI").prod().sub(1).dropna()
+    mu, cov = wk.mean().to_numpy() * 52, wk.cov().to_numpy() * 52
+    k = wk.shape[1]
+    w = np.vstack([np.random.default_rng(0).dirichlet(np.ones(k), n), np.eye(k), np.full((1, k), 1 / k)])
+    pr, pv = w @ mu, np.sqrt(np.einsum("ij,jk,ik->i", w, cov, w))
+    sh = (pr - rf) / pv
+    picks = {"最大シャープ": int(np.argmax(sh)), "最小分散": int(np.argmin(pv)), "均等配分": len(w) - 1}
+    fig = go.Figure(go.Scatter(x=pv, y=pr, mode="markers", marker=dict(color=sh, colorscale="Viridis", size=4,
+                                                                    showscale=True, colorbar=dict(title="シャープ")),
+                               name="ランダム配分", hoverinfo="skip"))
+    for label, i in picks.items():
+        fig.add_trace(go.Scatter(x=[pv[i]], y=[pr[i]], mode="markers+text", text=[label], textposition="top center",
+                                 marker=dict(size=14, symbol="star", color="#facc15"), name=label))
+    fig.update_layout(xaxis_title="リスク（年率）", yaxis_title="リターン（年率）")
+    fig.update_xaxes(tickformat=".0%")
+    fig.update_yaxes(tickformat=".0%")
+    st.plotly_chart(_qt_dark(fig, 440), width="stretch")
+    tbl = pd.DataFrame({label: w[i] for label, i in picks.items()}, index=wk.columns)
+    summ = pd.DataFrame({label: [pr[i], pv[i], sh[i]] for label, i in picks.items()}, index=["リターン", "リスク", "シャープ"])
+    a, b = st.columns(2)
+    a.dataframe(tbl.style.format("{:.1%}"), width="stretch")
+    b.dataframe(summ.style.format("{:.2f}"), width="stretch")
+    st.caption("週次リターン、空売りなし。過去データで選んだ配分なので、将来の成績は保証されません（各銘柄は現地通貨建て）。")
+
+
+def _qt_render_seasonality(closes: pd.DataFrame, tk: str):
+    m = closes[tk].dropna().resample("ME").last().pct_change().dropna()
+    if len(m) < 12:
+        st.info("1年以上のデータが必要です（期間を長くしてください）。")
+        return
+    ym = m.to_frame("r").assign(年=m.index.year, 月=m.index.month).pivot(index="年", columns="月", values="r")
+    fig = go.Figure(go.Heatmap(z=ym.to_numpy() * 100, x=[f"{c}月" for c in ym.columns], y=[str(i) for i in ym.index],
+                               colorscale="RdYlGn", zmid=0, text=np.round(ym.to_numpy() * 100, 1),
+                               texttemplate="%{text}", colorbar=dict(title="%")))
+    st.plotly_chart(_qt_dark(fig, 60 + 32 * len(ym)), width="stretch")
+    stats = m.groupby(m.index.month).agg(["mean", "median", lambda s: (s > 0).mean(), "count"])
+    stats.columns = ["平均", "中央値", "勝率", "年数"]
+    stats.index = [f"{i}月" for i in stats.index]
+    st.dataframe(_qt_pct_table(stats, pct_cols=["平均", "中央値", "勝率"]), width="stretch")
+    st.caption("月ごとの騰落率。年数が少ない月の傾向は偶然の可能性が高いので、勝率と年数を合わせて見てください。")
+
+
+_QT_TOOLS = ["⚠️ VaR・GARCH", "🎲 モンテカルロ", "🔗 ペアトレード", "📐 ファクター回帰",
+             "🧪 ウォークフォワード", "💰 ポジションサイズ", "📈 効率的フロンティア", "📅 月別季節性"]
+
+
+def render_quant_lab():
+    """クオンツ・ラボ（ボタンで読み込み。選んだ道具だけ計算する）"""
+    st.markdown('<a id="quant-lab"></a>', unsafe_allow_html=True)
+    st.header("🧮 クオンツ・ラボ")
+    if not st.session_state.get("show_quant_lab"):
+        if st.button("🧮 クオンツ・ラボを開く", key="open_quant_lab", width="stretch"):
+            st.session_state["show_quant_lab"] = True
+            st.rerun()
+        st.caption("※ VaR・GARCH・モンテカルロ・ペアトレード・ファクター回帰・ウォークフォワード・ポジションサイズ・効率的フロンティア・月別季節性")
+        return
+    c1, c2 = st.columns([3, 1])
+    text = c1.text_input("銘柄（カンマ区切り、日本株は .T）", value=_QT_DEFAULT_TICKERS, key="qt_tickers")
+    years = c2.select_slider("期間", [2, 3, 5, 10], value=5, format_func=lambda y: f"{y}年", key="qt_years")
+    tickers = _qt_parse_tickers(text)[:12]
+    if not tickers:
+        st.info("銘柄を入れてください。")
+        return
+    with st.spinner("株価を取得中…"):
+        closes = fetch_qt_closes(tuple(tickers), years)
+    missing = [t for t in tickers if t not in closes.columns]
+    if missing:
+        st.warning("取得できなかった銘柄: " + ", ".join(missing))
+    if closes.empty:
+        return
+    sel = st.segmented_control("道具", _QT_TOOLS, default=_QT_TOOLS[0], key="qt_tool")
+    if sel is not None:
+        st.session_state["qt_active_tool"] = sel
+    tool = st.session_state.get("qt_active_tool", _QT_TOOLS[0])
+    rets = closes.ffill().pct_change().dropna(how="all").dropna()
+    needs_one = tool in (_QT_TOOLS[0], _QT_TOOLS[3], _QT_TOOLS[4], _QT_TOOLS[5], _QT_TOOLS[7])
+    tk = st.selectbox("対象銘柄", list(closes.columns), key="qt_one") if needs_one else None
+    if tool == _QT_TOOLS[0]:
+        _qt_render_risk(closes, tk, rets)
+    elif tool == _QT_TOOLS[1]:
+        _qt_render_mc(closes, rets)
+    elif tool == _QT_TOOLS[2]:
+        _qt_render_pairs(closes)
+    elif tool == _QT_TOOLS[3]:
+        _qt_render_factor(closes, tk, years)
+    elif tool == _QT_TOOLS[4]:
+        _qt_render_walk_forward(closes, tk)
+    elif tool == _QT_TOOLS[5]:
+        _qt_render_sizing(closes, tk, rets)
+    elif tool == _QT_TOOLS[6]:
+        _qt_render_frontier(rets)
+    else:
+        _qt_render_seasonality(closes, tk)
+    st.caption("日米をまたぐ銘柄は前日の終値で埋めてそろえています。過去データでの分析で、投資判断の根拠にはなりません。")
+
+
 def main():
     now_jst = datetime.now(JST)
     _disable_browser_translate()
@@ -43632,6 +44285,7 @@ SENDGRID_FROM_EMAIL = "you@example.com"  # SendGridでSingle Sender Verification
         _render_provider_test("NVIDIA", NVIDIA_API_KEY, summarize_with_nvidia)
         _render_provider_test("OpenRouter", OPENROUTER_API_KEY, summarize_with_openrouter)
         _render_provider_test("Mistral", MISTRAL_API_KEY, summarize_with_mistral)
+        _render_provider_test("Ollama", OLLAMA_URL, summarize_with_ollama)
         render_ai_usage_panel()
         render_server_metrics_panel()
 
@@ -44299,6 +44953,10 @@ SENDGRID_FROM_EMAIL = "you@example.com"  # SendGridでSingle Sender Verification
 
     # ★ 高度市場解析
     render_advanced_analytics()
+    st.divider()
+
+    # ★ クオンツ・ラボ（VaR/GARCH・モンテカルロ・ペアトレード・ファクター回帰など）
+    render_quant_lab()
     st.divider()
 
     # 市場データ表示

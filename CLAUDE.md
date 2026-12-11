@@ -95,6 +95,7 @@ ALPHA_VANTAGE_KEY, FINNHUB_API_KEY, FRED_API_KEY (legacy, unused)
 JQUANTS_API_KEY (JP margin/investor-type data; needs paid J-Quants plan for full functionality)
 GOOGLE_SHEETS_ID, GOOGLE_SERVICE_ACCOUNT_JSON  (analytics persistence)
 IPINFO_TOKEN (optional)
+OLLAMA_URL, OLLAMA_MODEL (optional; when OLLAMA_URL is set, call_ai_with_fallback tries Ollama first, then the cloud providers)
 ```
 
 ## Key Implementation Patterns
