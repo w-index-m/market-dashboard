@@ -6092,7 +6092,33 @@
     "tnx": "down",
     "usdjpy": "up"
    },
-   "scenario": "米国景気回復期待と金利低下で株価上昇、日経は輸出減速で下落。金利はインフレ圧力緩和で低下、円はドル高で円安進行。"
+   "scenario": "米国景気回復期待と金利低下で株価上昇、日経は輸出減速で下落。金利はインフレ圧力緩和で低下、円はドル高で円安進行。",
+   "grade": {
+    "graded_on": "2026-12-11",
+    "actual_chg_pct": {
+     "sp500": -3.5,
+     "nikkei": -2.69,
+     "tnx": -0.92,
+     "usdjpy": 1.19
+    },
+    "hits": {
+     "sp500": false,
+     "nikkei": true,
+     "tnx": true,
+     "usdjpy": true
+    },
+    "baseline_hits": {
+     "sp500": false,
+     "nikkei": false,
+     "tnx": true,
+     "usdjpy": true
+    }
+   },
+   "judge": {
+    "verdict": "一部当たり",
+    "reason": "米景気・金利低下予想は利回り下落で一部正解。日経・円安は方向外れ",
+    "judge_model": "Mistral (open-mistral-nemo)"
+   }
   },
   {
    "id": "2026-11-11-mistral",
@@ -6126,7 +6152,33 @@
     "tnx": "down",
     "usdjpy": "up"
    },
-   "scenario": "米FRB利上げペース鈍化期待（インフレ減速、金融緩和シグナル）で米債利回り低下、リスク資産回復。日米成長差拡大（日銀引き締め遅れ）で日経下落。ドル円は米利回り低下・日銀引き締め期待で円安維持。"
+   "scenario": "米FRB利上げペース鈍化期待（インフレ減速、金融緩和シグナル）で米債利回り低下、リスク資産回復。日米成長差拡大（日銀引き締め遅れ）で日経下落。ドル円は米利回り低下・日銀引き締め期待で円安維持。",
+   "grade": {
+    "graded_on": "2026-12-11",
+    "actual_chg_pct": {
+     "sp500": -3.5,
+     "nikkei": -2.69,
+     "tnx": -0.92,
+     "usdjpy": 1.19
+    },
+    "hits": {
+     "sp500": false,
+     "nikkei": true,
+     "tnx": true,
+     "usdjpy": true
+    },
+    "baseline_hits": {
+     "sp500": false,
+     "nikkei": false,
+     "tnx": true,
+     "usdjpy": true
+    }
+   },
+   "judge": {
+    "verdict": "一部当たり",
+    "reason": "米株は下落で逆、日経・10年利・USDJPYは予想通り",
+    "judge_model": "Groq (openai/gpt-oss-20b)"
+   }
   },
   {
    "id": "2026-11-11-nvidia",
@@ -6160,7 +6212,33 @@
     "tnx": "up",
     "usdjpy": "down"
    },
-   "scenario": "株価急落の売られすぎ修正で自律反発、利回り持ち直しも介入警戒で円高進行"
+   "scenario": "株価急落の売られすぎ修正で自律反発、利回り持ち直しも介入警戒で円高進行",
+   "grade": {
+    "graded_on": "2026-12-11",
+    "actual_chg_pct": {
+     "sp500": -3.5,
+     "nikkei": -2.69,
+     "tnx": -0.92,
+     "usdjpy": 1.19
+    },
+    "hits": {
+     "sp500": false,
+     "nikkei": false,
+     "tnx": false,
+     "usdjpy": false
+    },
+    "baseline_hits": {
+     "sp500": false,
+     "nikkei": false,
+     "tnx": true,
+     "usdjpy": true
+    }
+   },
+   "judge": {
+    "verdict": "外れ",
+    "reason": "予想と実際が逆転し、筋書きと矛盾",
+    "judge_model": "Groq (openai/gpt-oss-20b)"
+   }
   },
   {
    "id": "2026-11-12-groq",
@@ -6194,7 +6272,33 @@
     "tnx": "up",
     "usdjpy": "up"
    },
-   "scenario": "米国景気回復期待と金利上昇でS&P上昇、日経は円高圧力と企業業績悪化で下落、10年債はインフレ懸念で利回り上昇、円安は米国金利差拡大で進行"
+   "scenario": "米国景気回復期待と金利上昇でS&P上昇、日経は円高圧力と企業業績悪化で下落、10年債はインフレ懸念で利回り上昇、円安は米国金利差拡大で進行",
+   "grade": {
+    "graded_on": "2026-12-11",
+    "actual_chg_pct": {
+     "sp500": -7.52,
+     "nikkei": -3.08,
+     "tnx": -1.38,
+     "usdjpy": 0.82
+    },
+    "hits": {
+     "sp500": false,
+     "nikkei": true,
+     "tnx": false,
+     "usdjpy": true
+    },
+    "baseline_hits": {
+     "sp500": false,
+     "nikkei": false,
+     "tnx": true,
+     "usdjpy": true
+    }
+   },
+   "judge": {
+    "verdict": "外れ",
+    "reason": "米国景気回復・金利上昇のS&P上昇予想は外れ、円高圧力・業績悪化の日経下落は一部当たるも、債利回り下落と円安は予想と逆転",
+    "judge_model": "Mistral (open-mistral-nemo)"
+   }
   },
   {
    "id": "2026-11-12-mistral",
@@ -6228,7 +6332,33 @@
     "tnx": "down",
     "usdjpy": "up"
    },
-   "scenario": "米FRB利上げペース鈍化期待（6月FOMC）と企業業績改善（Q1修正利益増）でリスクオン。米国債利回り低下、ドル円は日銀金融緩和継続と米利下方修正リスクで160超え目指す。"
+   "scenario": "米FRB利上げペース鈍化期待（6月FOMC）と企業業績改善（Q1修正利益増）でリスクオン。米国債利回り低下、ドル円は日銀金融緩和継続と米利下方修正リスクで160超え目指す。",
+   "grade": {
+    "graded_on": "2026-12-11",
+    "actual_chg_pct": {
+     "sp500": -7.52,
+     "nikkei": -3.08,
+     "tnx": -1.38,
+     "usdjpy": 0.82
+    },
+    "hits": {
+     "sp500": false,
+     "nikkei": false,
+     "tnx": true,
+     "usdjpy": true
+    },
+    "baseline_hits": {
+     "sp500": false,
+     "nikkei": false,
+     "tnx": true,
+     "usdjpy": true
+    }
+   },
+   "judge": {
+    "verdict": "一部当たり",
+    "reason": "10年金利だけ方向一致",
+    "judge_model": "Groq (openai/gpt-oss-20b)"
+   }
   },
   {
    "id": "2026-11-12-nvidia",
@@ -6262,7 +6392,33 @@
     "tnx": "down",
     "usdjpy": "down"
    },
-   "scenario": "米利回り低下で円高進行、介入警戒も。高値圏の米株と円高で日経は重い展開。"
+   "scenario": "米利回り低下で円高進行、介入警戒も。高値圏の米株と円高で日経は重い展開。",
+   "grade": {
+    "graded_on": "2026-12-11",
+    "actual_chg_pct": {
+     "sp500": -7.52,
+     "nikkei": -3.08,
+     "tnx": -1.38,
+     "usdjpy": 0.82
+    },
+    "hits": {
+     "sp500": true,
+     "nikkei": true,
+     "tnx": true,
+     "usdjpy": false
+    },
+    "baseline_hits": {
+     "sp500": false,
+     "nikkei": false,
+     "tnx": true,
+     "usdjpy": true
+    }
+   },
+   "judge": {
+    "verdict": "一部当たり",
+    "reason": "米株・米10年利回り・日経は予想通りだが、ドル円は逆方向で矛盾",
+    "judge_model": "Groq (openai/gpt-oss-20b)"
+   }
   },
   {
    "id": "2026-11-13-groq",
@@ -8541,7 +8697,75 @@
     "usdjpy": "up"
    },
    "scenario": "Fed利下げ期待強まり、米景気減速懸念で長期金利低下。日米株高、円安傾向。ただし、米政情不透明性はリスク要因。"
+  },
+  {
+   "id": "2026-12-11-groq",
+   "date": "2026-12-11",
+   "model": "Groq (openai/gpt-oss-20b)",
+   "snapshot": {
+    "sp500": {
+     "value": 7046.57,
+     "chg20_pct": -7.52,
+     "date": "2026-12-10"
+    },
+    "nikkei": {
+     "value": 57564.609,
+     "chg20_pct": -5.35,
+     "date": "2026-12-11"
+    },
+    "tnx": {
+     "value": 4.929,
+     "chg20_pct": -1.38,
+     "date": "2026-12-10"
+    },
+    "usdjpy": {
+     "value": 161.22,
+     "chg20_pct": 0.84,
+     "date": "2026-12-11"
+    }
+   },
+   "calls": {
+    "sp500": "up",
+    "nikkei": "down",
+    "tnx": "up",
+    "usdjpy": "up"
+   },
+   "scenario": "米国景気回復期待と金利上昇でS&P上昇、日経は円高圧力で下落、10年債利回りはインフレ懸念で上昇、ドル円は円安へ転換"
+  },
+  {
+   "id": "2026-12-11-nvidia",
+   "date": "2026-12-11",
+   "model": "NVIDIA (nvidia/nemotron-3-ultra-550b-a55b)",
+   "snapshot": {
+    "sp500": {
+     "value": 7046.57,
+     "chg20_pct": -7.52,
+     "date": "2026-12-10"
+    },
+    "nikkei": {
+     "value": 57564.609,
+     "chg20_pct": -5.35,
+     "date": "2026-12-11"
+    },
+    "tnx": {
+     "value": 4.929,
+     "chg20_pct": -1.38,
+     "date": "2026-12-10"
+    },
+    "usdjpy": {
+     "value": 161.22,
+     "chg20_pct": 0.84,
+     "date": "2026-12-11"
+    }
+   },
+   "calls": {
+    "sp500": "down",
+    "nikkei": "down",
+    "tnx": "down",
+    "usdjpy": "down"
+   },
+   "scenario": "成長懸念で利回り低下・株安。日米金利差縮小と介入警戒で円高進行。"
   }
  ],
- "updated_at": "2026-12-10T10:44:57Z"
+ "updated_at": "2026-12-11T11:47:09Z"
 }
