@@ -8765,7 +8765,143 @@
     "usdjpy": "down"
    },
    "scenario": "成長懸念で利回り低下・株安。日米金利差縮小と介入警戒で円高進行。"
+  },
+  {
+   "id": "2026-12-12-gemini",
+   "date": "2026-12-12",
+   "model": "Gemini (gemini-3.8-flash)",
+   "snapshot": {
+    "sp500": {
+     "value": 7066.17,
+     "chg20_pct": -6.93,
+     "date": "2026-12-11"
+    },
+    "nikkei": {
+     "value": 57564.609,
+     "chg20_pct": -5.35,
+     "date": "2026-12-11"
+    },
+    "tnx": {
+     "value": 4.883,
+     "chg20_pct": -4.31,
+     "date": "2026-12-11"
+    },
+    "usdjpy": {
+     "value": 161.56,
+     "chg20_pct": 1.05,
+     "date": "2026-12-11"
+    }
+   },
+   "calls": {
+    "sp500": "up",
+    "nikkei": "up",
+    "tnx": "up",
+    "usdjpy": "up"
+   },
+   "scenario": "直近の急落を受けた自律反発で日米株は上昇。米景気の底堅さから米金利が反発し、金利差意識からドル高・円安が再燃する。"
+  },
+  {
+   "id": "2026-12-12-groq",
+   "date": "2026-12-12",
+   "model": "Groq (openai/gpt-oss-20b)",
+   "snapshot": {
+    "sp500": {
+     "value": 7066.17,
+     "chg20_pct": -6.93,
+     "date": "2026-12-11"
+    },
+    "nikkei": {
+     "value": 57564.609,
+     "chg20_pct": -5.35,
+     "date": "2026-12-11"
+    },
+    "tnx": {
+     "value": 4.883,
+     "chg20_pct": -4.31,
+     "date": "2026-12-11"
+    },
+    "usdjpy": {
+     "value": 161.56,
+     "chg20_pct": 1.05,
+     "date": "2026-12-11"
+    }
+   },
+   "calls": {
+    "sp500": "down",
+    "nikkei": "down",
+    "tnx": "up",
+    "usdjpy": "down"
+   },
+   "scenario": "米国金利上昇と企業収益圧迫で株価は弱含み、日経も同調。米10年利回りは引き上げ期待で上昇、ドル円は円高圧力で円高へ。"
+  },
+  {
+   "id": "2026-12-12-mistral",
+   "date": "2026-12-12",
+   "model": "Mistral (open-mistral-nemo)",
+   "snapshot": {
+    "sp500": {
+     "value": 7066.17,
+     "chg20_pct": -6.93,
+     "date": "2026-12-11"
+    },
+    "nikkei": {
+     "value": 57564.609,
+     "chg20_pct": -5.35,
+     "date": "2026-12-11"
+    },
+    "tnx": {
+     "value": 4.883,
+     "chg20_pct": -4.31,
+     "date": "2026-12-11"
+    },
+    "usdjpy": {
+     "value": 161.56,
+     "chg20_pct": 1.05,
+     "date": "2026-12-11"
+    }
+   },
+   "calls": {
+    "sp500": "up",
+    "nikkei": "up",
+    "tnx": "down",
+    "usdjpy": "up"
+   },
+   "scenario": "Fed利下げ期待高まり（9月FOMC）と米景気回復（雇用・消費）でリスクオン。米長期金利低下、ドル円は日銀金利引き下げ懸念で円安。"
+  },
+  {
+   "id": "2026-12-12-nvidia",
+   "date": "2026-12-12",
+   "model": "NVIDIA (nvidia/nemotron-3-ultra-550b-a55b)",
+   "snapshot": {
+    "sp500": {
+     "value": 7066.17,
+     "chg20_pct": -6.93,
+     "date": "2026-12-11"
+    },
+    "nikkei": {
+     "value": 57564.609,
+     "chg20_pct": -5.35,
+     "date": "2026-12-11"
+    },
+    "tnx": {
+     "value": 4.883,
+     "chg20_pct": -4.31,
+     "date": "2026-12-11"
+    },
+    "usdjpy": {
+     "value": 161.56,
+     "chg20_pct": 1.05,
+     "date": "2026-12-11"
+    }
+   },
+   "calls": {
+    "sp500": "up",
+    "nikkei": "down",
+    "tnx": "up",
+    "usdjpy": "down"
+   },
+   "scenario": "米指標緩和で利下げ期待残るもFRB慎重で金利反発、日銀利上げ・介入警戒で円高進行し輸出株重し"
   }
  ],
- "updated_at": "2026-12-11T11:47:09Z"
+ "updated_at": "2026-12-12T12:01:54Z"
 }
