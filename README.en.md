@@ -64,7 +64,9 @@ DeepSeek/NVIDIA/OpenRouter/Mistral, and more) working together. See
   drawdowns, AI summaries of filings, analyst-downgrade backtest and more)
 
 ### 🔮 Forecasts, validation and research
-- 🔮 Nikkei and 🇺🇸 US direction scores, ⚠️ 20-trading-day drawdown risk, 📚 model validation report, 🏁 AI forecast scoreboard, 📅 post-earnings review
+- 🔮 Nikkei and 🇺🇸 US direction scores, ⚠️ 20-trading-day drawdown risk, 📚 model validation report, 🏁 forecast scoreboard (AI forecasts plus 📒 a prediction log scored per strategy mode and model), 📅 post-earnings review
+- 🔒 Locked final test period: data from 2026-01-01 on is held out from model building and scored once, side by side with the training period
+- 🔀 Two-model disagreement: the stock AI review asks two AIs the same question and shows only the items where they differ
 - 🧭 AI multi-model consensus (the same question to several AIs, showing whether bullish/bearish stances agree or split), 🔗 sentiment × price correlation
 - 🔬 Market research AI (sector report from news, rates, VIX and sentiment), 📡 US→Japan sector lead-lag signal (subspace-regularized
   PCA), 🏛️ US Congress stock-trade tracker, 📡 multi-angle media reliability ratings
@@ -215,6 +217,13 @@ To avoid being a black box, here's how the core analytics are computed and where
   stable across all test periods out of 17 candidates (credit spreads, the yield curve, USD/JPY etc.
   flipped direction between periods); a simple historical-frequency lookup on VIX's 1-year percentile
   (AUC ≈ 0.66, alert precision ≈ 1.7x the base rate) beat the more complex ML models.
+- **Locked test period, prediction log and two-model check (added 2026-12)**: borrowed from how large funds use AI.
+  (1) `_LOCKED_TEST` holds out data from 2026-01-01 on from training and tuning and scores it once (a warning appears if
+  the model setup changes after locking). (2) Each morning the strategy modes' picks and the drawdown-risk probability
+  are written to `data/prediction_log.json` and graded about four weeks later against the S&P 500 and by Brier score,
+  so the record has no hindsight bias. (3) The same question goes to two AIs and only the differing items are shown;
+  the pair is picked from configured keys, or set with `SECOND_OPINION_PROVIDERS = "gemini,mistral"`. With only one key,
+  adding a second one turns it on.
 
 ## Architecture and design decisions
 
@@ -348,7 +357,7 @@ notifications run on Actions; the app only reads the results.
 | `mode-backtest.yml` | weekdays 7:50 | 1-/3-year comparison of the strategy modes |
 | `marks-valuation.yml` / `marks-backtest.yml` | weekdays 7:20 / 3rd of month | 💎 Marks-mode valuation and backtest |
 | `earnings-review.yml` | weekdays 7:40 | 📅 Post-earnings review |
-| `ai-forecast-log.yml` | weekdays 7:30 | 🏁 Logs AI forecasts and grades them later |
+| `ai-forecast-log.yml` | weekdays 7:30 | 🏁 Logs AI forecasts and 📒 the strategy modes' picks and drawdown-risk calls, and grades them when due |
 | `selloff-watch.yml` | weekdays 7:45 | 🔎 Sell-off log (`selloff_log.json`) and conditional alerts |
 | `adr-gap-alert.yml` | weekdays 6:45 | JP ADR gaps and overnight Nikkei futures moves |
 | `edgar-watch.yml` | every 6 hours | Watches SEC EDGAR (needs a contact-address secret) |
@@ -376,7 +385,7 @@ data source or AI provider. **Never commit the values.**
 
 | Purpose | Setting names |
 |---|---|
-| AI | `GEMINI_API_KEY`, `GROQ_API_KEY`, `DEEPSEEK_API_KEY`, `NVIDIA_API_KEY`, `OPENROUTER_API_KEY`, `MISTRAL_API_KEY`, (optional) `OLLAMA_URL`, `OLLAMA_MODEL` |
+| AI | `GEMINI_API_KEY`, `GROQ_API_KEY`, `DEEPSEEK_API_KEY`, `NVIDIA_API_KEY`, `OPENROUTER_API_KEY`, `MISTRAL_API_KEY`, (optional) `OLLAMA_URL`, `OLLAMA_MODEL`, `SECOND_OPINION_PROVIDERS` (which two AIs to compare) |
 | Market data | `TIINGO_API_KEY`, `FMP_API_KEY`, `FINNHUB_API_KEY`, `ALPHA_VANTAGE_KEY`, `JQUANTS_API_KEY` (full features need a paid plan) |
 | Translation / mail | `DEEPL_API_KEY`, `SENDGRID_API_KEY`, `SENDGRID_FROM_EMAIL` |
 | Storage / analytics | `GOOGLE_SHEETS_ID`, `GOOGLE_SERVICE_ACCOUNT_JSON`, (optional) `IPINFO_TOKEN`, `GA_MEASUREMENT_ID` |

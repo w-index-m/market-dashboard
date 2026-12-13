@@ -4915,6 +4915,7 @@ def run_backtest_us(symbol: str = "^GSPC", lookback_years: int = 3) -> Dict[str,
             "X":               X,
             "y":               y,
             "composite_scores": composite_scores,
+            "dates":           [str(d.date()) for d in base.index[50:50 + len(y)]],
         }
 
     except Exception as e:
@@ -6097,6 +6098,158 @@ class _BucketRateModel:
         return np.column_stack([1 - p, p])
 
 
+# ── 🔒 最後のテスト期間（固定） ───────────────────────────────────────────────
+# モデルや戦略を作るときに一度も見ない期間をはじめから取り分けておき、最後にそこで1回だけ試す
+# （ヘッジファンドの研究部門が使う「ロックされたテスト期間」の考え方）。
+# start以降のデータは、特徴量・パラメータ・閾値の調整に使わない。学習はstartより前だけで行い、
+# start以降はその学習済みモデルで1回採点するだけにする。locked_on以降に増えるデータは
+# 固定した後に初めて見るデータなので、最も汚れていない検証になる。
+# fingerprintは固定した時点のモデル設定。設定を変えると、取り分けた期間を見ながら調整した
+# 可能性があり「見ていない期間」とは言えなくなるため、画面に注意を出す
+# （その場合はstartとlocked_onを先へ進め、fingerprintを書き直して固定し直す）。
+_LOCKED_TEST = {
+    "start": "2026-01-01",
+    "locked_on": "2026-12-13",
+    "fingerprint": {
+        "us": "dxy_ret5,iwm_rel,nq_ret1,oil_ret1,sp_bb,sp_ret1,sp_ret20,sp_ret5,sp_rsi,"
+              "tnx_ch1,tnx_ch5,vix_level,vix_ret1,vix_ret3,xlf_rel,xlk_rel",
+        "jp": "ewj_ret1,fx_ret1,nk_ma50,nk_mom5,nk_rsi,sp_ret1,tnx_ch1,vix_ch1,vix_level",
+        "dd": "vix_pct252|buckets5|h20|-0.05",
+    },
+}
+
+
+def _locked_fingerprint_ok(key: str, current: str) -> bool:
+    return _LOCKED_TEST["fingerprint"].get(key) == current
+
+
+def _locked_score(p: np.ndarray, yy: np.ndarray, base_rate: float, thr: float) -> Dict[str, Any]:
+    """取り分けた期間での1回きりの採点。基準は学習期間で多かった方を常に答える予測。"""
+    from sklearn.metrics import roc_auc_score
+    _pred = (p >= thr).astype(int)
+    _acc = float((_pred == yy).mean()) * 100
+    _base = float((yy == (1 if base_rate >= 0.5 else 0)).mean()) * 100
+    _n_alert = int(_pred.sum())
+    return {"n": int(len(yy)), "accuracy": round(_acc, 1), "baseline": round(_base, 1),
+            "lift": round(_acc - _base, 1),
+            "auc": round(float(roc_auc_score(yy, p)), 3) if len(np.unique(yy)) == 2 else None,
+            "prevalence": round(float(yy.mean()) * 100, 1),
+            "precision": round(float(yy[_pred == 1].mean()) * 100, 1) if _n_alert else None}
+
+
+def _locked_holdout_eval(dates, X: np.ndarray, y: np.ndarray, make_model=None,
+                         composite: Optional[np.ndarray] = None, gap: int = 1,
+                         threshold_mult: Optional[float] = None) -> Dict[str, Any]:
+    """_LOCKED_TEST["start"]より前（学習・調整に使ってよい期間）と、それ以降（取り分けた期間）に分けて
+    成績を並べる。make_modelがあれば前半だけで学習して後半を1回採点し、前半の成績は前半の中だけの
+    ウォークフォワード検証で出す。compositeは学習しない固定ルールのスコア（>0で上昇予想）。
+    gap: ラベルが先N日を見る場合、前半の最後のN件は答えが後半にまたがるので学習から外す。"""
+    try:
+        _d = pd.DatetimeIndex(pd.to_datetime(list(dates)))
+        X, y = np.asarray(X), np.asarray(y).astype(int)
+        n = min(len(_d), len(y))
+        _d, X, y = _d[:n], X[:n], y[:n]
+        _start, _fresh = pd.Timestamp(_LOCKED_TEST["start"]), pd.Timestamp(_LOCKED_TEST["locked_on"])
+        pre = np.where(_d < _start)[0]
+        post = np.where(_d >= _start)[0]
+        if gap and len(pre) > gap:
+            pre = pre[:-gap]
+        if len(pre) < 100 or len(post) < 20 or len(np.unique(y[pre])) < 2:
+            return {"ok": False, "reason": "取り分けた期間の前後でデータが足りません。"}
+        out: Dict[str, Any] = {"ok": True, "pre_from": str(_d[pre[0]].date()), "post_to": str(_d[post[-1]].date())}
+        _base_rate = float(y[pre].mean())
+        if make_model is not None:
+            _ins = _walk_forward_eval(X[pre], y[pre], make_model, gap=gap, threshold_mult=threshold_mult)
+            if not _ins.get("ok"):
+                return {"ok": False, "reason": "学習期間の検証ができませんでした。"}
+            out["in_sample"] = {"n": len(_ins["oof_y"]), "accuracy": _ins["accuracy"], "baseline": _ins["baseline"],
+                                "lift": _ins["lift"], "auc": _ins["auc"], "prevalence": _ins["prevalence"],
+                                "precision": _ins["precision"]}
+            _m = make_model()
+            _m.fit(X[pre], y[pre])
+            p_post = _m.predict_proba(X[post])[:, 1]
+            _thr = _base_rate * threshold_mult if threshold_mult else 0.5
+        else:
+            _s = np.asarray(composite, dtype=float)[:n]
+            out["in_sample"] = _locked_score(_s[pre], y[pre], _base_rate, 0.0)
+            p_post, _thr = _s[post], 0.0
+        out["holdout"] = _locked_score(p_post, y[post], _base_rate, _thr)
+        _fm = _d[post] >= _fresh
+        out["fresh"] = (_locked_score(p_post[_fm], y[post][_fm], _base_rate, _thr)
+                        if int(_fm.sum()) >= 20 else {"n": int(_fm.sum())})
+        return out
+    except Exception as e:
+        logger.warning(f"[locked_holdout] 評価失敗: {e}")
+        return {"ok": False, "reason": str(e)[:120]}
+
+
+@st.cache_data(ttl=TTL_DAILY * 6, show_spinner=False)
+def compute_locked_holdout_report() -> list:
+    """翌日方向（米・日、固定ルールと機械学習）と20日下落リスクを、固定したテスト期間で採点した一覧。"""
+    rows = []
+    for _kind, _sym, _nm in (("us", "^GSPC", "S&P500"), ("jp", "^N225", "日経平均")):
+        bt = run_backtest_us(_sym, lookback_years=3) if _kind == "us" else run_backtest(_sym, lookback_years=3)
+        if not bt.get("ok") or "dates" not in bt:
+            continue
+        _fp = ",".join(sorted(bt.get("feat_names", [])))
+        _same = _locked_fingerprint_ok(_kind, _fp)
+        rows.append({"model": f"{_nm} 翌日方向（固定ルール）", "same_setup": _same,
+                     **_locked_holdout_eval(bt["dates"], bt["X"], bt["y"], composite=bt["composite_scores"])})
+        if SKLEARN_AVAILABLE:
+            rows.append({"model": f"{_nm} 翌日方向（機械学習）", "same_setup": _same,
+                         **_locked_holdout_eval(bt["dates"], bt["X"], bt["y"],
+                                                make_model=lambda: _make_lr_pipeline(C=0.1))})
+    _dd = compute_drawdown_risk_model()
+    if _dd.get("ok") and _dd.get("locked"):
+        rows.append({"model": "S&P500 20日以内の5%下落（VIXの位置）",
+                     "same_setup": _locked_fingerprint_ok("dd", f"vix_pct252|buckets5|h{_DD_HORIZON}|{_DD_THRESHOLD}"),
+                     **_dd["locked"]})
+    return rows
+
+
+def render_locked_holdout_section():
+    st.markdown("##### 🔒 最後のテスト期間（固定）での成績")
+    st.caption(
+        f"{_LOCKED_TEST['start']}以降を「モデル作りに使わない期間」として取り分け、学習はそれより前だけで行い、"
+        f"取り分けた期間では1回採点するだけにしています。学習期間の成績より大きく悪ければ、"
+        f"過去に合わせすぎている（良く見えすぎている）サインです。{_LOCKED_TEST['locked_on']}に固定し、"
+        f"それ以降に増えるデータは固定後に初めて見るデータです。"
+    )
+    with st.spinner("固定したテスト期間で採点中..."):
+        rows = compute_locked_holdout_report()
+    if not rows:
+        st.info("データを取得できず、今は採点できません。")
+        return
+
+    def _fmt(m: Dict[str, Any], rare: bool) -> str:
+        if not m or "accuracy" not in m:
+            return f"データ待ち（{m.get('n', 0)}日）" if m else "—"
+        _auc = f"AUC {m['auc']:.2f}" if m.get("auc") is not None else "AUC —"
+        if rare:
+            _pr = f"警報時 {m['precision']:.0f}%" if m.get("precision") is not None else "警報なし"
+            return f"{_auc}・{_pr}（平均 {m['prevalence']:.0f}%）・{m['n']}日"
+        return f"{_auc}・的中 {m['accuracy']:.1f}%（基準との差 {m['lift']:+.1f}pt）・{m['n']}日"
+
+    _tbl, _warn = [], []
+    for r in rows:
+        if not r.get("ok"):
+            continue
+        _rare = "下落" in r["model"]
+        _tbl.append({"モデル": r["model"], "学習・調整に使った期間": _fmt(r.get("in_sample"), _rare),
+                     f"取り分けた期間（{_LOCKED_TEST['start']}〜）": _fmt(r.get("holdout"), _rare),
+                     f"固定後の新しいデータ（{_LOCKED_TEST['locked_on']}〜）": _fmt(r.get("fresh"), _rare)})
+        if not r.get("same_setup"):
+            _warn.append(r["model"])
+    if _tbl:
+        st.dataframe(pd.DataFrame(_tbl), width="stretch", hide_index=True)
+    if _warn:
+        st.warning("固定した後でモデルの設定（使う指標）が変わっています: " + "、".join(_warn)
+                   + "。取り分けた期間を見ながら調整した可能性があるため、この期間の成績は参考値です。"
+                   "テスト期間を先へ進めて固定し直してください。")
+    st.caption("AUCは上がる日と下がる日（下落リスクは起きる日と起きない日）を正しく順位付けできているか（0.5=当て推量）。"
+               "取り分けた期間は2026年9月の検証でも一部見ているため、厳密には「固定後の新しいデータ」の列が本番の試験です。")
+
+
 @st.cache_data(ttl=TTL_DAILY * 6, show_spinner=False)
 def compute_drawdown_risk_model() -> Dict[str, Any]:
     """「今後20営業日のうちにS&P500が今日の終値から5%以上下落するか」の確率を、
@@ -6131,6 +6284,8 @@ def compute_drawdown_risk_model() -> Dict[str, Any]:
         X, y = _train[["score"]].values, _train["y"].astype(int).values
 
         ev = _walk_forward_eval(X, y, _BucketRateModel, n_splits=5, gap=_DD_HORIZON, threshold_mult=1.5)
+        _locked = _locked_holdout_eval(_train.index, X, y, make_model=_BucketRateModel,
+                                       gap=_DD_HORIZON, threshold_mult=1.5)
         model = _BucketRateModel().fit(X, y)
         _x_now = np.array([[float(_now.iloc[-1])]])
         _p_now = float(model.predict_proba(_x_now)[0, 1])
@@ -6154,7 +6309,7 @@ def compute_drawdown_risk_model() -> Dict[str, Any]:
             "vix_now": round(float(vix.dropna().iloc[-1]), 2), "vix_pct": round(float(_now.iloc[-1]) * 100, 1),
             "bucket_label": _DD_BUCKET_LABELS[_b_now] if _b_now < 5 else "",
             "as_of": str(_now.index[-1].date()), "n_train": len(y), "train_start": str(_train.index[0].date()),
-            "table": _table, "eval": ev, "history": _hist,
+            "table": _table, "eval": ev, "history": _hist, "locked": _locked,
         }
     except Exception as e:
         logger.error(f"compute_drawdown_risk_model error: {e}", exc_info=True)
@@ -6762,6 +6917,13 @@ def render_ai_forecast_scoreboard():
     pending = [r for r in recs if not r.get("grade")]
     st.caption(f"記録 {len(recs)}件（採点済み {len(graded)}件・期日待ち {len(pending)}件）"
                f"　最初の記録: {min(r['date'] for r in recs)}")
+    _dis_day, _dis = _ai_forecast_disagreements(recs)
+    if _dis_day:
+        if _dis:
+            st.markdown(f"**🔀 {_dis_day}の予想でAIどうしの意見が分かれた指標**")
+            st.dataframe(pd.DataFrame(_dis), width="stretch", hide_index=True)
+        else:
+            st.caption(f"🔀 {_dis_day}の予想は、すべての指標でAIどうしの方向が一致しました。")
 
     if graded:
         rows = []
@@ -6804,6 +6966,276 @@ def render_ai_forecast_scoreboard():
             st.dataframe(pd.DataFrame(_lst), width="stretch", hide_index=True)
     st.caption("4週間の相場予想は偶然の要素が大きく、採点件数が少ないうちは成績の差に意味はありません。"
                "数十件以上たまってから、単純な予想との差を見てください。")
+
+
+# ── 📒 予測の記録と採点（モデル・戦略モード別） ─────────────────────────────────
+# ダッシュボード自身が出した予測を、その日のうちに記録しておき、期日が来たら実際の結果で採点する。
+# 戦略モードは「その日に選ばれていた銘柄」を記録するので、今日の上位銘柄で過去を振り返る
+# バックテスト（後知恵バイアスあり）と違い、選んだ時点では知り得なかった結果だけで採点できる。
+# 記録と採点はGitHub Actions（scripts/ai_forecast_log.py、平日毎朝）が行い、data/prediction_log.jsonに
+# 蓄積する。保有銘柄は扱わない（公開リポジトリのため）。
+_PRED_LOG_PATH = os.path.join(os.path.dirname(__file__), "data", "prediction_log.json")
+_PRED_LOG_HORIZON_DAYS = 28   # 戦略モードの採点までの暦日数（約20営業日）
+_PRED_LOG_BENCH = "^GSPC"
+_PRED_LOG_MODE_LABELS = {
+    "growth": "🌱 長期育成", "momentum": "🚀 モメンタム", "ai_mix": "✨ AIミックス",
+    "optical_mix": "💡 光銘柄ミックス", "dividend_stable": "💰 配当安定", "etf_core": "🌐 分散成長ETF",
+    "stable_growth": "🛡️ 安定成長", "marks": "💎 マークス", "jp_tenbagger": "🚀 日本株10倍株候補",
+}
+
+
+def _pred_log_new_records(today: str, mode_bt: Optional[dict], dd: Optional[dict]) -> list:
+    """今日の予測を記録用の形にする。mode_bt: data/mode_backtest.jsonの中身、dd: compute_drawdown_risk_modelの結果。"""
+    recs = []
+    for _k, _r in ((mode_bt or {}).get("modes") or {}).items():
+        if _r.get("ok") and _r.get("tickers"):
+            recs.append({"id": f"{today}-mode-{_k}", "date": today, "kind": "mode", "source": _k,
+                         "tickers": list(_r["tickers"])[:30],
+                         "basket_as_of": str((mode_bt or {}).get("generated_at", ""))[:10]})
+    if dd and dd.get("ok"):
+        recs.append({"id": f"{today}-dd", "date": today, "kind": "dd", "source": "dd_vix",
+                     "prob": round(dd["prob_now"] / 100, 4), "base_rate": round(dd["base_rate"] / 100, 4)})
+    return recs
+
+
+def _pred_log_symbols(rec: dict) -> list:
+    return rec["tickers"] + [_PRED_LOG_BENCH] if rec["kind"] == "mode" else ["SPY"]
+
+
+def _pred_log_grade(rec: dict, closes: Dict[str, pd.Series], today: Optional[str] = None) -> Optional[dict]:
+    """記録した予測を実際の終値で採点する。まだ期日前・データ不足ならNone。
+    mode: 記録日の終値から_PRED_LOG_HORIZON_DAYS後以降の最初の終値までの、均等加重の騰落とS&P500との差。
+    dd: 記録日の翌日から_DD_HORIZON営業日のうちに、SPYが記録日の終値から_DD_THRESHOLD以上下げたか。"""
+    _d0 = pd.Timestamp(rec["date"])
+    _today = today or str(pd.Timestamp.now().date())
+
+    def _ret(sym: str) -> Optional[float]:
+        _s = closes.get(sym)
+        if _s is None or _s.empty:
+            return None
+        _before = _s[_s.index <= _d0]
+        _after = _s[_s.index >= _d0 + pd.Timedelta(days=_PRED_LOG_HORIZON_DAYS)]
+        if _before.empty or _after.empty:
+            return None
+        return float(_after.iloc[0]) / float(_before.iloc[-1]) - 1
+
+    if rec["kind"] == "mode":
+        _b = _ret(_PRED_LOG_BENCH)
+        if _b is None:
+            return None
+        _rets = [r for r in (_ret(t) for t in rec["tickers"]) if r is not None]
+        if len(_rets) < max(3, len(rec["tickers"]) // 2):
+            return None
+        _basket = float(np.mean(_rets))
+        return {"graded_on": _today, "ret_pct": round(_basket * 100, 2), "bench_pct": round(_b * 100, 2),
+                "excess_pct": round((_basket - _b) * 100, 2), "n_priced": len(_rets)}
+    if rec["kind"] == "dd":
+        _s = closes.get("SPY")
+        if _s is None or _s.empty:
+            return None
+        _before, _after = _s[_s.index <= _d0], _s[_s.index > _d0].iloc[:_DD_HORIZON]
+        if _before.empty or len(_after) < _DD_HORIZON:
+            return None
+        _event = int(float(_after.min()) / float(_before.iloc[-1]) - 1 <= _DD_THRESHOLD)
+        return {"graded_on": _today, "event": _event,
+                "brier": round((rec["prob"] - _event) ** 2, 4), "brier_base": round((rec["base_rate"] - _event) ** 2, 4)}
+    return None
+
+
+def _load_prediction_log() -> list:
+    try:
+        import json as _json_pl
+        with open(_PRED_LOG_PATH, encoding="utf-8") as f:
+            return _json_pl.load(f).get("records", [])
+    except Exception:
+        return []
+
+
+def _pred_log_mode_scores(recs: list) -> pd.DataFrame:
+    """戦略モードごとの成績（採点済みの記録だけ）。平均の超過リターンが高い順。"""
+    rows = []
+    for _k in sorted({r["source"] for r in recs if r.get("kind") == "mode"}):
+        _all = [r for r in recs if r.get("kind") == "mode" and r["source"] == _k]
+        _g = [r["grade"] for r in _all if r.get("grade")]
+        _ex = [g["excess_pct"] for g in _g]
+        rows.append({
+            "戦略モード": _PRED_LOG_MODE_LABELS.get(_k, _k), "記録": len(_all), "採点済み": len(_g),
+            "平均の超過リターン（4週）": f"{np.mean(_ex):+.2f}pt" if _ex else "—",
+            "S&P500に勝った割合": f"{sum(e > 0 for e in _ex) / len(_ex) * 100:.0f}%" if _ex else "—",
+            "平均の騰落（4週）": f"{np.mean([g['ret_pct'] for g in _g]):+.2f}%" if _g else "—",
+            "_sort": float(np.mean(_ex)) if _ex else -1e9,
+        })
+    if not rows:
+        return pd.DataFrame()
+    return pd.DataFrame(rows).sort_values("_sort", ascending=False).drop(columns="_sort")
+
+
+def render_prediction_scorecard():
+    st.markdown("#### 📒 予測の記録と採点（戦略モード・モデル別）")
+    st.caption(
+        "ダッシュボード自身の予測を毎朝記録し、期日が来たら実際の結果で採点します。戦略モードは"
+        "その日に選ばれていた銘柄を均等に持った場合の約4週間の騰落をS&P500と比べ、下落リスクのモデルは"
+        "予測した確率が実際の下落と合っていたか（ブライアースコア）を、いつも平均の確率を答えるだけの予想と比べます。"
+        "モードやモデルを替えるときは、この点数で比べてください。"
+    )
+    recs = _load_prediction_log()
+    if not recs:
+        st.info("記録を始めたところです。平日毎朝記録し、最初の採点は約4週間後に表示されます。")
+        return
+    _graded = [r for r in recs if r.get("grade")]
+    st.caption(f"記録 {len(recs)}件（採点済み {len(_graded)}件）　最初の記録: {min(r['date'] for r in recs)}")
+    _df = _pred_log_mode_scores(recs)
+    if not _df.empty:
+        st.dataframe(_df, width="stretch", hide_index=True)
+    _dd = [r for r in _graded if r.get("kind") == "dd"]
+    _dd_all = [r for r in recs if r.get("kind") == "dd"]
+    if _dd_all:
+        if _dd:
+            _b, _bb = np.mean([r["grade"]["brier"] for r in _dd]), np.mean([r["grade"]["brier_base"] for r in _dd])
+            _skill = (1 - _b / _bb) * 100 if _bb > 0 else None
+            st.markdown(
+                f"- **⚠️ 下落リスク（VIXの位置）**：採点済み{len(_dd)}件、実際に5%下落したのは"
+                f"{sum(r['grade']['event'] for r in _dd)}件。平均の確率を答えるだけの予想と比べた改善は"
+                f"**{_skill:+.0f}%**（プラスなら予想の方が良い）。" if _skill is not None else
+                f"- **⚠️ 下落リスク（VIXの位置）**：採点済み{len(_dd)}件。")
+        else:
+            st.markdown(f"- **⚠️ 下落リスク（VIXの位置）**：記録{len(_dd_all)}件、採点は記録から約20営業日後です。")
+    st.caption("約4週間の成績は偶然の要素が大きく、件数が少ないうちは差に意味はありません。"
+               "数十件たまってから比べてください。投資判断の推奨ではありません。")
+
+
+# ── 🔀 2つのモデルの食い違い ────────────────────────────────────────────────────
+# 同じ質問を2つの別のAIに聞き、答えが分かれた項目だけを見せる。どちらか一方の答えより、
+# 「意見が割れている所」の方が人が確かめるべき所だという考え方。
+# 使うAIは、設定済みのAPIキーがあるものから_JUDGE_PROVIDER_ORDERの順に2つ選ぶ。
+# Streamlitのsecrets（または環境変数）で SECOND_OPINION_PROVIDERS = "gemini,mistral" のように
+# 2つ指定すると、その組み合わせを使う。キーが1つしかない場合は、2つ目のキーを設定すると使えるようになる。
+_TWO_MODEL_FIELDS = {
+    # 項目: 選択肢
+    "1か月の値動き": ("上昇", "横ばい", "下落"),
+    "割高度": ("割安", "適正", "割高"),
+    "需給": ("良好", "中立", "悪化"),
+    "総合": ("前向き", "中立", "慎重"),
+}
+
+
+def _configured_ai_providers() -> list:
+    _ok = {
+        "gemini": bool(GENAI_AVAILABLE and GEMINI_API_KEY), "groq": bool(GROQ_API_KEY),
+        "mistral": bool(MISTRAL_API_KEY), "openrouter": bool(OPENROUTER_API_KEY),
+        "nvidia": bool(NVIDIA_API_KEY), "deepseek": bool(DEEPSEEK_API_KEY),
+    }
+    return [p for p in _JUDGE_PROVIDER_ORDER if _ok.get(p)]
+
+
+def _two_model_providers() -> list:
+    """食い違いを見るのに使う2つのプロバイダー。足りなければ1つ以下のリストを返す。"""
+    _conf = _configured_ai_providers()
+    _pref = [p.strip().lower() for p in str(get_env_var("SECOND_OPINION_PROVIDERS", "") or "").split(",") if p.strip()]
+    _pick = [p for p in _pref if p in _conf][:2]
+    for p in _conf:
+        if len(_pick) >= 2:
+            break
+        if p not in _pick:
+            _pick.append(p)
+    return _pick
+
+
+def _two_model_prompt(subject: str, data_str: str) -> str:
+    _fields = "\n".join(f'  "{k}": {{"answer": "{" / ".join(v)} のどれか", "reason": "25字以内"}},'
+                         for k, v in _TWO_MODEL_FIELDS.items())
+    return f"""あなたは株式アナリストです。次の銘柄を、以下のデータだけを根拠に評価してください。
+
+【銘柄】{subject}
+【データ】
+{data_str}
+
+以下のJSONのみで回答（前後のテキスト不要）:
+{{
+{_fields.rstrip(",")}
+}}"""
+
+
+def _parse_two_model_answer(text: str) -> dict:
+    out = {}
+    for _k, _choices in _TWO_MODEL_FIELDS.items():
+        _m = re.search(rf'"{re.escape(_k)}"\s*:\s*\{{[^}}]*?"answer"\s*:\s*"([^"]*)"(?:[^}}]*?"reason"\s*:\s*"([^"]*)")?',
+                       text or "")
+        if not _m:
+            continue
+        _hit = [c for c in _choices if c in _m.group(1)]
+        if len(_hit) == 1:
+            out[_k] = {"answer": _hit[0], "reason": (_m.group(2) or "")[:40]}
+    return out
+
+
+def _two_model_diff(a: dict, b: dict) -> list:
+    """両方が答えた項目のうち、答えが違うものだけを返す。"""
+    return [k for k in _TWO_MODEL_FIELDS if k in a and k in b and a[k]["answer"] != b[k]["answer"]]
+
+
+@st.cache_data(ttl=TTL_DAILY * 6, show_spinner=False)
+def compute_two_model_diff(subject: str, data_str: str) -> dict:
+    _provs = _two_model_providers()
+    if len(_provs) < 2:
+        return {"ok": False, "reason": "need_second", "providers": _provs}
+    _prompt = _two_model_prompt(subject, data_str)
+    _ans = []
+    with ThreadPoolExecutor(max_workers=2) as _ex:
+        for _text, _model in _ex.map(lambda p: _call_single_ai_provider(p, _prompt, 1500, 0.2), _provs):
+            _ans.append({"model": _model or "", "parsed": _parse_two_model_answer(_text) if _text else {}})
+    if not all(a["parsed"] for a in _ans):
+        return {"ok": False, "reason": "no_answer", "providers": _provs}
+    _a, _b = _ans
+    _both = [k for k in _TWO_MODEL_FIELDS if k in _a["parsed"] and k in _b["parsed"]]
+    return {"ok": True, "a": _a, "b": _b, "compared": _both, "diff": _two_model_diff(_a["parsed"], _b["parsed"])}
+
+
+def render_two_model_diff(subject: str, data_str: str, key: str) -> None:
+    """ボタンを押したときだけ2つのAIに聞き、答えが分かれた項目だけを表示する。"""
+    _state_key = f"two_model_{key}"
+    if st.button("🔀 2つのAIで食い違いを確認", key=f"btn_{_state_key}", width="stretch"):
+        with st.spinner("2つのAIに同じ質問をしています..."):
+            st.session_state[_state_key] = compute_two_model_diff(subject, data_str)
+    res = st.session_state.get(_state_key)
+    if not res:
+        return
+    if not res.get("ok"):
+        if res.get("reason") == "need_second":
+            st.info("使えるAIが1つしか設定されていないため比べられません。GroqやMistralなど2つ目のAPIキーを"
+                    "設定するか、SECOND_OPINION_PROVIDERS で2つのプロバイダーを指定すると使えます。")
+        else:
+            st.warning("どちらかのAIから使える回答が得られませんでした。時間をおいて試してください。")
+        return
+    _ma, _mb = res["a"]["model"], res["b"]["model"]
+    if not res["diff"]:
+        st.success(f"{_ma} と {_mb} の答えは、比べた{len(res['compared'])}項目すべてで一致しました。")
+        return
+    st.markdown(
+        f"**2つのAIの答えが分かれた項目（{len(res['diff'])}/{len(res['compared'])}）**　"
+        "ここが、自分で確かめる価値のある所です。")
+    st.dataframe(pd.DataFrame([{
+        "項目": k,
+        _ma: f"{res['a']['parsed'][k]['answer']}（{res['a']['parsed'][k]['reason']}）",
+        _mb: f"{res['b']['parsed'][k]['answer']}（{res['b']['parsed'][k]['reason']}）",
+    } for k in res["diff"]]), width="stretch", hide_index=True)
+    st.caption("どちらが正しいかは分かりません。投資判断の推奨ではありません。")
+
+
+def _ai_forecast_disagreements(recs: list) -> tuple:
+    """最新の記録日に、AIどうしで予想の方向が分かれた指標だけを返す。"""
+    if not recs:
+        return None, []
+    _last = max(r["date"] for r in recs)
+    _day = [r for r in recs if r["date"] == _last]
+    out = []
+    for _k, _a in _AI_FORECAST_ASSETS.items():
+        _calls = {(_provider_of(r.get("model", "")) or "?"): r["calls"][_k] for r in _day if _k in r.get("calls", {})}
+        if len(_calls) >= 2 and len(set(_calls.values())) > 1:
+            out.append({"指標": _a[1],
+                        f"{_a[2]}と予想": "、".join(p for p, c in _calls.items() if c == "up"),
+                        f"{_a[3]}と予想": "、".join(p for p, c in _calls.items() if c == "down")})
+    return _last, out
 
 
 # 2026-09に実施した下落予測の特徴量検証の結果（scripts/debug_dd_experiment.py、2012-09〜2026-09の
@@ -6909,6 +7341,8 @@ def render_model_validation_report():
         "VIX1つだけの単純な方法に負けました。指標を増やすほど良くなるとは限りません。\n"
         "- VIXが効くのは「値動きの荒さは続きやすい」という性質（ボラティリティ・クラスタリング）があるためです。"
     )
+
+    _safe_section(render_locked_holdout_section)
 
     # ③ 時間軸ごとの見方
     st.markdown("##### ③ 時間軸ごとに見るべきものが違う")
@@ -23982,16 +24416,16 @@ def render_stock_screener():
                 ai_stock_evaluation.clear()
                 st.rerun()
 
+        data_str = (
+            f"価格:{d['price']:,.2f} 前日比:{d['chg_pct']:+.1f}% RSI:{d['rsi']:.1f}\n"
+            f"52週位置:{d['pos52']:.0f}% 出来高比率:{d['vol_ratio']:.2f}x\n"
+            f"空売り:{d['short_pct']:.1f}% 機関保有:{d['inst_pct']:.1f}%\n"
+            f"50日MA乖離:{d['ma50_dev']:+.1f}%\n"
+            f"PER:{d['per'] or 'N/A'} PBR:{d['pbr'] or 'N/A'} "
+            f"PSR:{d['psr'] or 'N/A'} EV/EBITDA:{d['ev_eb'] or 'N/A'}\n"
+            f"目標株価乖離:{d['upside']:+.0f}% ({d['n_analyst']}人) 推奨:{d['recommend'] or 'N/A'}"
+        )
         if run_ai:
-            data_str = (
-                f"価格:{d['price']:,.2f} 前日比:{d['chg_pct']:+.1f}% RSI:{d['rsi']:.1f}\n"
-                f"52週位置:{d['pos52']:.0f}% 出来高比率:{d['vol_ratio']:.2f}x\n"
-                f"空売り:{d['short_pct']:.1f}% 機関保有:{d['inst_pct']:.1f}%\n"
-                f"50日MA乖離:{d['ma50_dev']:+.1f}%\n"
-                f"PER:{d['per'] or 'N/A'} PBR:{d['pbr'] or 'N/A'} "
-                f"PSR:{d['psr'] or 'N/A'} EV/EBITDA:{d['ev_eb'] or 'N/A'}\n"
-                f"目標株価乖離:{d['upside']:+.0f}% ({d['n_analyst']}人) 推奨:{d['recommend'] or 'N/A'}"
-            )
             with st.spinner(f"🤖 {sel_symbol} をAI評価中..."):
                 comment, model = ai_stock_evaluation(
                     sel_symbol, info["name"], info["sector"], data_str, quarter,
@@ -24013,6 +24447,8 @@ def render_stock_screener():
                 st.caption(f"🤖 {model} | {quarter} | ⚠️ 情報提供目的のみ・投資助言ではありません")
         else:
             st.info("「🤖 AI評価を生成」を押すと総合評価が表示されます")
+        render_two_model_diff(f"{sel_symbol} {info['name']}（{info['sector']}）", data_str,
+                              key=f"screener_{sel_symbol}_{quarter}")
 
 
 # 日本語銘柄名 → ティッカー のローカル対応表（Yahoo Finance検索APIが日本語社名に
@@ -45027,7 +45463,7 @@ SENDGRID_FROM_EMAIL = "you@example.com"  # SendGridでSingle Sender Verification
     # ===================================================
     tab_jp_pred, tab_us_pred, tab_dd_pred, tab_report, tab_fc, tab_er = st.tabs(
         ["🇯🇵 日本株（日経平均）", "🇺🇸 米国株（S&P500/NASDAQ/ダウ）", "⚠️ 下落リスク（20日）", "📚 検証レポート",
-         "🏁 AIの答え合わせ", "📅 決算後レビュー"])
+         "🏁 予測の答え合わせ", "📅 決算後レビュー"])
     with tab_jp_pred:
         _safe_section(render_nikkei_prediction)
     with tab_us_pred:
@@ -45038,6 +45474,8 @@ SENDGRID_FROM_EMAIL = "you@example.com"  # SendGridでSingle Sender Verification
         _safe_section(render_model_validation_report)
     with tab_fc:
         _safe_section(render_ai_forecast_scoreboard)
+        st.divider()
+        _safe_section(render_prediction_scorecard)
     with tab_er:
         _safe_section(render_earnings_review)
     st.divider()

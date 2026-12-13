@@ -62,7 +62,9 @@
 
 ### 🔮 予測・検証・リサーチ
 - 🔮 日経平均・🇺🇸 米国株の方向性予測スコア、⚠️ 今後20営業日の下落リスク、📚 予測モデルの検証レポート、
-  🏁 AIの予想の答え合わせ、📅 決算後レビュー
+  🏁 予測の答え合わせ（AIの予想と、📒 戦略モード・モデル別の予測の記録と採点）、📅 決算後レビュー
+- 🔒 最後のテスト期間（固定）: 2026年1月以降をモデル作りに使わない期間として取り分け、学習期間の成績と並べて採点
+- 🔀 2つのAIの食い違い: 銘柄のAI評価で同じ質問を2つのAIに聞き、答えが分かれた項目だけを表示
 - 🧭 AIマルチモデル合意度（同じ問いを複数のAIに投げ、強気/弱気が揃うか割れるかを表示）、🔗 センチメント×株価の相関分析
 - 🔬 マーケットリサーチAI（ニュース・金利・VIX・センチメントから注目セクターをレポート化）、📡 日米業種リードラグシグナル
   （部分空間正則化付きPCA）、🏛️ 米議員の株トレード監視、📡 メディア信頼度の多角分析
@@ -210,6 +212,12 @@ yfinanceから実際に取得してAgent Cに渡しています。他モード�
   （信用スプレッド・イールドカーブ・ドル円等は期間によって向きが反転）、VIXの1年内の位置から
   過去の発生割合を出す単純な方法（AUC約0.66、警報時の的中率は平均の約1.7倍）が
   複雑な機械学習モデルより良い成績でした。
+- **固定したテスト期間・予測の記録・2つのAIの比較（2026-12追加）**: 大手ファンドのAI活用のやり方を参考に、
+  ①`_LOCKED_TEST`で2026-01-01以降を学習・調整に使わない期間として固定し、そこで1回だけ採点（設定を変えたら注意表示）、
+  ②戦略モードがその日に選んだ銘柄と下落リスクの確率を毎朝`data/prediction_log.json`に記録し、約4週間後に
+  S&P500との差・ブライアースコアで採点（後知恵バイアスのない成績）、
+  ③同じ質問を2つのAIに聞き、答えが分かれた項目だけを表示（使うAIは設定済みのキーから自動で選び、
+  `SECOND_OPINION_PROVIDERS = "gemini,mistral"` のように指定も可能。キーが1つだけなら2つ目を設定すると使える）。
 
 ## アーキテクチャと設計判断
 
@@ -333,7 +341,7 @@ docs/                            分析メモ（docs/analysis/）と、このREA
 | `mode-backtest.yml` | 平日 7:50 | 戦略モードごとの1年・3年の成績比較 |
 | `marks-valuation.yml` / `marks-backtest.yml` | 平日 7:20 / 毎月3日 | 💎マークスモードの割安度・過去検証 |
 | `earnings-review.yml` | 平日 7:40 | 📅決算後レビュー |
-| `ai-forecast-log.yml` | 平日 7:30 | 🏁AIの予想の記録と答え合わせ |
+| `ai-forecast-log.yml` | 平日 7:30 | 🏁AIの予想と📒戦略モード・下落リスクの予測を記録し、期日が来たら採点 |
 | `selloff-watch.yml` | 平日 7:45 | 🔎急落の記録（`selloff_log.json`）と条件付き通知 |
 | `adr-gap-alert.yml` | 平日 6:45 | 日本株ADRの乖離・日経先物の夜間の動きを通知 |
 | `edgar-watch.yml` | 6時間ごと | SEC EDGARの書類を監視（連絡先のSecretが必要） |
@@ -361,7 +369,7 @@ streamlit run app.py
 
 | 用途 | 設定名 |
 |---|---|
-| AI | `GEMINI_API_KEY`, `GROQ_API_KEY`, `DEEPSEEK_API_KEY`, `NVIDIA_API_KEY`, `OPENROUTER_API_KEY`, `MISTRAL_API_KEY`, （任意）`OLLAMA_URL`, `OLLAMA_MODEL` |
+| AI | `GEMINI_API_KEY`, `GROQ_API_KEY`, `DEEPSEEK_API_KEY`, `NVIDIA_API_KEY`, `OPENROUTER_API_KEY`, `MISTRAL_API_KEY`, （任意）`OLLAMA_URL`, `OLLAMA_MODEL`, `SECOND_OPINION_PROVIDERS`（2つのAIの比較に使う組み合わせ） |
 | 市場データ | `TIINGO_API_KEY`, `FMP_API_KEY`, `FINNHUB_API_KEY`, `ALPHA_VANTAGE_KEY`, `JQUANTS_API_KEY`（有料プランで全機能） |
 | 翻訳・メール | `DEEPL_API_KEY`, `SENDGRID_API_KEY`, `SENDGRID_FROM_EMAIL` |
 | 保存・アクセス解析 | `GOOGLE_SHEETS_ID`, `GOOGLE_SERVICE_ACCOUNT_JSON`, （任意）`IPINFO_TOKEN`, `GA_MEASUREMENT_ID` |

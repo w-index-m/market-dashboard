@@ -254,3 +254,10 @@ Streamlit Cloud's shared IP is throttled by Yahoo for bulk yfinance calls, so he
 - **EDGAR**: `edgar_watch.py` はAnthropicのS-1/S-1/A/424B4を見つけると、`scripts/s1_extract.py` で本文から該当箇所（売上・損益・取引先の集中・計算資源・資金・リスク）を抜き出して `data/anthropic_s1_extract.json` に保存（本文はフォルダ内で最大のhtm）。Lumentum・Marvellは合併関連書類（8-K/S-4/425/DEFM14A/SC 13D）を監視。
 - **ヘルス監視**: `health_monitor.py` の `content_problems`（急落ログの空・古さ・指数が全て同一・スクリーナー800未満・ニュースメモが14日超）。`edgar-watch.yml` も監視対象。
 - **保有のストレステスト**: `render_holdings_stress_test` / `_stress_impact`（非公開データは画面上でのみ計算）。
+
+## Features added 2026-12 (where to look)
+
+- **🔒 Locked test period**: `_LOCKED_TEST` (start/locked_on/fingerprint), `_locked_holdout_eval`, `compute_locked_holdout_report`, `render_locked_holdout_section` (in 📚 検証レポート). Do not move `start` or tune features while looking at the held-out results; if the model features change, update the fingerprint *and* move `start`/`locked_on` forward.
+- **📒 Prediction log**: `_pred_log_*`, `render_prediction_scorecard` (🏁 予測の答え合わせ tab). `scripts/ai_forecast_log.py` → `prediction_log()` records the strategy modes' picks (from `data/mode_backtest.json`) and the drawdown-risk probability daily into `data/prediction_log.json`, and grades after 28 days. Never log holdings.
+- **🔀 Two-model disagreement**: `compute_two_model_diff` / `render_two_model_diff` (button in the screener's 🤖 AI総合評価 tab), `_ai_forecast_disagreements`. Provider pair from configured keys in `_JUDGE_PROVIDER_ORDER`, or secret `SECOND_OPINION_PROVIDERS="gemini,mistral"`.
+- Docs: `docs/changelog-2026-12-13*.md/.pptx`, `docs/github-actions*.md` (all workflows, JST times, scripts, outputs, secret names). Decks: `node docs/slides/build_changelog.js ja|en <out>`.
