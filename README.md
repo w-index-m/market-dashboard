@@ -1,20 +1,18 @@
-<a id="japanese"></a>
+# 📊 Market Dashboard（AI Sentiment Index）
 
-# 📊 Market Dashboard
+**日本語** ｜ [English](README.en.md)
 
 日本株・米国株のマクロ環境からセンチメント分析、日本株特化のファクター分析、AIマルチエージェントによる
 個別銘柄診断・ポートフォリオ提案、そして実際の取引記録管理までを1つに統合した
 [Streamlit](https://streamlit.io/) 製マーケットダッシュボードです。
 
 🤖 単なる株価表示ツールではなく、**AIマルチエージェント**（マクロ分析→銘柄分析→ポートフォリオ組み立ての
-3段階、5社のAIプロバイダーを自動フォールバック）と、**10種類以上の外部API・データソース**
-（yfinance・Tiingo・FMP・BLS・FRED・J-Quants・Finnhub・Gemini/Groq/DeepSeek/NVIDIA/OpenRouter等）を
+3段階、最大7つのAIプロバイダーを自動フォールバック）と、**10種類以上の外部API・データソース**
+（yfinance・Tiingo・FMP・BLS・FRED・J-Quants・Finnhub・Gemini/Groq/DeepSeek/NVIDIA/OpenRouter/Mistral等）を
 組み合わせて動いている点が特徴です。詳しくは[AIマルチエージェント・パイプライン](#aiマルチエージェントパイプライン)と
 [データソースと冗長化戦略](#データソースと冗長化戦略)をご覧ください。
 
-📝 English explanation is also available further down this page → [Jump to English version](#english)
-
-**🔗 公開URL: [windex.streamlit.app](https://windex.streamlit.app/)** ｜ [🇺🇸 English version ↓](#english)
+**🔗 公開URL: [windex.streamlit.app](https://windex.streamlit.app/)** ｜ 📄 スライド資料: [日本語](docs/market-dashboard-overview.pptx) / [English](docs/market-dashboard-overview.en.pptx)
 
 > ⚠️ 本アプリで表示される情報・AIによる分析コメントは投資判断の参考情報であり、投資の助言や勧誘を
 > 目的としたものではありません。実際の投資判断はご自身の責任で行ってください。
@@ -30,6 +28,8 @@
 - [本番運用で踏んだ落とし穴と対処](#本番運用で踏んだ落とし穴と対処)
 - [データソースと冗長化戦略](#データソースと冗長化戦略)
 - [技術構成・ファイル構成](#技術構成)
+- [自動実行ジョブ（GitHub Actions）](#自動実行ジョブgithub-actions)
+- [ローカルでの起動と設定](#ローカルでの起動と設定)
 
 ---
 
@@ -49,6 +49,27 @@
 - 🎛 先物・オプション市場の分析 — VIX期間構造、SKEW・VVIX、個別銘柄のオプション（建玉・IV・マックスペイン）、CFTC先物ポジション（ヘッジファンド等の買い越し・売り越し）
 - 🧭 セクター別の資金の流れ（米国11セクター・日本TOPIX-17）、🧪 マークス型の選定ルールを後知恵なしで過去に当てはめた検証
 
+### 🔦 光通信・AIインフラ株と急落の見張り
+- 📰 光通信・AIインフラ株 今日の背景 — 大きく動いた日だけAIが要約（静かな日はAIを呼ばない）。手動で更新する
+  出所・確認状況つきのニュースメモ（`data/news_memo.json`）も表示
+- 🔀 買収スプレッド（発表済み案件の理論価値・スプレッド・年率換算）、💳 AI設備投資の資金繰り（大手6社の営業CF・設備投資・FCF）、
+  ⚡ AIと電力の地図（手作業メモ）、🌙 日本株の夜間価格（ADRの円換算・日経先物）
+- 📡 光通信 vs 半導体の期間リターン比較、🔦 光通信・AIインフラ バスケット、🔥 テーマ動向解説、📊 決算ベース指数予測（SOX・光通信バスケット）
+- 🔎 急落の広がり確認（光通信/AIインフラ/半導体大型/メモリ/AIの資金繰りのグループ別騰落）、🧭 反転チェックリスト
+  （RSI・ボリンジャー・キーリバーサル・VIX・金利。検証表は月1回自動再計算）、⚖️ 売り・買いの圧力の推定、💾 メモリ株の見方
+- 💸 AIインフラ投資マネーフロー、🔍 銘柄の需給・バリュエーション評価、📈 自由入力の銘柄チャート分析（年別比較・ドローダウン・
+  開示書類のAI要約・アナリスト格下げの検証など）
+
+### 🔮 予測・検証・リサーチ
+- 🔮 日経平均・🇺🇸 米国株の方向性予測スコア、⚠️ 今後20営業日の下落リスク、📚 予測モデルの検証レポート、
+  🏁 AIの予想の答え合わせ、📅 決算後レビュー
+- 🧭 AIマルチモデル合意度（同じ問いを複数のAIに投げ、強気/弱気が揃うか割れるかを表示）、🔗 センチメント×株価の相関分析
+- 🔬 マーケットリサーチAI（ニュース・金利・VIX・センチメントから注目セクターをレポート化）、📡 日米業種リードラグシグナル
+  （部分空間正則化付きPCA）、🏛️ 米議員の株トレード監視、📡 メディア信頼度の多角分析
+- 🧮 クオンツ・ラボ（ボタンで開く）— VaR・GARCH・モンテカルロ・ペアトレード・ファクター回帰・ウォークフォワード・
+  ポジションサイズ・効率的フロンティア・月別季節性
+- 🔬 高度市場解析（重いのでボタンで読み込み）、📰 マーケットニュースボード・RSS・TDnet自動解析
+
 ### 🇯🇵 日本株特化の分析ツール
 - モメンタムランキング、日本株シャープレシオTOP10（日経225主要銘柄・ベンチマーク日経平均）
 - 🔍 AI開示評価（LLM as a Judge）— 保有銘柄のTDnet適時開示を、全銘柄まとめて1回のAI呼び出しで
@@ -63,11 +84,13 @@
   機関投資家保有・インサイダー取引（米国株、Finnhub優先・yfinance予備）
 
 ### 🤖 AI分析・シグナル（トレーディングプロジェクト）
-ログインすると、自分の保有銘柄に対してAIが3段階のマルチエージェント構成で投資判断を行います
+専用ページ（`/?page=trading`）にログインすると、「🤖 AI分析・シグナル」「✏️ 取引記録入力」「💰 損益・ポートフォリオ」
+「💴 配当サマリ」の4タブが使えます。自分の保有銘柄に対してAIが3段階のマルチエージェント構成で投資判断を行います
 （詳細は[後述](#aiマルチエージェントパイプライン)）。
 
 - 🌱長期育成（S&P600＝小型株指数）/ ⚡モメンタム / ✨Claude AIミックス / 💡光銘柄ミックス / 🏦高配当ディフェンシブ（配当・財務で選ぶ）/
-  🪨チャート形状（チャートの形だけで選ぶ）/ 💎マークス（価格と価値を最重視）/ 🚀日本株10倍株候補 の8つの投資戦略モードを切り替え可能。
+  🪨チャート形状（チャートの形だけで選ぶ）/ 💎マークス（価格と価値を最重視）/ 🚀日本株10倍株候補 / 🌐分散成長ETF（VT・VTI・VUG・VIG）
+  の9つの投資戦略モードを切り替え可能。
   各モードの過去1年・3年リターン、最大下落、シャープレシオの比較表付き（GitHub Actionsが毎日事前計算。モード名のⓘで主な銘柄を表示）
 - ハワード・マークスの考え方を参考にした**判断の原則（14項目）**を、AIの銘柄選定・保有銘柄の判定に組み込み（書籍の本文は使わず要点を言い換え）。
   予想PER・来期の利益成長・過熱の有無は、アナリスト予想から**コードで機械計算**してAIに渡す（AIに数字を作らせない）
@@ -84,6 +107,8 @@
 - 🎯 目標と進捗（到達確率・必要な積立額）、💴 税金と手取りの目安（売却益・配当・新NISA枠）
 - 🎲 オプション市場が織り込む決算前の想定変動幅、🕴 インサイダー売買（保有米国株）
 - 📝 売買の理由メモと答え合わせ、🏁 AIの売買判断の成績表（30日後に自動採点）、🔒 優待銘柄を売買判断から外すロック
+- ✅ 保有銘柄のチェックリスト（自分で決めた損切りライン・RSI）、🧯 保有のストレステスト、🔎 急落と保有の重なり、
+  📅 決算前チェック（想定変動幅と過去の決算後の動き）。保有銘柄の判定は画面上だけで計算し、リポジトリには保存しません
 - 🔔 保有銘柄のアラート通知（急落・損切り/利確ライン・高値からの下落・VIX）と、毎朝のLINE/Slack配信（重要度つきニュース）。通知のみで売買は行いません
 - CSV/Excelダウンロード対応
 
@@ -188,7 +213,7 @@ yfinanceから実際に取得してAgent Cに渡しています。他モード�
 
 ## アーキテクチャと設計判断
 
-`app.py` は約40,000行の単一ファイルですが、一貫して以下の3層構造に従っています。
+`app.py` は約45,000行の単一ファイルですが、一貫して以下の3層構造に従っています。
 
 ```
 fetch_* / compute_*   … データ取得・計算。@st.cache_data でキャッシュ。st.* は一切呼ばない
@@ -257,7 +282,7 @@ main()                … トップレベルのエントリーポイント
 | 米国債の公式利回り・CPI | 米財務省・FRED（CSV）・BLS | — |
 | 売買の理由メモ・目標・ロック等の個人データ | Google Sheets（非公開） | — |
 | 日本株の東証スタンダード小型株一覧（10倍株候補） | JPX公式上場銘柄一覧（data_j.xlsx） | — |
-| AIコメント生成 | Gemini | Groq → DeepSeek → NVIDIA NIM → OpenRouter |
+| AIコメント生成 | （任意）自前のOllama → Gemini | Groq → DeepSeek → NVIDIA NIM → OpenRouter → Mistral |
 
 ## 技術構成
 
@@ -266,7 +291,7 @@ main()                … トップレベルのエントリーポイント
 | フレームワーク | [Streamlit](https://streamlit.io/) |
 | 言語 | Python 3.11 |
 | データ取得 | yfinance, Tiingo, FMP, BLS API, FRED (CSV), J-Quants API v2, Finnhub, Alpha Vantage |
-| AI（自動フォールバック） | Gemini → Groq → DeepSeek → NVIDIA NIM → OpenRouter |
+| AI（自動フォールバック） | （任意）Ollama → Gemini → Groq → DeepSeek → NVIDIA NIM → OpenRouter → Mistral |
 | 最適化 | scipy.optimize（平均分散最適化・シャープレシオ最大化）, scikit-learn, xgboost |
 | 永続化 | Google Sheets（gspread） — 取引記録・配当キャッシュ・アクセスログ等 |
 | 可視化 | Plotly, Matplotlib |
@@ -278,7 +303,7 @@ main()                … トップレベルのエントリーポイント
 ## ファイル構成
 
 ```
-app.py                          アプリ本体（ページ全体を構成する単一ファイル、約40,000行）
+app.py                          アプリ本体（ページ全体を構成する単一ファイル、約45,000行）
 analytics.py                    アクセス解析（ページビュー・地域/UA検出・Google Sheets連携）
 slack_bot.py                    Slackメンションに応答する常時稼働Bot（別デプロイ）
 scripts/
@@ -287,323 +312,71 @@ scripts/
   holdings_alerts.py            保有銘柄のアラート（急落・損切り等）をLINE/Slackへ通知（売買はしない）
   precompute_*.py               事前計算（S&P600/日経/上昇銘柄/モード別バックテスト/決算レビュー/先物ポジション/業績/オプション 等）
   health_monitor.py             Actionsの失敗とデータの鮮度を毎朝確認し、問題がある時だけ通知
-data/                            事前計算した公開データ（JSON）。保有銘柄に紐づくデータは含めない
+  selloff_watch.py              急落の広がりを毎朝記録し、条件に当たった日だけLINE/Slackへ通知
+  edgar_watch.py                SEC EDGARの書類（AnthropicのS-1、Lumentum・Marvellの合併関連）を監視
+  adr_gap_alert.py              日本株ADRの円換算と東証終値の乖離、日経先物の夜間の動きを通知
+  debug_*.py                    確認用の単発スクリプト（汎用の銘柄だけを使用）
+data/                            事前計算した公開データ（JSON）と手作業メモ（ニュース・買収案件・電力地図）。保有銘柄に紐づくデータは含めない
+docs/                            分析メモ（docs/analysis/）と、このREADMEのスライド版（.pptx）
 .github/workflows/               上記スクリプトを定時実行するGitHub Actions、およびpush/PR時のCI
 ```
 
-実際に動いているものは公開URL（[windex.streamlit.app](https://windex.streamlit.app/)）からご利用ください。
+## 自動実行ジョブ（GitHub Actions）
 
-<br>
+時刻は日本時間（JST）。「平日」の朝の実行は、米国の取引日の翌朝（火〜土）です。重い取得や通知はすべてActionsで動き、アプリは結果を読むだけです。
 
----
----
-
-<br>
-
-<a id="english"></a>
-
-# 📊 Market Dashboard (English)
-
-A [Streamlit](https://streamlit.io/)-based market dashboard that unifies macro market context, sentiment
-analysis, Japan-equity-focused factor analysis, an AI multi-agent stock/portfolio advisor, and real trade
-record management for both Japanese and US equities.
-
-🤖 This isn't just a price-quote viewer — it's built around an **AI multi-agent pipeline** (macro analysis
-→ per-stock analysis → portfolio assembly, with automatic fallback across 5 AI providers) and **10+
-external APIs and data sources** (yfinance, Tiingo, FMP, BLS, FRED, J-Quants, Finnhub, Gemini/Groq/
-DeepSeek/NVIDIA/OpenRouter, and more) working together. See
-[The AI multi-agent pipeline](#the-ai-multi-agent-pipeline) and
-[Data sources and redundancy](#data-sources-and-redundancy) for details.
-
-**🔗 Live: [windex.streamlit.app](https://windex.streamlit.app/)** | [🇯🇵 日本語版 ↑](#japanese)
-
-> ⚠️ Information and AI-generated commentary shown in this app are for reference only and do not
-> constitute investment advice or a solicitation to trade. Investment decisions are your own responsibility.
-
----
-
-## Table of Contents
-
-- [What this app does](#what-this-app-does)
-- [The AI multi-agent pipeline](#the-ai-multi-agent-pipeline)
-- [Methodology transparency (formulas and known limits)](#methodology-transparency-formulas-and-known-limits)
-- [Architecture and design decisions](#architecture-and-design-decisions)
-- [Production incidents and fixes](#production-incidents-and-fixes)
-- [Data sources and redundancy](#data-sources-and-redundancy)
-- [Tech stack and file layout](#tech-stack)
-
----
-
-## What this app does
-
-### 🌐 Market overview (top page)
-- Watchlist cards (with sparklines) for Nikkei 225, Dow, S&P 500, NASDAQ, SOX, VIX, FX, commodities, and
-  US Treasury yields (5Y/10Y/30Y)
-- Shiller CAPE, OECD Composite Leading Indicator (CLI), and the next FOMC meeting's implied hike/cut
-  probability (derived from Fed Funds futures)
-- Fear & Greed Index and a composite sentiment score
-- 🐻 Bear-market risk gauge, 📉 pattern matching against historical crash episodes (2008, COVID, etc.)
-  using a composite of indicators
-- 🔄 Sector rotation (RRG chart), ensemble price-direction models for Nikkei 225 and the US market
-- 📅 US/Japan economic calendar with automatic actual-vs-forecast reconciliation (NFP, CPI, FOMC, etc.)
-- 📰 Cross-source Japanese news aggregation (Yahoo! Finance, Kabutan, Minkabu, TDnet, Nikkei/Reuters RSS)
-- 🏢 J-REITs, MLIT's Tokyo residential price index, and 🌱 long-horizon (20 to ~46 years) compounding simulations for US stocks, REITs and Treasuries
-- 🔥 Rising-stock screener — ~1,330 names across the S&P 500 (large caps), the **S&P 600 (the US small-cap index)** and the Nikkei 225, filtered by horizon, return, overheating, volume and Sharpe ratio
-- 🎛 Futures & options analysis — VIX term structure, SKEW/VVIX, a per-ticker option explorer (open interest, IV, max pain), and CFTC futures positioning
-- 🧭 Sector money-flow view (11 US sectors, TOPIX-17), and 🧪 a point-in-time backtest of Marks-style selection rules (no look-ahead)
-
-### 🇯🇵 Japan-equity-focused analysis tools
-- Momentum ranking, and a Sharpe-ratio TOP10 (Nikkei 225 constituents, benchmarked against the index)
-- 🔍 AI disclosure scoring (LLM-as-a-Judge) — scores TDnet timely disclosures for held tickers on
-  importance, price impact, sentiment, and urgency, in a single batched AI call across all holdings
-- 🔮 Forward-earnings screening (yfinance forward PER/EPS cross-referenced with J-Quants earnings data)
-- 📏 Size-factor (SMB) and 💰 value-factor (HML) analysis, plus 🌟 CAPM-based value-creation analysis
-  (ROE vs. cost of equity), with the Ito Report's ROE ≥ 8% benchmark shown for reference
-- 📐 ROIC-WACC analysis — profitability against total invested capital (including debt), computed in bulk
-  across the Nikkei 225 constituents
-- 🔥 Supply/demand screens (volume surges, VWAP deviation), 📊 price-pattern screens (52-week highs/lows,
-  moving-average deviation, golden/dead crosses)
-- Margin balance data (J-Quants V2, falling back to irbank.net), US institutional holdings and insider
-  trading (Finnhub primary, yfinance fallback)
-
-### 🤖 AI Analysis & Signals (trading project)
-After logging in, your holdings are analyzed by a 3-stage AI multi-agent pipeline (see
-[below](#the-ai-multi-agent-pipeline) for details).
-
-- Eight switchable strategy modes — 🌱 Growth (S&P 600 small-cap index tenbagger screener), ⚡ Momentum, ✨ Claude AI Mix,
-  💡 Claude Optical Mix, 🏦 High-Dividend Defensive (picked on dividends and financials), 🪨 Chart Shape (picked on the
-  price chart alone), 💎 Marks (price-vs-value first), and 🚀 JP Tenbagger Candidates (TSE Standard small caps) — with a
-  comparison table of 1-/3-year returns, max drawdown and Sharpe ratio (precomputed daily by GitHub Actions)
-- A 14-item set of decision principles inspired by Howard Marks' investment philosophy (paraphrased, not quoted) is built
-  into the AI's stock selection and holdings judgments. Forward PER, next-year EPS growth and overheating flags are
-  computed deterministically from analyst estimates and handed to the AI — the AI is never asked to invent numbers
-- Parallel fetch and Japanese-language AI summarization of news/earnings for each held ticker, with
-  streaming progress display
-- Automatic recommended-portfolio generation based on budget and risk tolerance — stock selection is the
-  AI's qualitative call, but allocation weights are solved by real mean-variance optimization
-  (`scipy.optimize`, Sharpe-ratio maximization over 2 years of daily returns), not an AI guess
-
-### 💰 Trade records & portfolio management
-- Add, edit, and delete trade records (persisted to Google Sheets, per user account)
-- Unrealized P&L and market value for open positions, normalized to JPY even for mixed US/JP holdings,
-  with asset-class allocation breakdown
-- Day-over-day / week-over-week / month-over-month / year-over-year performance tracking, based on daily
-  snapshots recorded automatically via GitHub Actions
-- Dividend summary (monthly actuals, projected dividends = last year's same month × expected dividend growth, 📈 dividend-growth
-  forecast, 💹 analyst EPS estimates, high-yield picks)
-- 📊 Fundamentals — look-through EPS/BPS (Σ shares × per-share value) for the whole portfolio, per-ticker quarterly revenue/
-  profit/capex, and PER history with the current PER's percentile against its own ~10-year history
-- 📐 Risk & forward simulation — past crashes (2020/2022/2008…) applied to today's holdings, beta/alpha, up/down capture, four
-  expected-return methods side by side (blended / risk-linked / EPS-growth / fixed), and long-history S&P 500 × beta to reproduce deep drawdowns
-- 🎯 Goal tracker (probability of reaching a target, required monthly contribution) and 💴 tax & take-home estimates (sale gains, dividends, new-NISA room)
-- 🎲 Option-implied earnings moves and 🕴 insider trading for US holdings
-- 📝 Trade rationale notes with later review, 🏁 a scoreboard that scores the AI's holdings judgments after 30 days, and 🔒 locking
-  benefit-driven (yūtai) holdings out of trade decisions
-- 🔔 Holdings alerts (sharp drops, stop-loss/profit lines, drawdown from highs, VIX) and a morning LINE/Slack digest (with news
-  importance tags). Notification only — the app never trades
-- CSV/Excel export
-
----
-
-## The AI multi-agent pipeline
-
-"Generate recommended portfolio" doesn't rely on a single AI call — it runs three agents with distinct
-roles in sequence.
-
-```
-Agent A (macro analysis) ──┐
-                           ├─▶ Agent B (per-stock analysis, parallel) ─▶ Agent C (portfolio assembly)
-Candidate scoring ─────────┘        │
-(no AI — pure computation)          ▼
-                           Verification: auto-detect and drop
-                           analysis that contradicts the real data
-```
-
-| Stage | Role | Input | Output |
-|---|---|---|---|
-| Candidate scoring | Score by price momentum (**no AI**) | 3m/6m/1y returns, budget affordability | Top 15–18 tickers |
-| Agent A | Macro market analysis | Fear&Greed, VIX, crash risk, sector RRG | Bullish/bearish stance, sectors to watch |
-| Agent B | Per-stock analysis (parallel, one call per ticker) | Price/returns + Agent A's stance | Score, merits/demerits, buy/hold/exclude |
-| Verification | Cross-checks Agent B's output against the real data | Agent B's conclusion vs. its score/return direction | Drops contradictory picks |
-| Agent C | Final portfolio assembly | Agent A + verified Agent B results | Allocation, entry prices, stop-loss levels |
-
-**Why three stages instead of one:** stuffing everything into a single giant prompt makes it easy for the
-model to recycle boilerplate reasoning across tickers, or to reach a conclusion that contradicts the data
-it was given, without anyone noticing. Splitting the roles — and running a lightweight, code-only
-consistency check on Agent B's output before it ever reaches Agent C — lets us drop clearly-wrong reasoning
-before it reaches the final result.
-
-**Anti-fabrication measures:** this pipeline has a hard constraint — Agent A and Agent B are only ever given
-price and return data. Fundamental metrics like ROIC, ROE, or P/E are never fetched or passed in. Agent C's
-prompt used to include a few-shot example with an invented figure like "ROIC 45%," which the model would
-naturally imitate, fabricating plausible-sounding fundamentals it was never given for other tickers. Both
-the instructions and the example have since been rewritten to rely only on the momentum data actually
-provided, and Agent C's own output now goes through the same regex-based fabricated-metric check used for
-Agent B. If anything still slips through, it's surfaced in the UI with a "⚠️ unverified figures" badge
-rather than presented as fact.
-
-**The one exception, 🌱 Growth mode:** this mode alone runs a "tenbagger candidate screen" over S&P600
-small-caps ($500M–$5B market cap), and actually fetches gross margin, ROE, insider ownership %, and
-debt/EBITDA from yfinance to pass to Agent C. Unlike every other mode, these specific fields are real data,
-so the AI is explicitly permitted to cite them as evidence.
-
----
-
-## Methodology transparency (formulas and known limits)
-
-To avoid being a black box, here's how the core analytics are computed and where they fall short.
-
-- **Sharpe ratio**: `(annualized return − 0.5% risk-free rate) ÷ annualized volatility`, benchmarked
-  against the Nikkei 225. A trailing 1-year figure — not a guarantee of future performance.
-- **CAPM cost of equity**: `risk-free rate (Japan 10Y JGB yield) + β × 5% equity risk premium`, with β
-  regressed against the Nikkei 225. A simplified model that will diverge from a real-world WACC.
-- **Fed hike/cut probability**: backs out the current effective rate from a non-meeting month's CME
-  30-Day Fed Funds futures price, then compares it to the meeting month's price (a days-weighted blend of
-  pre- and post-meeting rates) to solve for the implied post-meeting rate. This assumes a simple
-  "hold vs. one 25bp move" two-outcome split, not CME FedWatch's full multi-scenario probability
-  distribution.
-- **Strategy-mode backtests (1y/3y)**: the ✨ AI Mix, 💡 Optical Mix, and 🏦 Dividend Stable modes backtest
-  their fixed theme baskets, equally weighted. The 🌱 Growth, ⚡ Momentum, and 🪨 Stable Growth modes,
-  however, rank "today's top tickers" and evaluate that basket retroactively — carrying real **look-ahead
-  bias** (the numbers will look better than what the strategy would have actually returned if run live 1–3
-  years ago). This is called out directly in the UI.
-- **Supply/demand and price-pattern screens**: these detect statistical patterns in past price/volume data
-  only — they cannot identify the actual *cause* of a move (e.g., a specific fund's forced liquidation).
-- **Rate-of-rise in yields (one signal in 🐻 Bear Market Risk Assessment)**: flags danger not by the
-  *level* of the US 10-year yield (a relative benchmark that shifts across eras) but by how fast it rose
-  over the trailing 12 months, since pace correlates with market stress more consistently than level.
-  Thresholds are a rule of thumb calibrated against 2022 (+2.7pt in ~10 months, coinciding with a bear
-  market) and Q4 2018 (a mere +0.8pt/year still preceded a sharp selloff) — not a statistically optimized
-  cutoff. Even with yields already elevated, a mild 12-month rise scores this one signal toward "safe
-  zone" (the level itself is separately covered by the yield-curve and credit-spread signals).
-- **Real yield vs. r-star (one item in the 💡 rate/inflation card)**: as a rough gauge of "how much room
-  is left" for rates to rise, the card compares the 10-year yield minus inflation (real yield) against
-  the NY Fed's r-star (neutral real rate) estimate. The real-yield figure itself shifts depending on
-  whether core or headline CPI is used, and the two can disagree — this app shows both side by side and
-  treats that disagreement as a signal in itself (being on the borderline) rather than picking one. r-star
-  is itself an estimate the NY Fed periodically revises, not a fixed ground truth.
-- **Validating the prediction models (📚 validation report tab)**: models are evaluated walk-forward
-  on data they were never trained on (scaling refit per training window; an embargo gap when label
-  windows overlap), reporting not just accuracy but the edge over an "always predict up" baseline,
-  AUC, and probability calibration. Result: **next-day direction calls — both the rule-based score
-  and the ML model — do not beat that baseline**, so those gauges are now labeled as reference-only
-  signals. For **"will the S&P 500 fall 5%+ within 20 trading days"**, only volatility measures were
-  stable across all test periods out of 17 candidates (credit spreads, the yield curve, USD/JPY etc.
-  flipped direction between periods); a simple historical-frequency lookup on VIX's 1-year percentile
-  (AUC ≈ 0.66, alert precision ≈ 1.7x the base rate) beat the more complex ML models.
-
-## Architecture and design decisions
-
-`app.py` is a single ~40,000-line file, but it consistently follows a three-layer pattern:
-
-```
-fetch_* / compute_*   … data fetching and computation. Cached with @st.cache_data. Never calls st.*
-render_*              … Streamlit rendering, called in sequence from main()
-main()                … top-level entry point
-```
-
-- **Parallel prefetching**: four slow economic-calendar API calls are kicked off in a `ThreadPoolExecutor`
-  ahead of the rest of the page render, so they don't block other sections.
-- **Batched fetches throughout**: rather than hitting an API once per ticker, the app consistently uses
-  `yf.download(tickers, ...)` to fetch in one batch and then slices per ticker — cutting both latency and
-  rate-limit exposure.
-- **Consolidated AI calls**: instead of calling the AI once per held position, many features gather all
-  tickers' data into a single prompt and make one AI call — important given free-tier AI quota limits.
-- **Numbers and AI commentary are kept separate**: earnings figures and fundamentals are always computed
-  deterministically in Python; the AI is only ever asked for short qualitative commentary, to avoid
-  numeric hallucination.
-- **Heavy work is precomputed on GitHub Actions**: bulk Yahoo Finance requests from Streamlit Cloud's shared IP fail often, so
-  candidate lists, backtests, fundamentals, options and futures positioning are computed on a schedule. Public data is committed
-  to `data/*.json`; anything tied to a user's holdings goes to a **private Google Sheet**. The app only reads (and computes
-  live only when a cache is stale).
-- **No personal data in a public repo**: holdings, trade records and amounts never appear in the repository, logs or probe
-  scripts — they are read from Google Sheets at runtime.
-- **Automated health monitoring**: every morning a job checks for failed Actions runs and stale data, and notifies LINE/Slack
-  only when something is wrong (`scripts/health_monitor.py`).
-
-## Production incidents and fixes
-
-A running log of real issues found in production and how they were resolved.
-
-- **React `removeChild` crashes**: calling `st.markdown(unsafe_allow_html=True)` once per item in a loop
-  would occasionally crash against React's DOM diffing. Fixed by batching multi-row HTML into a single
-  `st.markdown()` call, or — where per-row buttons are required — replacing raw HTML with
-  `st.container(border=True)` plus Streamlit's native colored-Markdown syntax.
-- **Access logging silently stopped for six weeks**: a fix meant to prune stale rows from the "realtime"
-  active-sessions Google Sheet was calling `delete_rows()` once per stale row. Given this app's sparse
-  traffic pattern, that meant dozens of individual write requests on nearly every pageview, which
-  repeatedly exhausted the Sheets API quota and took down the access-log write in the very same function
-  call. Fixed by capping the operation at exactly two API calls (one read, one batched write) regardless
-  of backlog size.
-- **`st.tabs()` renders every tab, visible or not**: Streamlit's `st.tabs()` re-executes every tab's body
-  on every script run regardless of which tab is selected, so a single heavy tab slowed down the whole
-  page. Replaced with a hand-rolled `st.segmented_control()` + `if/elif` switch so only the active tab's
-  code actually runs.
-- **gspread 6.x's argument-order change**: `Worksheet.update()`'s argument order changed from
-  `(range_name, values)` to `(values, range_name)` between versions. Calling it in the old order doesn't
-  raise — it silently **writes to the wrong place**, which is a nasty bug to catch. Call sites now carry an
-  explicit comment warning about this trap.
-- **Inconsistent reliability across external data sources**: Japanese stock prices from yfinance can
-  diverge from the real price, so the app falls back through Tiingo → Minkabu → yfinance. PCE/Core PCE
-  were dropped entirely after FRED's CSV endpoint started timing out persistently — rather than retry a
-  dead endpoint forever, the indicator was simply removed.
-- **The Gemini SDK was dead for almost a year**: the `google-generativeai` package hit EOL at the end of
-  August 2025 and lost all support by the end of November 2025. Because the error message was being
-  masked twice over — a hardcoded generic string shown instead of the real exception — nobody noticed that
-  Gemini alone had stopped working for months. Migrated to the new SDK (`google-genai`) and, at the same
-  time, fixed every AI provider's fallback path to surface its actual failure reason (429/404/402/etc.)
-  in the UI instead of a canned message.
-
-## Data sources and redundancy
-
-| Data | Primary source | Fallback |
+| ワークフロー | いつ | 何をするか |
 |---|---|---|
-| Japanese stock prices | Tiingo | Minkabu → yfinance |
-| US stocks, indices, FX, commodities | yfinance | — |
-| Economic indicators (CPI, NFP, FOMC actuals) | FMP API | BLS API |
-| OECD Composite Leading Indicator | OECD SDMX API | yfinance yield curve (10Y–3M) as a proxy |
-| Shiller CAPE | multpl.com (scraped) | — |
-| Margin balance / investor-type flows (JP) | J-Quants API v2 (paid plan required) | irbank.net (free, no breakdown) |
-| US institutional holdings / insider trading | Finnhub | yfinance |
-| S&P 600 (small-cap index) constituents | SPDR SPSM / iShares IJR official holdings | GitHub mirror → Wikipedia |
-| S&P 500 / Nikkei 225 constituents | Wikipedia (fetched with a User-Agent) | 30 representative names |
-| Futures positioning (hedge funds etc.) | US CFTC TFF report (public) | — |
-| Tokyo residential price index | MLIT Real Estate Price Index (residential) | — |
-| Official Treasury yields / CPI | US Treasury, FRED (CSV), BLS | — |
-| Personal data (rationale notes, goals, locks) | Google Sheets (private) | — |
-| AI commentary generation | Gemini | Groq → DeepSeek → NVIDIA NIM → OpenRouter |
+| `ci.yml` | push・PR時 | `py_compile`による構文チェックとRuff lint |
+| `precompute-sp600-candidates.yml` | 毎日 2:00 | 🌱長期育成・🚀日本株10倍株候補の候補を計算（`sp600_candidates.json` 等） |
+| `rising-candidates.yml` | 平日 7:30 | 🔥上昇銘柄スクリーナー（約1,330銘柄） |
+| `mode-backtest.yml` | 平日 7:50 | 戦略モードごとの1年・3年の成績比較 |
+| `marks-valuation.yml` / `marks-backtest.yml` | 平日 7:20 / 毎月3日 | 💎マークスモードの割安度・過去検証 |
+| `earnings-review.yml` | 平日 7:40 | 📅決算後レビュー |
+| `ai-forecast-log.yml` | 平日 7:30 | 🏁AIの予想の記録と答え合わせ |
+| `selloff-watch.yml` | 平日 7:45 | 🔎急落の記録（`selloff_log.json`）と条件付き通知 |
+| `adr-gap-alert.yml` | 平日 6:45 | 日本株ADRの乖離・日経先物の夜間の動きを通知 |
+| `edgar-watch.yml` | 6時間ごと | SEC EDGARの書類を監視（連絡先のSecretが必要） |
+| `options-cache.yml` | 平日 4:35 | 🎲 保有米国株のオプションが織り込む変動幅（非公開Sheetへ） |
+| `fundamentals-cache.yml` | 毎週 月・木 6:40 | 📊 保有銘柄の業績データ（非公開Sheetへ） |
+| `hyperscaler-finance.yml` | 毎週 月 6:40 | 💳 大手6社の営業CF・設備投資 |
+| `cot-positions.yml` | 毎週 土 12:00 | CFTC先物ポジション |
+| `reversal-stats.yml` / `longterm-returns.yml` | 毎月 | 反転サインの検証表 / 長期の複利データ |
+| `tokyo-re-index.yml` | 毎週 火 5:30 | 東京の住宅価格指数 |
+| `daily-asset-snapshot.yml` | 毎日 0:00 | 資産クラス別の評価額を記録（前日比・前月比などに使用） |
+| `daily-portfolio-line.yml` | 毎日 8:00 | 市況と保有銘柄のLINE/Slack配信 |
+| `holdings-alerts.yml` | 平日 16:30 | 保有銘柄のアラート通知（売買はしない） |
+| `health-monitor.yml` | 毎日 8:30 | Actionsの失敗とデータの鮮度を確認し、問題がある時だけ通知 |
+| `debug-adhoc.yml` ほか | 手動 | 確認用スクリプトの実行 |
 
-## Tech stack
+## ローカルでの起動と設定
 
-| Category | Technology |
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+キーは `.streamlit/secrets.toml`（または環境変数）に置きます。キーが無い機能はその部分だけ表示されないか、
+次のデータ源・AIに切り替わります。**値はリポジトリに入れないでください。**
+
+| 用途 | 設定名 |
 |---|---|
-| Framework | [Streamlit](https://streamlit.io/) |
-| Language | Python 3.11 |
-| Data | yfinance, Tiingo, FMP, BLS API, FRED (CSV), J-Quants API v2, Finnhub, Alpha Vantage |
-| AI (automatic fallback chain) | Gemini → Groq → DeepSeek → NVIDIA NIM → OpenRouter |
-| Optimization | scipy.optimize (mean-variance / Sharpe-ratio maximization), scikit-learn, xgboost |
-| Persistence | Google Sheets (gspread) — trade records, dividend cache, access logs, etc. |
-| Visualization | Plotly, Matplotlib |
-| Scheduled delivery | GitHub Actions (daily snapshot recording, LINE/Slack portfolio digest), Slack Bot (Flask) |
-| Hosting | Streamlit Community Cloud (auto-deploys on push to `main`) |
-| CI/CD | GitHub Actions (compile-check + Ruff lint on every push/PR), Streamlit Cloud (deploy on push) |
-| Static analysis | Ruff |
+| AI | `GEMINI_API_KEY`, `GROQ_API_KEY`, `DEEPSEEK_API_KEY`, `NVIDIA_API_KEY`, `OPENROUTER_API_KEY`, `MISTRAL_API_KEY`, （任意）`OLLAMA_URL`, `OLLAMA_MODEL` |
+| 市場データ | `TIINGO_API_KEY`, `FMP_API_KEY`, `FINNHUB_API_KEY`, `ALPHA_VANTAGE_KEY`, `JQUANTS_API_KEY`（有料プランで全機能） |
+| 翻訳・メール | `DEEPL_API_KEY`, `SENDGRID_API_KEY`, `SENDGRID_FROM_EMAIL` |
+| 保存・アクセス解析 | `GOOGLE_SHEETS_ID`, `GOOGLE_SERVICE_ACCOUNT_JSON`, （任意）`IPINFO_TOKEN`, `GA_MEASUREMENT_ID` |
+| 管理者メニュー | `ADMIN_PASSWORD` |
+| Actionsの通知 | `LINE_CHANNEL_ACCESS_TOKEN`, `SLACK_WEBHOOK_URL`, `EDGAR_CONTACT` |
 
-## File layout
+`FRED_API_KEY` は旧設定で、今は使っていません（FREDはキー不要のCSVで取得）。
 
-```
-app.py                          The app itself — a single file of ~40,000 lines
-analytics.py                    Access analytics (pageviews, geo/UA detection, Google Sheets integration)
-slack_bot.py                    Always-on Slack bot that responds to mentions (deployed separately)
-scripts/
-  daily_asset_snapshot.py       Records daily per-asset-class portfolio value to Google Sheets
-  daily_portfolio_line.py       Sends an AI-generated market/portfolio digest to LINE/Slack
-  holdings_alerts.py            Holdings alerts (sharp drops, stop-loss, etc.) to LINE/Slack — never trades
-  precompute_*.py               Scheduled precomputation (S&P 600 / Nikkei / rising stocks / per-mode backtests / earnings review /
-                                futures positioning / fundamentals / options …)
-  health_monitor.py             Daily check for failed Actions runs and stale data; notifies only when something is wrong
-data/                            Precomputed public data (JSON). Nothing tied to a user's holdings is stored here
-.github/workflows/               Scheduled GitHub Actions that run the scripts above, plus push/PR CI
-```
+## 既知の限界
 
-The live app is available at [windex.streamlit.app](https://windex.streamlit.app/).
+- 予測・シグナルは過去データの統計的な傾向で、将来を保証しません。翌日の方向予測は「毎日上昇と答えるだけ」の基準に勝てていません。
+- 戦略モードの一部のバックテストは「今日の上位銘柄」を過去に当てはめるため、後知恵バイアスを含みます。
+- yfinanceの値は1日遅れたり、決算書の表示とずれたりすることがあります（決算資料での確認が必要）。
+- Streamlit Cloudの共有IPはYahooに制限されやすいため、重い取得はActionsの事前計算に頼っています。
+- 「下落のタイプ」の文章、ニュースメモ、電力地図、買収案件は手作業で更新するため、自動では新しくなりません。
+- 保有銘柄のデータは公開リポジトリに含めないため、取引記録まわりの機能は非公開のGoogle Sheetsが無いと動きません。
+
+実際に動いているものは公開URL（[windex.streamlit.app](https://windex.streamlit.app/)）からご利用ください。
