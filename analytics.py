@@ -344,7 +344,7 @@ def _parse_ua_rich(ua: str) -> dict:
 def _get_js_geo() -> dict:
     """
     ブラウザ側 JS で実クライアントIPと地域情報を取得。
-    IPINFO_TOKEN が設定されている場合はトークン付きで呼び出す。
+    IPINFO_TOKEN はブラウザに渡さない（閲覧者に見えるため）。鍵なしで呼び出す。
     1セッションに1回だけ実行し session_state にキャッシュ。
     """
     _KEY = "_anl_js_geo"
@@ -355,21 +355,20 @@ def _get_js_geo() -> dict:
         from streamlit_javascript import st_javascript
         import json as _json
 
-        token       = _secret("IPINFO_TOKEN", "")
-        token_param = f"?token={token}" if token else ""
-
-        result = st_javascript(f"""
-            await fetch('https://ipinfo.io/json{token_param}', {{cache: 'no-store'}})
+        # ブラウザで動くJSに IPINFO_TOKEN を入れると、閲覧者全員に鍵が見えてしまう。
+        # ここは閲覧者自身のIPからの呼び出しなので、鍵なし（無料枠はIPごと）で十分。
+        result = st_javascript("""
+            await fetch('https://ipinfo.io/json', {cache: 'no-store'})
                 .then(r => r.json())
-                .then(d => JSON.stringify({{
+                .then(d => JSON.stringify({
                     ip:      d.ip       || '',
                     city:    d.city     || '',
                     region:  d.region   || '',
                     country: d.country  || '',
                     org:     d.org      || '',
                     tz:      d.timezone || ''
-                }}))
-                .catch(() => '{{}}')
+                }))
+                .catch(() => '{}')
         """)
 
         if result and isinstance(result, str) and result.startswith("{"):
@@ -989,7 +988,7 @@ def render_analytics_dashboard():
                 st.markdown("**📅 日別 PV**")
                 st.markdown(_bar_html(daily, "#1ba0d7"), unsafe_allow_html=True)
                 st.dataframe(daily.reset_index().rename(columns={"date": "日付"}),
-                             use_container_width=True, hide_index=True)
+                             width="stretch", hide_index=True)
             else:
                 st.info("期間内データなし")
 
@@ -1025,7 +1024,7 @@ def render_analytics_dashboard():
             show_cols = [c for c in ["ts", "device_count", "products", "cve_total", "critical", "kev"]
                          if c in df_scan.columns]
             st.dataframe(df_scan.sort_values("ts", ascending=False).head(50)[show_cols],
-                         use_container_width=True, hide_index=True)
+                         width="stretch", hide_index=True)
 
     with t_geo:
         if df_pv.empty or "country" not in df_pv.columns:
@@ -1040,14 +1039,14 @@ def render_analytics_dashboard():
                     st.markdown("**🌏 国別 Top10**")
                     cnt_c = df_v["country"].value_counts().head(10)
                     st.markdown(_bar_html(cnt_c, "#1ba0d7"), unsafe_allow_html=True)
-                    st.dataframe(cnt_c.reset_index(), use_container_width=True, hide_index=True)
+                    st.dataframe(cnt_c.reset_index(), width="stretch", hide_index=True)
                 with g2:
                     st.markdown("**🏙️ 都市別 Top10**")
                     if "city" in df_v.columns:
                         df_ci = df_v[~df_v["city"].isin(["??", "Local", ""])]
                         cnt_ci = df_ci["city"].value_counts().head(10)
                         st.markdown(_bar_html(cnt_ci, "#00c8f0"), unsafe_allow_html=True)
-                        st.dataframe(cnt_ci.reset_index(), use_container_width=True, hide_index=True)
+                        st.dataframe(cnt_ci.reset_index(), width="stretch", hide_index=True)
 
     with t_dev:
         if df_pv.empty:
@@ -1059,13 +1058,13 @@ def render_analytics_dashboard():
                 if "device" in df_pv.columns:
                     cnt_d = df_pv["device"].value_counts()
                     st.markdown(_bar_html(cnt_d, "#fa582d"), unsafe_allow_html=True)
-                    st.dataframe(cnt_d.reset_index(), use_container_width=True, hide_index=True)
+                    st.dataframe(cnt_d.reset_index(), width="stretch", hide_index=True)
             with d2:
                 st.markdown("**🌐 ブラウザ別**")
                 if "browser" in df_pv.columns:
                     cnt_b = df_pv["browser"].value_counts().head(8)
                     st.markdown(_bar_html(cnt_b, "#a855f7"), unsafe_allow_html=True)
-                    st.dataframe(cnt_b.reset_index(), use_container_width=True, hide_index=True)
+                    st.dataframe(cnt_b.reset_index(), width="stretch", hide_index=True)
 
     with t_raw:
         st.markdown("**📋 PVログ**")
@@ -1074,7 +1073,7 @@ def render_analytics_dashboard():
                                      "city", "device", "browser"] if c in df_pv.columns]
             n = st.slider("表示件数", 10, min(len(df_pv), 500), 50, key="anl_raw_n")
             st.dataframe(df_pv.sort_values("ts", ascending=False).head(n)[show_cols],
-                         use_container_width=True, hide_index=True)
+                         width="stretch", hide_index=True)
             csv = df_pv.to_csv(index=False).encode("utf-8-sig")
             st.download_button(
                 "⬇️ PVログ CSV", data=csv,
@@ -1086,7 +1085,7 @@ def render_analytics_dashboard():
         if not df_scan.empty:
             csv2 = df_scan.to_csv(index=False).encode("utf-8-sig")
             st.dataframe(df_scan.sort_values("ts", ascending=False).head(100),
-                         use_container_width=True, hide_index=True)
+                         width="stretch", hide_index=True)
             st.download_button(
                 "⬇️ スキャンログ CSV", data=csv2,
                 file_name=f"scan_log_{datetime.datetime.now(JST).strftime('%Y%m%d')}.csv",

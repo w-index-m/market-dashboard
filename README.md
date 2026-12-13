@@ -315,7 +315,7 @@ scripts/
   selloff_watch.py              急落の広がりを毎朝記録し、条件に当たった日だけLINE/Slackへ通知
   edgar_watch.py                SEC EDGARの書類（AnthropicのS-1、Lumentum・Marvellの合併関連）を監視
   adr_gap_alert.py              日本株ADRの円換算と東証終値の乖離、日経先物の夜間の動きを通知
-  debug_*.py                    確認用の単発スクリプト（汎用の銘柄だけを使用）
+  debug/debug_*.py              確認用の単発スクリプト（汎用の銘柄だけを使用）
 data/                            事前計算した公開データ（JSON）と手作業メモ（ニュース・買収案件・電力地図）。保有銘柄に紐づくデータは含めない
 docs/                            分析メモ（docs/analysis/）と、このREADMEのスライド版（.pptx）
 .github/workflows/               上記スクリプトを定時実行するGitHub Actions、およびpush/PR時のCI

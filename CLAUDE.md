@@ -187,7 +187,7 @@ A separate page (own header, mode-selector cards, own tab bar) from the main mar
 ## Working rules (added 2026-10)
 
 - **Lint gates the commit.** Run `python3 -m py_compile app.py && ruff check app.py scripts/` in the *same* `&&` chain as `git commit` (CI fails on ruff errors; Python 3.11 — no backslashes inside f-string expressions).
-- **Public repo: never commit user holdings, trade records or amounts** (data files, debug scripts, logs). Use generic tickers in `scripts/debug_*.py`. User data lives in the private Google Sheet and is read at runtime only; Actions logs must not print holdings (count-only `::notice` annotations are OK).
+- **Public repo: never commit user holdings, trade records or amounts** (data files, debug scripts, logs). Use generic tickers in `scripts/debug/debug_*.py`. User data lives in the private Google Sheet and is read at runtime only; Actions logs must not print holdings (count-only `::notice` annotations are OK).
 - **Push to both** `origin main` (deploys) and the session branch after `git fetch` + `git merge origin/main` (Actions bots commit `data/*.json` to main).
 
 ## Precompute pattern (GitHub Actions → `data/*.json` → app reads local file)
@@ -215,7 +215,7 @@ Streamlit Cloud's shared IP is throttled by Yahoo for bulk yfinance calls, so he
 | holdings-alerts.yml | holdings_alerts.py | LINE/Slack notification only (no trading) | holdings alerts (急落/損切り/高値からの下落/VIX) |
 | daily-portfolio-line.yml / daily-asset-snapshot.yml | daily_portfolio_line.py / daily_asset_snapshot.py | LINE+Slack digest / `asset_category_snapshot` sheet | daily digest, period comparisons |
 
-**Debugging from the sandbox:** egress is limited to github.com. Use `debug-adhoc.yml` (`workflow_dispatch`, input `script` = bare filename under `scripts/`); output is published to the orphan branch `adhoc-output` (`git fetch origin adhoc-output && git show origin/adhoc-output:adhoc_output.txt`). `GITHUB_TOKEN` env allows `workflow_dispatch` via REST (`Content-Type: application/json`, retry on 502/503). Actions run logs themselves are not reachable.
+**Debugging from the sandbox:** egress is limited to github.com. Use `debug-adhoc.yml` (`workflow_dispatch`, input `script` = bare filename under `scripts/debug/` or `scripts/`); output is published to the orphan branch `adhoc-output` (`git fetch origin adhoc-output && git show origin/adhoc-output:adhoc_output.txt`). `GITHUB_TOKEN` env allows `workflow_dispatch` via REST (`Content-Type: application/json`, retry on 502/503). Actions run logs themselves are not reachable.
 
 ## Features added 2026-09/10 (where to look)
 

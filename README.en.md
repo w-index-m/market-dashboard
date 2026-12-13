@@ -329,7 +329,7 @@ scripts/
   selloff_watch.py              Logs sell-off breadth every morning; notifies LINE/Slack only when a condition is met
   edgar_watch.py                Watches SEC EDGAR filings (Anthropic S-1; Lumentum/Marvell merger documents)
   adr_gap_alert.py              Notifies when JP ADRs in yen diverge from the Tokyo close, or Nikkei futures move overnight
-  debug_*.py                    One-off check scripts (generic tickers only)
+  debug/debug_*.py              One-off check scripts (generic tickers only)
 data/                            Precomputed public data (JSON) and hand-written notes (news, merger deals, power map). Nothing tied to a user's holdings is stored here
 docs/                            Analysis notes (docs/analysis/) and the slide version of this README (.pptx)
 .github/workflows/               Scheduled GitHub Actions that run the scripts above, plus push/PR CI

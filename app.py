@@ -27,6 +27,7 @@ from typing import Optional, Dict, Any, List, Tuple
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from functools import wraps
 import time
+from hmac import compare_digest as _hmac_cd
 
 import pytz
 import pandas as pd
@@ -911,7 +912,7 @@ def render_server_metrics_panel() -> None:
         ))
         _fig.update_layout(paper_bgcolor="#0f172a", height=190, margin=dict(l=10, r=10, t=40, b=0),
                            font=dict(color="#e2e8f0"))
-        st.plotly_chart(_fig, use_container_width=True, key="srv_mem_gauge")
+        st.plotly_chart(_fig, width="stretch", key="srv_mem_gauge")
         _c = [st.container(), st.container()]   # サイドバーは狭いので縦に並べる（横並びだと値が省略表示される）
         _c[0].metric("プロセス", f"{_now['rss_mb'] / 1024:.2f} GB" if _now["rss_mb"] is not None else "—")
         _cpu_last = next((x["cpu_pct"] for x in reversed(_smp) if x["cpu_pct"] is not None), None)
@@ -949,7 +950,7 @@ def render_server_metrics_panel() -> None:
                 yaxis=dict(tickfont=dict(color="#94a3b8"), gridcolor="#1e293b"),
                 yaxis2=dict(overlaying="y", side="right", tickfont=dict(color="#f59e0b"), showgrid=False, range=[0, 100]),
             )
-            st.plotly_chart(_g, use_container_width=True, key="srv_hist")
+            st.plotly_chart(_g, width="stretch", key="srv_hist")
         st.caption(f"記録開始: {_store['started_at']}（30秒おき・最大約6時間。再デプロイ/再起動でリセット）。"
                    "サイトを見た全員分の使用量の合計です。上限に近づくとアプリが落ちることがあります。")
 
@@ -978,18 +979,18 @@ def render_ai_usage_panel() -> None:
                 "主な失敗理由": "、".join(f"{k}×{v}" for k, v in _top.head(2).items()) if len(_top) else "—",
             })
         _sum = pd.DataFrame(_rows).sort_values(["日付", "呼び出し"], ascending=[False, False])
-        st.dataframe(_sum, use_container_width=True, hide_index=True)
+        st.dataframe(_sum, width="stretch", hide_index=True)
 
         _ok_models = _df[_df["ok"]].groupby(["AI", "model"]).size().reset_index(name="成功回数")
         if not _ok_models.empty:
             st.caption("実際に回答したモデル")
-            st.dataframe(_ok_models.sort_values("成功回数", ascending=False), use_container_width=True,
+            st.dataframe(_ok_models.sort_values("成功回数", ascending=False), width="stretch",
                          hide_index=True)
         _recent = _df[~_df["ok"]].tail(15).iloc[::-1]
         if not _recent.empty:
             st.caption("直近の失敗（新しい順）")
             st.dataframe(_recent[["ts", "AI", "category", "reason"]].rename(
-                columns={"ts": "時刻", "category": "分類", "reason": "詳細"}), use_container_width=True, hide_index=True)
+                columns={"ts": "時刻", "category": "分類", "reason": "詳細"}), width="stretch", hide_index=True)
         st.caption("Geminiは内部でモデルを順に試すため、1回の依頼でも複数回と数えることがあります。"
                    "他のAIは1回の依頼を1回と数えます。")
 
@@ -5122,10 +5123,10 @@ def _render_wf_eval_metrics(ev: Dict[str, Any], rare_event: bool = False) -> Non
     with st.expander("📋 確率の較正と検証期間ごとの成績", expanded=False):
         if ev.get("calibration"):
             st.caption("予測確率を5つに分けたときの、実際の発生率。両者が近いほど「◯%」という表示が信頼できます。")
-            st.dataframe(pd.DataFrame(ev["calibration"]), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(ev["calibration"]), width="stretch", hide_index=True)
         st.dataframe(pd.DataFrame(ev["folds"]).rename(columns={
             "fold": "期間", "train_n": "学習件数", "test_n": "検証件数", "accuracy": "正解率(%)",
-            "baseline": "基準正解率(%)", "auc": "AUC"}), use_container_width=True, hide_index=True)
+            "baseline": "基準正解率(%)", "auc": "AUC"}), width="stretch", hide_index=True)
 
 
 def optimize_weights_ml_us(bt_result: Dict) -> Dict[str, Any]:
@@ -6185,7 +6186,7 @@ def render_drawdown_risk_model():
         f'（{_ratio:.1f}倍）</span></div></div>',
         unsafe_allow_html=True,
     )
-    st.dataframe(pd.DataFrame(dd["table"]), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(dd["table"]), width="stretch", hide_index=True)
 
     st.markdown("**📏 この方法の実力（各時点でそれ以前のデータだけから計算した場合の成績）**")
     _render_wf_eval_metrics(dd["eval"], rare_event=True)
@@ -6211,7 +6212,7 @@ def render_drawdown_risk_model():
             legend=dict(font=dict(color="#e2e8f0"), orientation="h", y=-0.2),
             hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")),
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, width="stretch")
 
     with st.expander("🔬 なぜVIXだけなのか（検証結果）", expanded=False):
         st.markdown(
@@ -6585,7 +6586,7 @@ def render_earnings_review():
             "目標変更": f"↑{r['raises']} ↓{r['lowers']}",
         })
     if rows:
-        st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
 
     st.markdown("**銘柄ごとの詳細**")
     _icon = {"good": "✅", "warn": "⚠️", "bad": "🔻", "info": "➖"}
@@ -6608,7 +6609,7 @@ def render_earnings_review():
                     "日付": x["date"], "証券会社": x["firm"], "格付け": x["to"],
                     "目標株価": f"${x['target']:,.0f}" if x.get("target") else "—",
                     "前回": f"${x['prior']:,.0f}" if x.get("prior") else "—", "変更": x.get("pt_action", ""),
-                } for x in _rev[:10]]), use_container_width=True, hide_index=True)
+                } for x in _rev[:10]]), width="stretch", hide_index=True)
     st.caption("決算の反応は数日かけて変わります。しきい値による機械的な判定なので、見直しの「きっかけ」として使い、"
                "個別の判断は業績の中身も合わせて確認してください。投資判断の推奨ではありません。")
 
@@ -6779,7 +6780,7 @@ def render_ai_forecast_scoreboard():
             _row["シナリオ審査（当たり/一部/外れ）"] = (
                 f"{_judged.count('当たり')}/{_judged.count('一部当たり')}/{_judged.count('外れ')}" if _judged else "—")
             rows.append(_row)
-        st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
 
         with st.expander("📋 採点済みの予想（新しい順）", expanded=False):
             _lst = []
@@ -6791,7 +6792,7 @@ def render_ai_forecast_scoreboard():
                     "シナリオ": r.get("scenario", ""),
                     "シナリオ審査": (f"{r['judge']['verdict']}（{r['judge']['reason']}）" if r.get("judge") else "—"),
                 })
-            st.dataframe(pd.DataFrame(_lst), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(_lst), width="stretch", hide_index=True)
 
     if pending:
         with st.expander(f"⏳ 期日待ちの予想（{len(pending)}件）", expanded=not graded):
@@ -6800,7 +6801,7 @@ def render_ai_forecast_scoreboard():
                      "予想": " / ".join(f"{_AI_FORECAST_ASSETS[k][1]}{'↑' if c == 'up' else '↓'}" for k, c in r["calls"].items()),
                      "シナリオ": r.get("scenario", "")}
                     for r in sorted(pending, key=lambda x: x["date"], reverse=True)[:40]]
-            st.dataframe(pd.DataFrame(_lst), use_container_width=True, hide_index=True)
+            st.dataframe(pd.DataFrame(_lst), width="stretch", hide_index=True)
     st.caption("4週間の相場予想は偶然の要素が大きく、採点件数が少ないうちは成績の差に意味はありません。"
                "数十件以上たまってから、単純な予想との差を見てください。")
 
@@ -6876,7 +6877,7 @@ def render_model_validation_report():
             "機械学習版の差": f"{_sk['ml_lift']:+.1f}pt" if _sk.get("ml_lift") is not None else "—",
         })
     if _rows:
-        st.dataframe(pd.DataFrame(_rows), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(_rows), width="stretch", hide_index=True)
     st.markdown(
         "- 株価は上がる日のほうが多い（約54〜57%）ため、何も考えず「上昇」と答えるだけで正解率は50%を超えます。"
         "**正解率だけを見ると、実力がなくても良さそうに見えてしまう**のが落とし穴でした。\n"
@@ -6890,9 +6891,9 @@ def render_model_validation_report():
     st.caption(f"{_DD_FEATURE_STUDY['as_of']}検証：2012〜2026年を5期間に分け、各指標をそのままスコアにした場合の期間ごとのAUC"
                "（0.5=当て推量。期間によって0.5の上下をまたぐ指標は、効く向きが時期で反転している）")
     st.dataframe(pd.DataFrame(_DD_FEATURE_STUDY["rows"], columns=["指標", "期間ごとのAUC", "向き", "安定性"]),
-                 use_container_width=True, hide_index=True)
+                 width="stretch", hide_index=True)
     st.dataframe(pd.DataFrame(_DD_FEATURE_STUDY["models"], columns=["モデル", "AUC", "結果"]),
-                 use_container_width=True, hide_index=True)
+                 width="stretch", hide_index=True)
     _dd = compute_drawdown_risk_model()
     if _dd.get("ok") and _dd["eval"].get("ok"):
         _e = _dd["eval"]
@@ -6916,7 +6917,7 @@ def render_model_validation_report():
         ("〜1ヶ月（20営業日）", "ボラティリティ（VIX）", "「急落が起きやすい地合いか」は分かる。方向の予想ではなく警戒度として使う"),
         ("数ヶ月〜数年", "金利・インフレ・雇用・信用・為替", "利上げ余地、株と債券のどちらが有利か、円で投資する際の為替リスク（金利カード）"),
         ("5〜10年", "シラーPERなどの割高度", "長期の期待リターンの目安。割高なほど将来のリターンは低めになりやすい"),
-    ], columns=["時間軸", "有効な材料", "使い方"]), use_container_width=True, hide_index=True)
+    ], columns=["時間軸", "有効な材料", "使い方"]), width="stretch", hide_index=True)
 
     # ④ 市場情報の考え方
     st.markdown("##### ④ 市場情報の考え方（このダッシュボードの構成）")
@@ -11182,7 +11183,7 @@ def render_macro_indicators(macro: dict | None = None):
             legend=dict(font=dict(color="#e2e8f0"), bgcolor="rgba(0,0,0,0)"),
             hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")),
         )
-        st.plotly_chart(_fig_pe, use_container_width=True)
+        st.plotly_chart(_fig_pe, width="stretch")
 
         with st.expander("💡 PER水準の読み方", expanded=False):
             st.markdown(
@@ -11229,7 +11230,7 @@ def render_macro_indicators(macro: dict | None = None):
                        title=dict(text="利回り (%)", font=dict(color="#94a3b8"))),
             hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")),
         )
-        st.plotly_chart(_fig_jgb, use_container_width=True)
+        st.plotly_chart(_fig_jgb, width="stretch")
         _jgb_chg_str = f"{_jgb_latest - _jgb_1y_ago:+.3f}pt（1年前比）" if _jgb_1y_ago is not None else ""
         st.caption(f"最新: {_jgb_latest:.3f}% {_jgb_chg_str}　※ データ: yfinance（^JGB10Y）")
     else:
@@ -11331,7 +11332,7 @@ def _render_tokyo_re_index():
         legend=dict(font=dict(color="#e2e8f0")),
         hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")),
     )
-    st.plotly_chart(_fig, use_container_width=True)
+    st.plotly_chart(_fig, width="stretch")
 
     def _chg(s, months):
         return (float(s.iloc[-1] / s.iloc[-months - 1] - 1) * 100) if len(s) > months else None
@@ -11459,7 +11460,7 @@ def render_longterm_compounding_card():
         legend=dict(font=dict(color="#e2e8f0"), orientation="h", y=1.12),
         hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")),
     )
-    st.plotly_chart(_fig, use_container_width=True, key="lt_fig")
+    st.plotly_chart(_fig, width="stretch", key="lt_fig")
 
     _tr = "".join(
         f'<tr style="border-top:1px solid #1e293b"><td style="padding:6px 8px;font-weight:600">{n}</td>'
@@ -11527,7 +11528,7 @@ def render_reit_card():
         legend=dict(font=dict(color="#e2e8f0")),
         hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")),
     )
-    st.plotly_chart(_fig, use_container_width=True)
+    st.plotly_chart(_fig, width="stretch")
 
     def _fmt(v):
         if v is None:
@@ -11696,6 +11697,8 @@ def _fetch_optical_vs_semi(period: str = "1y") -> dict:
         close = raw[["Close"]] if "Close" in raw.columns else raw
 
     close = close.dropna(axis=1, how="all")
+    if close.empty:     # 全銘柄の取得に失敗した（Yahooの制限など）
+        return {}
     # 休場日・欠損日を前日値で補完（等加重平均の急変を防ぐ）
     close = close.ffill()
 
@@ -11820,7 +11823,7 @@ def _render_vix_term():
                       font=dict(color="#e2e8f0"), xaxis=dict(tickfont=dict(color="#94a3b8"), gridcolor="#1e293b"),
                       yaxis=dict(tickfont=dict(color="#94a3b8"), gridcolor="#1e293b", title=dict(text="VIX÷VIX3M", font=dict(color="#94a3b8"))),
                       hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")))
-    st.plotly_chart(fig, use_container_width=True, key="vix_term_ratio")
+    st.plotly_chart(fig, width="stretch", key="vix_term_ratio")
     pct = float((ratio < float(ratio.iloc[-1])).mean() * 100)
     st.caption(f"{why} 現在のVIX÷VIX3Mは{float(ratio.iloc[-1]):.2f}で、過去2年の{pct:.0f}%の日より高い水準です。"
                "通常は、短期のVIXより、中期のVIXが高い（コンタンゴ）形です。逆転（1.0超）は、短期の急落や、強い警戒の局面に出やすいサインですが、"
@@ -11848,7 +11851,7 @@ def _render_skew_vvix():
                           font=dict(color="#e2e8f0"), xaxis=dict(tickfont=dict(color="#94a3b8"), gridcolor="#1e293b"),
                           yaxis=dict(tickfont=dict(color="#94a3b8"), gridcolor="#1e293b"),
                           hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")))
-        st.plotly_chart(fig, use_container_width=True, key=f"vol_{sym}")
+        st.plotly_chart(fig, width="stretch", key=f"vol_{sym}")
         st.caption(desc)
     st.caption("目安の線（SKEW 150、VVIX 100）は、経験則上の高めの水準です。値が高くても、実際に下落が起きるとは限りません。")
 
@@ -11891,7 +11894,7 @@ def _render_option_explorer():
                       xaxis=dict(tickfont=dict(color="#94a3b8"), gridcolor="#1e293b", title=dict(text="権利行使価格", font=dict(color="#94a3b8"))),
                       yaxis=dict(tickfont=dict(color="#94a3b8"), gridcolor="#1e293b", title=dict(text="建玉（枚）", font=dict(color="#94a3b8"))),
                       hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")))
-    st.plotly_chart(fig, use_container_width=True, key="opt_oi_chart")
+    st.plotly_chart(fig, width="stretch", key="opt_oi_chart")
     iv_c = cc[cc["impliedVolatility"] > 0.01]
     iv_p = pp[pp["impliedVolatility"] > 0.01]
     if len(iv_c) >= 5 and len(iv_p) >= 5:
@@ -11904,7 +11907,7 @@ def _render_option_explorer():
                          xaxis=dict(tickfont=dict(color="#94a3b8"), gridcolor="#1e293b"),
                          yaxis=dict(tickfont=dict(color="#94a3b8"), gridcolor="#1e293b", title=dict(text="IV（%）", font=dict(color="#94a3b8"))),
                          hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")))
-        st.plotly_chart(f2, use_container_width=True, key="opt_iv_chart")
+        st.plotly_chart(f2, width="stretch", key="opt_iv_chart")
     else:
         st.caption("IV（インプライド・ボラティリティ）のグラフは、取引時間外はYahooの値が無効になるため、表示できません（取引時間中に再読み込みしてください）。")
     top_c = cc.sort_values("openInterest", ascending=False).head(3)
@@ -11978,7 +11981,7 @@ def _render_cot():
                       xaxis=dict(tickfont=dict(color="#94a3b8"), gridcolor="#1e293b"),
                       yaxis=dict(tickfont=dict(color="#94a3b8"), gridcolor="#1e293b", tickformat=",", title=dict(text="買い－売り（枚）", font=dict(color="#94a3b8"))),
                       hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")))
-    st.plotly_chart(fig, use_container_width=True, key="cot_chart")
+    st.plotly_chart(fig, width="stretch", key="cot_chart")
     _gen = datetime.strptime(d["generated_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).astimezone(JST)
     st.caption(
         f"最新の報告日: {last['date'].strftime('%Y-%m-%d')}（毎週火曜時点の建玉を、金曜に公表。データ更新 {_gen.strftime('%m/%d')} JST）。"
@@ -12255,7 +12258,7 @@ def render_sector_flow():
                       font=dict(color="#e2e8f0"), xaxis=dict(tickfont=dict(color="#94a3b8")),
                       yaxis=dict(tickfont=dict(color="#94a3b8"), gridcolor="#1e293b", ticksuffix="%", title=dict(text="1か月の騰落", font=dict(color="#94a3b8"))),
                       hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")))
-    st.plotly_chart(fig, use_container_width=True, key=f"sf_fig_{mk[:2]}")
+    st.plotly_chart(fig, width="stretch", key=f"sf_fig_{mk[:2]}")
     f = lambda v, suf="%": "—" if v is None or v != v else f"{v:+.1f}{suf}"   # noqa: E731
     rows = []
     for t, r in df.iterrows():
@@ -12390,7 +12393,7 @@ def render_marks_backtest():
                           xaxis=dict(tickfont=dict(color="#94a3b8"), gridcolor="#1e293b", type="category", nticks=8),
                           yaxis=dict(tickfont=dict(color="#94a3b8"), gridcolor="#1e293b", ticksuffix="倍", title=dict(text="資産（開始時=1）", font=dict(color="#94a3b8"))),
                           hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")))
-        st.plotly_chart(fig, use_container_width=True, key="mb_fig")
+        st.plotly_chart(fig, width="stretch", key="mb_fig")
         rows = []
         for k, (lab, _c, _w) in names.items():
             s_ = d["stats"].get(k)
@@ -12598,7 +12601,7 @@ def render_lyte_compare():
                       xaxis=dict(tickfont=dict(color="#e2e8f0"), gridcolor="#1e293b"),
                       legend=dict(orientation="h", y=-0.25, font=dict(color="#e2e8f0")), hovermode="x unified",
                       hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")))
-    st.plotly_chart(fig, use_container_width=True, key="lyte_cmp_fig")
+    st.plotly_chart(fig, width="stretch", key="lyte_cmp_fig")
     rows = "".join(
         f'<tr style="border-top:1px solid #1e293b"><td style="padding:6px 8px;font-weight:600">{k}</td>'
         f'<td style="color:{"#4ade80" if v >= 0 else "#f87171"};font-weight:700">{v:+.1f}%</td></tr>' for k, v in rets.items())
@@ -13875,7 +13878,7 @@ def render_momentum_ranking(
             hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")),
         )
         st.plotly_chart(
-            _fig_factor, use_container_width=True, key="momentum_factor_monthly_chart",
+            _fig_factor, width="stretch", key="momentum_factor_monthly_chart",
             config={"displayModeBar": False, "scrollZoom": False},
         )
         st.caption("⚠️ 情報提供目的のみ・投資助言ではありません。MTUMはモメンタムファクターの代表的な投資可能ETFです。")
@@ -15195,7 +15198,7 @@ def render_rate_inflation_card():
         })
     if _persp_rows:
         st.caption("🧭 複数の視点で見る「金利の余地」")
-        st.dataframe(pd.DataFrame(_persp_rows), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(_persp_rows), width="stretch", hide_index=True)
         st.caption(
             "各観点は前提・仮定が異なるため、必ずしも一致しません。割れている場合はそれ自体が"
             "「判断が難しい局面」であることを示します（詳細はタブ内の解説文参照）。"
@@ -15207,7 +15210,7 @@ def render_rate_inflation_card():
         + (f"（{_result['fomc_date']}）" if _result.get("fomc_date") else "")
         + "でのFF金利先物の市場織り込み。各資産の反応は教科書的な方向感で、価格予想ではありません"
     )
-    st.dataframe(pd.DataFrame(_build_rate_scenarios(_result)), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(_build_rate_scenarios(_result)), width="stretch", hide_index=True)
 
     # ── ダッシュボードの数値からのまとめ（決定論的に生成、AI不使用） ──────
     def _summary_section(title, sb):
@@ -15285,7 +15288,7 @@ def render_rate_inflation_card():
             legend=dict(font=dict(color="#e2e8f0")),
             hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")),
         )
-        st.plotly_chart(_fig_rate, use_container_width=True)
+        st.plotly_chart(_fig_rate, width="stretch")
 
     st.caption(
         f"🤖 {_result.get('model', '')} ｜ 参考情報は{_result.get('as_of', '')}時点のリサーチに基づく手動更新データ。"
@@ -20600,7 +20603,7 @@ def _fetch_jp_night() -> dict:
     except Exception as e:
         logger.warning(f"[jp_night] 取得失敗: {e}")
         return {}
-    out = {"rows": _adr_yen_table(close, _JP_ADR_PAIRS), "usdjpy": float(close["JPY=X"].dropna().iloc[-1]) if "JPY=X" in close.columns else None}
+    out = {"rows": _adr_yen_table(close, _JP_ADR_PAIRS), "usdjpy": (float(close["JPY=X"].dropna().iloc[-1]) if "JPY=X" in close.columns and close["JPY=X"].notna().any() else None)}
     # 日経先物（円建て）: 東証の引け（15:30）から、今までの動き
     try:
         f = yf.download("NIY=F", period="5d", interval="15m", auto_adjust=False, progress=False)
@@ -20728,7 +20731,7 @@ def render_jp_night_card():
                           xaxis=dict(tickfont=dict(color="#e2e8f0"), gridcolor="#1e293b", rangebreaks=[dict(bounds=["sat", "mon"])]),
                           legend=dict(orientation="h", y=-0.2, font=dict(color="#e2e8f0")), hovermode="x unified",
                           hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")))
-        st.plotly_chart(fig, use_container_width=True, key=f"jpn_fig_{r0['code']}")
+        st.plotly_chart(fig, width="stretch", key=f"jpn_fig_{r0['code']}")
         n_adr = len(ch.get("adr_yen", []))
         st.caption(f"赤=東証（9:00〜15:30）、青=ADRの円換算（米国時間＝日本時間の夜〜早朝）。{r0['name']}のADRの5分足は{n_adr}本です"
                    f"{'（取引が少なく、線が途切れがちです）' if n_adr < 40 else ''}。時間は日本時間です。")
@@ -20741,7 +20744,7 @@ def render_jp_night_card():
                            yaxis=dict(tickfont=dict(color="#e2e8f0"), gridcolor="#1e293b", title=dict(text="円", font=dict(color="#e2e8f0"))),
                            xaxis=dict(tickfont=dict(color="#e2e8f0"), gridcolor="#1e293b", rangebreaks=[dict(bounds=["sat", "mon"])]), showlegend=False,
                            hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")))
-        st.plotly_chart(figf, use_container_width=True, key="jpn_fig_fut")
+        st.plotly_chart(figf, width="stretch", key="jpn_fig_fut")
         st.caption("日経225先物（円建て・15分足、日本時間）。")
     st.caption(f"※ ADRの円換算 = ADRの直近値 × ドル円（{d.get('usdjpy', 0):.2f}）× 1枚あたりの株数。株数の比率は、直近の価格から自動で推定しています。"
                "差がプラスなら、翌朝の東証が、前日終値より高く始まる目安です（為替・ADRの流動性・時差で、ずれます）。"
@@ -20797,7 +20800,7 @@ def render_ai_capital_card():
     fig.update_layout(paper_bgcolor="#0f172a", plot_bgcolor="#0f172a", font=dict(color="#e2e8f0"), height=300, margin=dict(l=10, r=10, t=20, b=10),
                       yaxis=dict(tickfont=dict(color="#e2e8f0"), gridcolor="#1e293b", title=dict(text="FCF（10億ドル）", font=dict(color="#e2e8f0"))),
                       xaxis=dict(tickfont=dict(color="#e2e8f0"), gridcolor="#1e293b"), legend=dict(font=dict(color="#e2e8f0")), hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")))
-    st.plotly_chart(fig, use_container_width=True, key="ai_capital_fcf")
+    st.plotly_chart(fig, width="stretch", key="ai_capital_fcf")
 
 
 def render_power_map():
@@ -20884,7 +20887,7 @@ def render_lite_merger_card():
             fig.update_layout(paper_bgcolor="#0f172a", plot_bgcolor="#0f172a", font=dict(color="#e2e8f0"), height=260, margin=dict(l=10, r=10, t=20, b=10),
                               yaxis=dict(tickfont=dict(color="#e2e8f0"), gridcolor="#1e293b", title=dict(text=f"{tgt} ÷ {acq}", font=dict(color="#e2e8f0"))),
                               xaxis=dict(tickfont=dict(color="#e2e8f0"), gridcolor="#1e293b"), showlegend=False, hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")))
-            st.plotly_chart(fig, use_container_width=True, key=f"deal_ratio_{deal.get('id', tgt)}")
+            st.plotly_chart(fig, width="stretch", key=f"deal_ratio_{deal.get('id', tgt)}")
             st.caption(f"{tgt}÷{acq}が交換比率より低いほど、{tgt}が理論価値より安い（スプレッドが大きい）状態です。")
     if deal.get("terms"):
         st.caption("条件: " + str(deal["terms"]))
@@ -21175,7 +21178,7 @@ def render_pressure_card():
         yaxis=dict(tickfont=dict(color="#e2e8f0"), gridcolor="#1e293b", ticksuffix="%", title=dict(text="騰落（％）", font=dict(color="#e2e8f0"))),
         yaxis2=dict(overlaying="y", side="right", range=[0, 100], tickfont=dict(color="#fbbf24"), showgrid=False, ticksuffix="%"),
         hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")))
-    st.plotly_chart(fig, use_container_width=True, key=f"pr_fig_{sel}")
+    st.plotly_chart(fig, width="stretch", key=f"pr_fig_{sel}")
     st.caption("紫＝夜間〜寄り付きの動き、水色＝日中の動き。紫が大きなマイナスで水色がプラスなら『売りが寄り付きに集中し、日中は買われた』形です。"
                "黄線（終値の位置）が高いほど、買いが強い日が続いています。")
     # ── 銘柄別の最新日 ──
@@ -25349,7 +25352,7 @@ def render_ticker_chart_compare(key_prefix: str = "main"):
         _fig1.update_xaxes(tickfont=dict(color="#e2e8f0"), gridcolor="#1e293b", fixedrange=True, row=2, col=1)
 
     st.plotly_chart(
-        _fig1, use_container_width=True, key=_sk("ycmp_fig_price"),
+        _fig1, width="stretch", key=_sk("ycmp_fig_price"),
         config={"displayModeBar": False, "scrollZoom": False},
     )
 
@@ -25666,7 +25669,7 @@ def render_ticker_chart_compare(key_prefix: str = "main"):
         unsafe_allow_html=True,
     )
     st.plotly_chart(
-        _fig2, use_container_width=True, key=_sk("ycmp_fig_yearcmp"),
+        _fig2, width="stretch", key=_sk("ycmp_fig_yearcmp"),
         config={"displayModeBar": False, "scrollZoom": False},
     )
 
@@ -25686,7 +25689,7 @@ def render_ticker_chart_compare(key_prefix: str = "main"):
             "年": f"{_yr}年", "期間": f"{_first_date}〜{_last_date}",
             "年初来騰落率": f"{_chg:+.1f}%",
         })
-    st.dataframe(_sum_rows, use_container_width=True, hide_index=True)
+    st.dataframe(_sum_rows, width="stretch", hide_index=True)
 
     # ── 年別チャート（株価＋移動平均＋ボリンジャーバンド、1年ずつ）────
     st.markdown("<div style='height:16px'></div>", unsafe_allow_html=True)
@@ -25766,7 +25769,7 @@ def render_ticker_chart_compare(key_prefix: str = "main"):
             showlegend=False,
         )
         st.plotly_chart(
-            _figy, use_container_width=True, key=_sk(f"ycmp_fig_year_{_yr}"),
+            _figy, width="stretch", key=_sk(f"ycmp_fig_year_{_yr}"),
             config={"displayModeBar": False, "scrollZoom": False},
         )
         _yr_comment = st.session_state.get(_sk(f"ycmp_year_comment_{_tk_input}_{_yr}"))
@@ -30270,7 +30273,7 @@ def render_portfolio_risk_simulation():
                    gridcolor="#1e293b", tickformat=","),
         hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")),
     )
-    st.plotly_chart(_fig, use_container_width=True, key="pr_fan")
+    st.plotly_chart(_fig, width="stretch", key="pr_fan")
     _cm = _np.cumprod(1 + _paths, axis=1)
     _p_loss = float((_cm[:, -1] < 1).mean()) * 100
     _p_dd30 = float(((_cm / _np.maximum.accumulate(_np.concatenate([_np.ones((_n, 1)), _cm], axis=1)[:, 1:], axis=1) - 1).min(axis=1) <= -0.30).mean()) * 100
@@ -30894,7 +30897,7 @@ def render_holdings_checklist():
             })
         df = pd.DataFrame(rows)
         edited = st.data_editor(
-            df, hide_index=True, use_container_width=True, key="hc_editor",
+            df, hide_index=True, width="stretch", key="hc_editor",
             disabled=[c for c in df.columns if c != "損切りライン(USD)"],
             column_config={"損切りライン(USD)": st.column_config.NumberColumn("損切りライン(USD)", min_value=0.0, format="%.2f",
                                                                           help="ご自身で決めた価格を入力して「保存」を押してください（非公開のシートに保存されます）")})
@@ -31229,7 +31232,7 @@ def render_portfolio_fundamentals():
                             yaxis2=dict(overlaying="y", side="right", tickfont=dict(color="#f59e0b"), showgrid=False,
                                         ticksuffix="%", zeroline=False),
                             hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")))
-            st.plotly_chart(f, use_container_width=True, key=key)
+            st.plotly_chart(f, width="stretch", key=key)
 
         st.markdown("<div style='font-size:13px;font-weight:700;color:#4ade80;margin-top:6px'>📈 利益（EPS）の成長：持分利益（TTM）</div>",
                     unsafe_allow_html=True)
@@ -31315,7 +31318,7 @@ def render_portfolio_fundamentals():
                        yaxis2=dict(overlaying="y", side="right", tickfont=dict(color="#60a5fa"), showgrid=False,
                                    title=dict(text="BPS", font=dict(color="#60a5fa"))),
                        hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")))
-    st.plotly_chart(fig2, use_container_width=True, key="pf_fund_one")
+    st.plotly_chart(fig2, width="stretch", key="pf_fund_one")
 
     # ── PERの推移（決算発表日の株価 ÷ 直近4決算の実績EPS合計）。利益が景気で振れる銘柄は、PERの谷＝利益のピークになりやすい ──
     _pxa = f.get("px_at") or {}
@@ -31356,7 +31359,7 @@ def render_portfolio_fundamentals():
                                        title=dict(text="株価（対数）", font=dict(color="#60a5fa"))),
                            hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")))
         st.markdown("**📉 PERの推移（決算発表日ごと）**")
-        st.plotly_chart(fig3, use_container_width=True, key="pf_fund_per")
+        st.plotly_chart(fig3, width="stretch", key="pf_fund_per")
         _lo = min(_per_ok, key=lambda x: x[2])
         st.markdown(
             f"- 今のPER（直近12か月EPSベース）：**{_cur_per:.1f}倍**／過去最大約10年の中央値 {_med:.1f}倍／今より低かった割合 **{_pct:.0f}%**。"
@@ -31592,7 +31595,7 @@ def render_goal_tracker():
                       yaxis=dict(title=dict(text="評価額（万円）", font=dict(color="#94a3b8")), tickfont=dict(color="#94a3b8"),
                                  gridcolor="#1e293b", tickformat=","),
                       hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")))
-    st.plotly_chart(fig, use_container_width=True, key="goal_fig")
+    st.plotly_chart(fig, width="stretch", key="goal_fig")
     st.caption(
         f"今の保有銘柄（円換算ウェイト、投資信託を除く{v0_stock / 1e4:,.0f}万円）の値動きのばらつき（年率ボラ約{r['stats']['ann_vol']:.0f}%）を過去から借り、"
         f"平均リターンは上で決めた値に合わせて、{ev['n']:,}通りの将来を作っています。積立は毎月初に、保有銘柄と同じ構成で投資する前提です。"
@@ -35525,7 +35528,7 @@ def _render_jp_tenbagger_judge_table() -> None:
         '🧑‍⚖️ AI採点の審査（採点したのとは別のAIが、根拠の妥当性をチェック）</div>',
         unsafe_allow_html=True,
     )
-    st.dataframe(pd.DataFrame(_rows), use_container_width=True, hide_index=True)
+    st.dataframe(pd.DataFrame(_rows), width="stretch", hide_index=True)
     _n_bad = sum(1 for _d in _c.values() if _d.get("judge_verdict") in ("要注意", "根拠不足"))
     st.caption(
         "競争優位性・10倍化余地はAIが事業概要などから採点したもので、同じ銘柄でも実行ごとに点がぶれます。"
@@ -36817,8 +36820,45 @@ Fear&Greed指数・セクターRRG・Nikkei/US予測モデルの具体的な数�
 _SESSION_DAYS = 30  # localStorage併用の「再ログイン省略」と組み合わせるため、短すぎない期間にする
 
 
+_PBKDF2_ITER = 200_000
+_LOGIN_MAX_FAILS = 5          # この回数失敗したら
+_LOGIN_LOCK_SEC = 15 * 60     # この秒数のあいだ、そのユーザー名のログインを止める
+
+
 def _auth_hash(pw: str) -> str:
-    return _hl.sha256(pw.encode()).hexdigest()
+    """新しいパスワード用: ソルト付き PBKDF2-SHA256。形式は pbkdf2_sha256$回数$salt$hash。"""
+    import secrets as _sec
+    _salt = _sec.token_hex(16)
+    _h = _hl.pbkdf2_hmac("sha256", pw.encode(), _salt.encode(), _PBKDF2_ITER).hex()
+    return f"pbkdf2_sha256${_PBKDF2_ITER}${_salt}${_h}"
+
+
+def _auth_hash_matches(pw: str, stored: str) -> bool:
+    """保存済みハッシュと照合する。古い形式（ソルトなしsha256）も読める。"""
+    import hmac as _hmac
+    if not stored:
+        return False
+    if stored.startswith("pbkdf2_sha256$"):
+        try:
+            _, _it, _salt, _h = stored.split("$", 3)
+            _calc = _hl.pbkdf2_hmac("sha256", pw.encode(), _salt.encode(), int(_it)).hex()
+        except Exception:
+            return False
+        return _hmac.compare_digest(_calc, _h)
+    return _hmac.compare_digest(_hl.sha256(pw.encode()).hexdigest(), stored)
+
+
+@st.cache_resource
+def _auth_fail_log() -> dict:
+    """ユーザー名ごとのログイン失敗時刻（プロセス全体で共有。再デプロイで消える）。"""
+    return {}
+
+
+def _auth_is_locked(username: str) -> bool:
+    _now = time.time()
+    _fails = [t for t in _auth_fail_log().get(username, []) if _now - t < _LOGIN_LOCK_SEC]
+    _auth_fail_log()[username] = _fails
+    return len(_fails) >= _LOGIN_MAX_FAILS
 
 
 def _auth_get_sheets_sp():
@@ -36901,8 +36941,6 @@ def _auth_get_users(_dummy: str = "") -> dict:
         except _gs.exceptions.WorksheetNotFound:
             _ws = _sp.add_worksheet("users", rows=100, cols=4)
             _ws.append_row(["username", "password_hash", "display_name", "slack_webhook_url"])
-            _ws.append_row(["admin",     _auth_hash("admin123"),   "Admin",      ""])
-            _ws.append_row(["mshibuta1", _auth_hash("mshibuta1"),  "M.Shibuta",  ""])
         return {
             r["username"]: {
                 "password_hash":          r.get("password_hash", ""),
@@ -37038,8 +37076,13 @@ def _auth_change_password(username: str, old_password: str, new_password: str) -
     """本人確認の上でusersタブのpassword_hashを更新する。"""
     if not _auth_validate(username, old_password):
         return False, "現在のパスワードが違います"
-    if not new_password or len(new_password) < 4:
-        return False, "新しいパスワードは4文字以上にしてください"
+    if not new_password or len(new_password) < 8:
+        return False, "新しいパスワードは8文字以上にしてください"
+    return _auth_set_password_hash(username, new_password)
+
+
+def _auth_set_password_hash(username: str, new_password: str) -> tuple[bool, str]:
+    """usersタブの password_hash を新しいパスワードのハッシュに書き換える。"""
     try:
         import gspread as _gs
         _sp = _auth_get_sheets_sp()
@@ -37126,8 +37169,17 @@ def _auth_delete_account(username: str, password: str) -> tuple[bool, str]:
 
 
 def _auth_validate(username: str, password: str) -> bool:
+    if _auth_is_locked(username):
+        return False
     _u = _auth_get_users().get(username)
-    return bool(_u and _u.get("password_hash") == _auth_hash(password))
+    _stored = (_u or {}).get("password_hash", "")
+    if _u and _auth_hash_matches(password, _stored):
+        _auth_fail_log().pop(username, None)
+        if not _stored.startswith("pbkdf2_sha256$"):
+            _auth_set_password_hash(username, password)   # 古い形式は、ログイン成功時に新形式へ書き換える
+        return True
+    _auth_fail_log().setdefault(username, []).append(time.time())
+    return False
 
 
 def _auth_login_flow(username: str, password: str, token_key: str) -> bool:
@@ -37136,13 +37188,16 @@ def _auth_login_flow(username: str, password: str, token_key: str) -> bool:
     呼び出し側はTrue時にst.rerun()すること。
     """
     if not _auth_validate(username, password):
-        st.error("ユーザー名またはパスワードが違います")
+        if _auth_is_locked(username):
+            st.error("ログインの失敗が続いたため、15分ほどこのユーザー名でのログインを止めています。")
+        else:
+            st.error("ユーザー名またはパスワードが違います")
         return False
     if _auth_needs_verification(username):
         st.error("メールアドレスの確認が完了していません。登録時に届いた確認メールのリンクをクリックしてください。")
         return False
     _new_tok = _auth_create_session(username)
-    st.query_params["token"] = _new_tok
+    _set_login_token(_new_tok)
     _persist_login_token(_new_tok, token_key)
     return True
 
@@ -37191,6 +37246,47 @@ def _auth_check_session(token: str) -> str:
 _LOGIN_TOKEN_JS_KEY = "windex_trading_login_token"
 
 
+def _get_login_token() -> str:
+    """ログイントークンを返す。トークンはURLではなく session_state に持つ
+    （URLに載せると、URLを人に渡しただけで相手もログインできてしまうため）。
+    以前の ?token= 付きURL（ブックマーク等）は、読み取ったうえでURLから消す。"""
+    _tok = st.session_state.get("_login_token", "")
+    if not _tok:
+        _q = st.query_params.get("token", "")
+        if _q:
+            st.session_state["_login_token"] = _q
+            _tok = _q
+    if "token" in st.query_params:
+        st.query_params.pop("token", None)
+    return _tok
+
+
+def _set_login_token(token: str) -> None:
+    st.session_state["_login_token"] = token
+
+
+def _clear_login_token(key: str) -> None:
+    """ログアウト: サーバー側のセッション行・ブラウザのlocalStorage・session_stateから消す。"""
+    _tok = st.session_state.pop("_login_token", "")
+    if _tok:
+        _auth_delete_session(_tok)
+    _clear_persisted_login_token(key)
+    st.query_params.pop("token", None)
+
+
+def _auth_delete_session(token: str) -> None:
+    """sessionsタブから該当トークンの行を消す（ログアウト後にトークンを使えなくする）。"""
+    try:
+        _ws = _auth_get_sheets_sp().worksheet("sessions")
+        for _i, _row in enumerate(_ws.get_all_records()):
+            if _row.get("token") == token:
+                _ws.delete_rows(_i + 2)   # 1行目は見出し
+                break
+        _auth_check_session.clear()
+    except Exception as _e:
+        logger.warning(f"[auth] セッション削除失敗: {_e}")
+
+
 def _auto_restore_login_token(key: str) -> None:
     """localStorageに保存されたログイントークンがあれば、URLクエリパラメータへ復元する。
     Cookieの代わりにブラウザのlocalStorageを使い、同じ端末・同じブラウザなら再ログイン
@@ -37198,7 +37294,7 @@ def _auto_restore_login_token(key: str) -> None:
     key: st_javascriptの内部コンポーネントIDに使う一意な文字列（複数タブで毎回呼ばれるため、
     タブごとに別のkeyを渡さないとStreamlitDuplicateElementIdで落ちる）。
     """
-    if st.query_params.get("token"):
+    if _get_login_token():
         return
     try:
         from streamlit_javascript import st_javascript
@@ -37206,8 +37302,7 @@ def _auto_restore_login_token(key: str) -> None:
     except Exception:
         return
     if isinstance(_saved, str) and len(_saved) > 10:
-        st.query_params["token"] = _saved
-        st.rerun()
+        _set_login_token(_saved)
 
 
 def _persist_login_token(token: str, key: str) -> None:
@@ -37244,8 +37339,8 @@ def _auth_signup(username: str, password: str, display_name: str, email: str) ->
     email    = (email or "").strip()
     if not username:
         return False, "ユーザー名を入力してください"
-    if not password or len(password) < 4:
-        return False, "パスワードは4文字以上にしてください"
+    if not password or len(password) < 8:
+        return False, "パスワードは8文字以上にしてください"
     if not email or not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email):
         return False, "有効なメールアドレスを入力してください"
     _existing = _auth_get_users()
@@ -37525,7 +37620,7 @@ def render_claude_trading_project():
                     f'{_md["emoji"]} {"選択中" if _is_sel else "切替"}',
                     key=f'btn_mode_{_md["key"]}',
                     type="primary" if _is_sel else "secondary",
-                    use_container_width=True,
+                    width="stretch",
                 ):
                     st.session_state["trading_mode"] = _md["key"]
                     st.session_state.pop("_ip_results", None)  # モード変更時に旧ポートフォリオをクリア
@@ -37540,7 +37635,7 @@ def render_claude_trading_project():
         # （Streamlit Cloud上でボタン押下後に処理が止まって見える症状の一因になっていた）ため、
         # 対象の2モードだけを指定してclear()する。
         if st.button("🔄 候補データを再取得（長期育成/10倍株候補が0件の場合はこちら）",
-                     key="btn_clear_scan_mode_cache", use_container_width=True):
+                     key="btn_clear_scan_mode_cache", width="stretch"):
             fetch_sp600_constituents.clear()
             fetch_jp_smallcap_universe.clear()
             _fetch_tenbagger_candidates.clear()
@@ -37710,7 +37805,7 @@ def render_claude_trading_project():
                 legend=dict(font=dict(color="#e2e8f0"), orientation="h", y=1.15),
                 hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")),
             )
-            st.plotly_chart(_fig_bt, use_container_width=True)
+            st.plotly_chart(_fig_bt, width="stretch")
             if _bt.get("selection_kind") == "ranked":
                 st.caption(
                     "⚠️ この銘柄群は直近のリターン実績（または5年チャートの滑らかさ）で今日時点でランキングした"
@@ -37724,7 +37819,7 @@ def render_claude_trading_project():
         st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
         _auto_restore_login_token("signal")
-        _sig_tok = st.query_params.get("token", "")
+        _sig_tok = _get_login_token()
         _sig_usr = _auth_check_session(_sig_tok) if _sig_tok else ""
 
         if _sig_usr:
@@ -39338,7 +39433,7 @@ def render_claude_trading_project():
                 hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")),
                 showlegend=True,
             )
-            st.plotly_chart(_fig_rr, use_container_width=True)
+            st.plotly_chart(_fig_rr, width="stretch")
 
         st.markdown(
             '<div style="border-top:1px solid #1e293b;margin:14px 0 10px"></div>',
@@ -39368,7 +39463,7 @@ def render_claude_trading_project():
             _sharpe_top10.insert(0, "順位", range(1, len(_sharpe_top10) + 1))
             st.dataframe(
                 _sharpe_top10.set_index("順位"),
-                use_container_width=True,
+                width="stretch",
                 column_config={
                     "シャープレシオ": st.column_config.NumberColumn(format="%.4f"),
                     "年間平均リターン(%)": st.column_config.NumberColumn(format="%.2f%%"),
@@ -39426,7 +39521,7 @@ def render_claude_trading_project():
                             "ティッカー", "銘柄名", "現在値", "実績PER", "予想PER",
                             "PEGレシオ", "EPS成長率(%)", "営業利益率(%)",
                         ]],
-                        use_container_width=True, hide_index=True,
+                        width="stretch", hide_index=True,
                         column_config={
                             "予想PER": st.column_config.NumberColumn(format="%.1f倍"),
                             "実績PER": st.column_config.NumberColumn(format="%.1f倍"),
@@ -39577,12 +39672,12 @@ def render_claude_trading_project():
                     平均アルファ=("アルファ(%)", "mean"),
                 ).round(2).reindex(_SIZE_ORDER).dropna(how="all")
                 if not _sz_agg.empty:
-                    st.dataframe(_sz_agg, use_container_width=True)
+                    st.dataframe(_sz_agg, width="stretch")
 
                 st.markdown("**時価総額 上位10銘柄**")
                 st.dataframe(
                     _sz_valid.nlargest(10, "時価総額")[["ティッカー", "銘柄名", "サイズ分類", "時価総額(億円)", "シャープレシオ"]],
-                    use_container_width=True, hide_index=True,
+                    width="stretch", hide_index=True,
                 )
 
                 st.markdown("##### 📉 SMBファクター（小型株マイナス大型株）")
@@ -39614,7 +39709,7 @@ def render_claude_trading_project():
                         legend=dict(font=dict(color="#e2e8f0")),
                         hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")),
                     )
-                    st.plotly_chart(_fig_smb, use_container_width=True)
+                    st.plotly_chart(_fig_smb, width="stretch")
 
         with _fac_t2:
             if st.button("💰 バリューファクター分析を実行", key="btn_value_factor"):
@@ -39639,7 +39734,7 @@ def render_claude_trading_project():
                 if not _vl_screen.empty:
                     st.dataframe(
                         _vl_screen[["ティッカー", "銘柄名", "PBR", "PER", "配当利回り(%)", "ROE(%)"]],
-                        use_container_width=True, hide_index=True,
+                        width="stretch", hide_index=True,
                     )
 
                 _VALUE_ORDER = ["割安(PBR<1)", "適正(PBR 1-2)", "やや割高(PBR 2-3)", "割高(PBR>3)"]
@@ -39651,7 +39746,7 @@ def render_claude_trading_project():
                 ).round(2).reindex(_VALUE_ORDER).dropna(how="all")
                 if not _vl_agg.empty:
                     st.markdown("**バリュー分類別パフォーマンス**")
-                    st.dataframe(_vl_agg, use_container_width=True)
+                    st.dataframe(_vl_agg, width="stretch")
 
                 st.markdown("##### 📉 HMLファクター（低PBRマイナス高PBR）")
                 _hml_days = st.slider("分析期間（営業日）", 30, 250, 120, key="hml_days")
@@ -39683,7 +39778,7 @@ def render_claude_trading_project():
                         legend=dict(font=dict(color="#e2e8f0")),
                         hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")),
                     )
-                    st.plotly_chart(_fig_hml, use_container_width=True)
+                    st.plotly_chart(_fig_hml, width="stretch")
 
         with _fac_t3:
             st.caption(
@@ -39725,14 +39820,14 @@ def render_claude_trading_project():
                     _vc[_vc["価値創造スプレッド(%)"] > 0].nlargest(10, "価値創造スプレッド(%)")[
                         ["ティッカー", "銘柄名", "ROE(%)", "資本コスト(%)", "価値創造スプレッド(%)", "PBR"]
                     ],
-                    use_container_width=True, hide_index=True,
+                    width="stretch", hide_index=True,
                 )
                 _vc_bottom = _vc[_vc["価値創造スプレッド(%)"] <= 0].nsmallest(5, "価値創造スプレッド(%)")
                 if not _vc_bottom.empty:
                     st.markdown("**⚠️ 価値破壊 下位5銘柄**")
                     st.dataframe(
                         _vc_bottom[["ティッカー", "銘柄名", "ROE(%)", "資本コスト(%)", "価値創造スプレッド(%)", "PBR"]],
-                        use_container_width=True, hide_index=True,
+                        width="stretch", hide_index=True,
                     )
 
                 _vc_scatter = _vc[_vc["PBR"].between(0.1, 15)]
@@ -39759,7 +39854,7 @@ def render_claude_trading_project():
                         legend=dict(font=dict(color="#e2e8f0")),
                         hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")),
                     )
-                    st.plotly_chart(_fig_vc, use_container_width=True)
+                    st.plotly_chart(_fig_vc, width="stretch")
                 st.caption("※ 資本コストはβから逆算した簡易CAPM推定値です。投資判断は自己責任でお願いします。")
 
         with _fac_t4:
@@ -39797,14 +39892,14 @@ def render_claude_trading_project():
                     _rw.nlargest(10, "ROIC-WACCスプレッド(%)")[
                         ["ティッカー", "銘柄名", "ROIC(%)", "WACC(%)", "ROIC-WACCスプレッド(%)", "有利子負債比率(%)"]
                     ],
-                    use_container_width=True, hide_index=True,
+                    width="stretch", hide_index=True,
                 )
                 _rw_bottom = _rw[_rw["ROIC-WACCスプレッド(%)"] <= 0].nsmallest(5, "ROIC-WACCスプレッド(%)")
                 if not _rw_bottom.empty:
                     st.markdown("**⚠️ ROIC-WACCスプレッド 下位5**")
                     st.dataframe(
                         _rw_bottom[["ティッカー", "銘柄名", "ROIC(%)", "WACC(%)", "ROIC-WACCスプレッド(%)", "有利子負債比率(%)"]],
-                        use_container_width=True, hide_index=True,
+                        width="stretch", hide_index=True,
                     )
 
                 with st.expander("📖 算出方法・簡略化の内訳"):
@@ -39863,7 +39958,7 @@ def render_claude_trading_project():
                 if _df_surge.empty:
                     st.caption("条件に合致する銘柄はありませんでした。")
                 else:
-                    st.dataframe(_df_surge, use_container_width=True, hide_index=True)
+                    st.dataframe(_df_surge, width="stretch", hide_index=True)
 
                 st.markdown("**📏 VWAP乖離率ランキング**（直近20日、割高・割安の目安）")
                 _df_vwap = _screen_vwap_deviation(_ohlcv)
@@ -39873,12 +39968,12 @@ def render_claude_trading_project():
                     _vw_c1, _vw_c2 = st.columns(2)
                     with _vw_c1:
                         st.caption("VWAP上方乖離（過熱気味）上位10")
-                        st.dataframe(_df_vwap.head(10), use_container_width=True, hide_index=True)
+                        st.dataframe(_df_vwap.head(10), width="stretch", hide_index=True)
                     with _vw_c2:
                         st.caption("VWAP下方乖離（売られすぎ気味）上位10")
                         st.dataframe(
                             _df_vwap[_df_vwap["VWAP乖離率(%)"] < 0].tail(10).sort_values("VWAP乖離率(%)"),
-                            use_container_width=True, hide_index=True,
+                            width="stretch", hide_index=True,
                         )
 
         with _sd_t2:
@@ -39897,26 +39992,26 @@ def render_claude_trading_project():
                         st.caption("52週高値に接近・更新中")
                         st.dataframe(
                             _df_hl.sort_values("高値からの乖離(%)", ascending=False).head(10),
-                            use_container_width=True, hide_index=True,
+                            width="stretch", hide_index=True,
                         )
                     with _hl_c2:
                         st.caption("52週安値に接近・更新中")
                         st.dataframe(
                             _df_hl.sort_values("安値からの乖離(%)").head(10),
-                            use_container_width=True, hide_index=True,
+                            width="stretch", hide_index=True,
                         )
 
                 st.markdown("**📐 移動平均線乖離率ランキング**")
                 _df_ma = _screen_ma_deviation(_ohlcv)
                 if not _df_ma.empty:
-                    st.dataframe(_df_ma, use_container_width=True, hide_index=True)
+                    st.dataframe(_df_ma, width="stretch", hide_index=True)
 
                 st.markdown("**✨ ゴールデンクロス / デッドクロス（直近10営業日）**")
                 _df_cross = _screen_cross_signals(_ohlcv)
                 if _df_cross.empty:
                     st.caption("直近10営業日以内のシグナルはありませんでした。")
                 else:
-                    st.dataframe(_df_cross, use_container_width=True, hide_index=True)
+                    st.dataframe(_df_cross, width="stretch", hide_index=True)
 
         st.markdown(
             '<div style="border-top:1px solid #1e293b;margin:14px 0 10px"></div>',
@@ -40218,7 +40313,7 @@ def render_claude_trading_project():
     # ── タブ③: 取引記録入力 ────────────────────────────────────
     elif _active_tab == _TAB_TRADE:
         _auto_restore_login_token("trade")
-        _tok = st.query_params.get("token", "")
+        _tok = _get_login_token()
         _usr = _auth_check_session(_tok) if _tok else ""
         if _usr:
             st.session_state["_trading_user"] = _usr
@@ -40226,8 +40321,7 @@ def render_claude_trading_project():
             _lo_c1, _lo_c2 = st.columns([5, 1])
             _lo_c1.caption(f"🔐 ログイン中: {_login_disp}（{_usr}）")
             if _lo_c2.button("🔓 ログアウト", key="logout_btn_trade"):
-                _clear_persisted_login_token("trade")
-                st.query_params.pop("token", None)
+                _clear_login_token("trade")
                 st.session_state.pop("_trading_user", None)
                 st.rerun()
 
@@ -40252,7 +40346,7 @@ def render_claude_trading_project():
 
             with st.expander("🔑 パスワード変更"):
                 _pw_old = st.text_input("現在のパスワード", type="password", key="pw_change_old")
-                _pw_new = st.text_input("新しいパスワード（4文字以上）", type="password", key="pw_change_new")
+                _pw_new = st.text_input("新しいパスワード（8文字以上）", type="password", key="pw_change_new")
                 _pw_new2 = st.text_input("新しいパスワード（確認用）", type="password", key="pw_change_new2")
                 if st.button("パスワードを変更", key="pw_change_btn"):
                     if _pw_new != _pw_new2:
@@ -40280,8 +40374,7 @@ def render_claude_trading_project():
                                  disabled=not (_del_confirm and _del_pw)):
                         _ad_ok, _ad_err = _auth_delete_account(_usr, _del_pw)
                         if _ad_ok:
-                            _clear_persisted_login_token("trade")
-                            st.query_params.pop("token", None)
+                            _clear_login_token("trade")
                             st.session_state.pop("_trading_user", None)
                             st.success("アカウントを削除しました")
                             st.rerun()
@@ -40307,7 +40400,7 @@ def render_claude_trading_project():
                 with st.expander("🆕 新しいアカウントを作成"):
                     st.caption("登録後、入力したメールアドレス宛てに確認メールが届きます。リンクをクリックするまでログインできません。")
                     _su_u = st.text_input("ユーザー名（新規）", key="su_u_trade")
-                    _su_p = st.text_input("パスワード（4文字以上）", type="password", key="su_p_trade")
+                    _su_p = st.text_input("パスワード（8文字以上）", type="password", key="su_p_trade")
                     _su_e = st.text_input("メールアドレス", key="su_e_trade")
                     _su_n = st.text_input("表示名（任意）", key="su_n_trade")
                     if st.button("登録する", key="su_b_trade"):
@@ -40346,7 +40439,7 @@ def render_claude_trading_project():
                         for _tk, _p in sorted(_held_now.items(), key=lambda kv: -kv[1]["cost"])
                     ]
                     st.dataframe(
-                        pd.DataFrame(_held_rows), hide_index=True, use_container_width=True,
+                        pd.DataFrame(_held_rows), hide_index=True, width="stretch",
                         column_config={
                             "保有数量": st.column_config.NumberColumn(format="%,.2f"),
                             "平均取得単価": st.column_config.NumberColumn(format="%,.2f"),
@@ -40432,7 +40525,7 @@ def render_claude_trading_project():
                         "qty": "数量", "avg_cost": "取得単価",
                     })
                     _edited_df = st.data_editor(
-                        _bulk_df, num_rows="dynamic", use_container_width=True,
+                        _bulk_df, num_rows="dynamic", width="stretch",
                         key="bulk_import_editor",
                     )
                     st.caption(f"約定日は本日（{datetime.now(JST).strftime('%Y-%m-%d')}）として一括登録されます。")
@@ -40746,7 +40839,7 @@ def render_claude_trading_project():
     # ── タブ④: 損益・ポートフォリオ ────────────────────────────
     elif _active_tab == _TAB_PNL:
         _auto_restore_login_token("pnl")
-        _tok = st.query_params.get("token", "")
+        _tok = _get_login_token()
         _usr = _auth_check_session(_tok) if _tok else ""
         if _usr:
             st.session_state["_trading_user"] = _usr
@@ -41156,7 +41249,7 @@ def render_claude_trading_project():
                                 st.markdown(_news_html, unsafe_allow_html=True)
 
                     st.dataframe(
-                        pd.DataFrame(pnl_rows), hide_index=True, use_container_width=True,
+                        pd.DataFrame(pnl_rows), hide_index=True, width="stretch",
                         column_config={
                             "銘柄":       st.column_config.TextColumn(pinned=True),
                             "コード":     st.column_config.TextColumn(pinned=True),
@@ -41498,7 +41591,7 @@ def render_claude_trading_project():
                             float(_pnl_1y_df["portfolio_value"].iloc[0]) if len(_pnl_1y_df) else None,
                         )
                         st.markdown(_growth_period_header(_pnl_1y_df, "過去1年") + _growth_period_label(_pnl_1y_df))
-                        st.plotly_chart(_build_growth_fig(_pnl_1y_df), use_container_width=True, key="growth_fig_1y")
+                        st.plotly_chart(_build_growth_fig(_pnl_1y_df), width="stretch", key="growth_fig_1y")
                         st.markdown(_risk_stats_html(_pnl_1y_df, _vt_1y_aligned), unsafe_allow_html=True)
 
                         _vt_3y_aligned = _rebase_vt_series(
@@ -41506,7 +41599,7 @@ def render_claude_trading_project():
                             float(_pnl_3y_df["portfolio_value"].iloc[0]) if len(_pnl_3y_df) else None,
                         )
                         st.markdown(_growth_period_header(_pnl_3y_df, "過去3年") + _growth_period_label(_pnl_3y_df))
-                        st.plotly_chart(_build_growth_fig(_pnl_3y_df), use_container_width=True, key="growth_fig_3y")
+                        st.plotly_chart(_build_growth_fig(_pnl_3y_df), width="stretch", key="growth_fig_3y")
                         st.markdown(_risk_stats_html(_pnl_3y_df, _vt_3y_aligned), unsafe_allow_html=True)
                         st.caption(
                             "※ USD建て・円建て銘柄が混在する場合は為替換算なしの合算値です。VTは同時期に"
@@ -41655,10 +41748,10 @@ def render_claude_trading_project():
                             )
 
                         st.markdown("過去1年" + _bt_label(_bt_1y_ret, _bt_1y_vt_ret))
-                        st.plotly_chart(_build_backtest_fig(_bt_1y_df), use_container_width=True, key="backtest_fig_1y")
+                        st.plotly_chart(_build_backtest_fig(_bt_1y_df), width="stretch", key="backtest_fig_1y")
                         _render_risk_metrics(_bt_1y_df)
                         st.markdown("過去3年" + _bt_label(_bt_3y_ret, _bt_3y_vt_ret))
-                        st.plotly_chart(_build_backtest_fig(_bt_3y_df), use_container_width=True, key="backtest_fig_3y")
+                        st.plotly_chart(_build_backtest_fig(_bt_3y_df), width="stretch", key="backtest_fig_3y")
                         _render_risk_metrics(_bt_3y_df)
                         st.caption(
                             "※ 現在保有していない（既に売却済みの）銘柄は含まれません。VTは同時期に"
@@ -41719,7 +41812,7 @@ def render_claude_trading_project():
                                     "可能性が高いです）。参考までにリターン上位を表示します。"
                                 )
                             st.dataframe(
-                                pd.DataFrame(_div_rows[:15]), hide_index=True, use_container_width=True,
+                                pd.DataFrame(_div_rows[:15]), hide_index=True, width="stretch",
                                 column_config={
                                     "コード": st.column_config.LinkColumn("コード", display_text=r"quote/(.*)"),
                                 },
@@ -41784,7 +41877,7 @@ def render_claude_trading_project():
                             margin=dict(l=10, r=10, t=10, b=10),
                             height=360,
                         )
-                        st.plotly_chart(fig_alloc, use_container_width=True, key="alloc_fig_pnl_tab")
+                        st.plotly_chart(fig_alloc, width="stretch", key="alloc_fig_pnl_tab")
                         st.caption(
                             "※ 評価額は円換算（USD建て銘柄は日次USDJPYレートで換算）。投資信託は日次の基準価額が取れないため、取引時の約定価格を据え置いた近似値（最新日のみ現在の基準価額）。"
                             "売却済みで保有額が0の銘柄は非表示。全期間表示です。"
@@ -41931,7 +42024,7 @@ def render_claude_trading_project():
                             margin=dict(l=10, r=10, t=30, b=10),
                             height=280, showlegend=False,
                         )
-                        st.plotly_chart(fig_gl, use_container_width=True, key="cost_vs_value_fig_pnl_tab")
+                        st.plotly_chart(fig_gl, width="stretch", key="cost_vs_value_fig_pnl_tab")
 
                     # ── ② セクター別配分 ────────────────────────────
                     if _sector_values:
@@ -41958,7 +42051,7 @@ def render_claude_trading_project():
                             margin=dict(l=10, r=10, t=10, b=10),
                             height=340,
                         )
-                        st.plotly_chart(fig_sec, use_container_width=True, key="sector_alloc_fig_pnl_tab")
+                        st.plotly_chart(fig_sec, width="stretch", key="sector_alloc_fig_pnl_tab")
                         if _total_skipped:
                             st.caption(f"（現在値取得失敗の{_total_skipped}銘柄はセクター配分の集計対象外）")
 
@@ -42085,7 +42178,7 @@ def render_claude_trading_project():
                     if _earnings_rows:
                         _earnings_rows.sort(key=lambda r: r["次回決算予定日"])
                         st.markdown("次回決算予定")
-                        st.dataframe(pd.DataFrame(_earnings_rows), hide_index=True, use_container_width=True)
+                        st.dataframe(pd.DataFrame(_earnings_rows), hide_index=True, width="stretch")
 
                     if _news_all:
                         _news_all.sort(key=lambda n: n["date"], reverse=True)
@@ -42246,7 +42339,7 @@ def render_claude_trading_project():
                     )
                     _pnl_model_pref = _pnl_model_opts[_pnl_model_label]
 
-                    if _pnl_col2.button("🔍 全体分析", type="primary", use_container_width=True, key="pnl_wide_btn"):
+                    if _pnl_col2.button("🔍 全体分析", type="primary", width="stretch", key="pnl_wide_btn"):
                         _pnl_mode = st.session_state.get("trading_mode", "growth")
                         with st.spinner("全保有銘柄のデータ取得・AI分析中...（30〜60秒）"):
                             _pnl_summary   = _compute_portfolio_summary()
@@ -42280,7 +42373,7 @@ def render_claude_trading_project():
     # ── タブ⑤: サマリーダッシュボード（配当を含む） ─────────────────
     elif _active_tab == _TAB_SUMMARY:
         _auto_restore_login_token("summary")
-        _tok = st.query_params.get("token", "")
+        _tok = _get_login_token()
         _usr = _auth_check_session(_tok) if _tok else ""
         if _usr:
             st.session_state["_trading_user"] = _usr
@@ -42403,7 +42496,7 @@ def render_claude_trading_project():
                         height=100,
                         showlegend=False,
                     )
-                    st.plotly_chart(fig_gl, use_container_width=True, key="cost_vs_value_fig_summary_tab")
+                    st.plotly_chart(fig_gl, width="stretch", key="cost_vs_value_fig_summary_tab")
 
                 with c_right:
                     st.markdown(
@@ -42495,7 +42588,7 @@ def render_claude_trading_project():
                         margin=dict(l=10, r=10, t=40, b=10),
                         height=220,
                     )
-                    st.plotly_chart(fig_div, use_container_width=True)
+                    st.plotly_chart(fig_div, width="stretch")
 
                     # 月別合計（全銘柄合算）
                     month_totals = {m: 0.0 for m in months_6}
@@ -42848,7 +42941,7 @@ def render_claude_trading_project():
                             margin=dict(l=10, r=10, t=10, b=10),
                             height=220,
                         )
-                        st.plotly_chart(fig_alloc, use_container_width=True, key="jpus_alloc_fig_summary_tab")
+                        st.plotly_chart(fig_alloc, width="stretch", key="jpus_alloc_fig_summary_tab")
                         st.markdown(
                             f'<div style="display:flex;gap:16px;justify-content:center;font-size:12px">'
                             f'<span style="color:#f97316">🇯🇵 {jp_pct:.1f}% {_mvs(f"({cur_label} {jp_val:,.0f})")}</span>'
@@ -42914,7 +43007,7 @@ def render_claude_trading_project():
                             height=max(160, len(sec_labels) * 36),
                             showlegend=False,
                         )
-                        st.plotly_chart(fig_sec, use_container_width=True, key="sector_alloc_fig_summary_tab")
+                        st.plotly_chart(fig_sec, width="stretch", key="sector_alloc_fig_summary_tab")
                     else:
                         st.info("データなし")
 
@@ -42995,7 +43088,7 @@ def render_claude_trading_project():
                 if rows_tbl:
                     st.dataframe(
                         rows_tbl,
-                        use_container_width=True,
+                        width="stretch",
                         hide_index=True,
                     )
 
@@ -43044,7 +43137,7 @@ def render_claude_trading_project():
                     )
                     st.dataframe(
                         _hist_df.tail(30),
-                        use_container_width=True,
+                        width="stretch",
                         hide_index=True,
                         column_config={
                             _col: st.column_config.NumberColumn(_col, format="%,.0f円")
@@ -43241,7 +43334,7 @@ def render_admin_changelog():
                                      key="admin_pw_input", label_visibility="collapsed",
                                      placeholder="パスワードを入力")
             if st.button("ログイン", key="admin_login_btn"):
-                if pw_input == admin_pw:
+                if _hmac_cd(str(pw_input or ""), str(admin_pw)):
                     st.session_state["_admin_authed"] = True
                     st.rerun()
                 else:
@@ -43301,8 +43394,8 @@ def _disable_browser_translate() -> None:
       ① 親ページの lang を ja、translate="no"、meta notranslate / content-language を設定
       ② Chromeが翻訳済みのクラス（translated-ltr/rtl）を付けた場合は、画面上部に解除方法の案内バナーを出す
     を行う（翻訳済みの文言はJSから元に戻せないため、案内にとどめる）。"""
-    import streamlit.components.v1 as _stc
-    _stc.html(
+    # st.components.v1.html は削除予定のため st.html を使う（iframeではなく本体のページで動く）
+    st.html(
         """<script>
         (function(){
           var d; try { d = window.parent.document; } catch(e) { return; }
@@ -43344,7 +43437,7 @@ def _disable_browser_translate() -> None:
           try { new MutationObserver(check).observe(d.documentElement, {attributes:true, attributeFilter:['class']}); } catch(e) {}
         })();
         </script>""",
-        height=0,
+        unsafe_allow_javascript=True,
     )
 
 
@@ -43967,6 +44060,23 @@ def render_quant_lab():
     st.caption("日米をまたぐ銘柄は前日の終値で埋めてそろえています。過去データでの分析で、投資判断の根拠にはなりません。")
 
 
+def _safe_section(fn, *args, **kwargs):
+    """main() の各セクションを呼ぶ。1つのセクションが例外で落ちても、残りのセクションは表示を続ける。
+    st.stop()/st.rerun() は BaseException なのでここでは捕まえない（そのまま通る）。"""
+    try:
+        return fn(*args, **kwargs)
+    except Exception as e:
+        name = getattr(fn, "__name__", "section")
+        logger.exception(f"[section] {name} で例外: {e}")
+        if type(e).__name__ == "FragmentHandledException":
+            return None     # fragment内の例外は Streamlit が既にエラー表示済み
+        try:
+            st.error(f"このセクションの表示中にエラーが起きました（{name}: {type(e).__name__}）。ほかのセクションは表示を続けます。")
+        except Exception:
+            pass
+        return None
+
+
 def main():
     now_jst = datetime.now(JST)
     _disable_browser_translate()
@@ -44014,8 +44124,7 @@ def main():
         unsafe_allow_html=True,
     )
 
-    render_admin_changelog()
-
+    _safe_section(render_admin_changelog)
     # ── Google翻訳ウィジェット ──────────────────────────────────
     # components.html だと Streamlit 再描画のたびに iframe がリセットされて消える。
     # st.markdown で <script> をページ本体に直接注入することで永続表示を実現。
@@ -44286,13 +44395,12 @@ SENDGRID_FROM_EMAIL = "you@example.com"  # SendGridでSingle Sender Verification
         _render_provider_test("OpenRouter", OPENROUTER_API_KEY, summarize_with_openrouter)
         _render_provider_test("Mistral", MISTRAL_API_KEY, summarize_with_mistral)
         _render_provider_test("Ollama", OLLAMA_URL, summarize_with_ollama)
-        render_ai_usage_panel()
-        render_server_metrics_panel()
-
+        _safe_section(render_ai_usage_panel)
+        _safe_section(render_server_metrics_panel)
     # ===================================================
     # ★ Today's Market Snapshot（全体概要 — 最初に表示）
     # ===================================================
-    render_market_summary()
+    _safe_section(render_market_summary)
     # 分かりやすいセンチメント指標（Fear & Greed・AI Sentiment Index）は、市場サマリーの直下に置く
     # ===================================================
     # ★ Fear & Greed Index（米国・日本）
@@ -44359,7 +44467,7 @@ SENDGRID_FROM_EMAIL = "you@example.com"  # SendGridでSingle Sender Verification
                      "🤖 An independent composite score evaluating overall market sentiment."))
 
         # ── AI Sentiment Index を先に描画（重いNAAIMを待たない） ──
-        render_composite_sentiment()
+        _safe_section(render_composite_sentiment)
         st.divider()
 
     with tab_jp:
@@ -44422,16 +44530,13 @@ SENDGRID_FROM_EMAIL = "you@example.com"  # SendGridでSingle Sender Verification
 
 
     # ★ 光通信・AIインフラ株 今日の背景（大きく動いた日だけAIが要約）
-    render_optical_brief()
-
+    _safe_section(render_optical_brief)
     # LITE買収スプレッド（MarvellによるLumentum買収。LITEの値段が、MRVL×4.5に連動する）
-    render_lite_merger_card()
-    render_ai_capital_card()
-    render_power_map()
-
+    _safe_section(render_lite_merger_card)
+    _safe_section(render_ai_capital_card)
+    _safe_section(render_power_map)
     # 日本株の夜間価格（ADR・日経先物）
-    render_jp_night_card()
-
+    _safe_section(render_jp_night_card)
     # ===================================================
     # ★ 米国経済イベントカレンダー（バックグラウンド並列取得）
     # カレンダーデータを4スレッドで並列フェッチしながら
@@ -44500,73 +44605,71 @@ SENDGRID_FROM_EMAIL = "you@example.com"  # SendGridでSingle Sender Verification
     # ===================================================
     # ★ 光通信・AIインフラ vs 半導体 パフォーマンス比較
     # ===================================================
-    render_optical_vs_semi()
+    _safe_section(render_optical_vs_semi)
     st.divider()
 
     # 光通信・AIインフラバスケット（上の比較と同じテーマなので隣に置く）
-    render_optical_basket()
+    _safe_section(render_optical_basket)
     st.divider()
 
     # 急落の広がり確認（光通信などの下落がどこまで波及しているか）
-    render_selloff_breadth()
+    _safe_section(render_selloff_breadth)
     st.divider()
 
     # 反転チェックリスト（下落局面の反転サインの自動判定）
-    render_reversal_checklist()
+    _safe_section(render_reversal_checklist)
     st.divider()
 
     # 売り・買いの圧力（日足からの推定）
-    render_pressure_card()
+    _safe_section(render_pressure_card)
     st.divider()
 
     # メモリ株の見方（市況サイクル）
-    render_memory_card()
+    _safe_section(render_memory_card)
     st.divider()
 
     # ===================================================
     # ★ テーマ動向解説（AIミックス・光銘柄ミックス）
     # ===================================================
-    render_theme_narrative()
-
+    _safe_section(render_theme_narrative)
     # ===================================================
     # ★ 決算ベース指数予測（SOX・光通信バスケット）
     # ===================================================
-    render_earnings_index_forecast()
+    _safe_section(render_earnings_index_forecast)
     st.divider()
 
     # ===================================================
     # ★ 上昇銘柄スクリーナー（日米・S&P500 / S&P600 / 日経225）
     # ===================================================
-    render_rising_screener()
+    _safe_section(render_rising_screener)
     st.divider()
 
     # ===================================================
     # ★ 先物・オプション市場の分析
     # ===================================================
-    render_derivatives_market()
+    _safe_section(render_derivatives_market)
     st.divider()
 
     # ===================================================
     # ★ セクター別の資金の流れ
     # ===================================================
-    render_sector_flow()
+    _safe_section(render_sector_flow)
     st.divider()
 
     # ===================================================
     # ★ マークス型ルールの過去検証
     # ===================================================
-    render_marks_backtest()
-
+    _safe_section(render_marks_backtest)
     # ===================================================
     # ★ センチメントの詳細（AI合意度・4指標相関・構成7指標）— 上の Fear & Greed / AI Sentiment Index の詳しい内訳
     # ===================================================
     st.header("🔬 センチメントの詳細（AI合意度・指標の相関・構成7指標）")
     # ── AIマルチモデル合意度 ──────────────────────────────
-    render_ai_consensus()
+    _safe_section(render_ai_consensus)
     st.divider()
 
     # ── 4指標相関分析 + AIコメント ────────────────────────
-    render_4indicator_correlation()
+    _safe_section(render_4indicator_correlation)
     st.divider()
 
     # ─── 7指標詳細 ─────────────────────────────
@@ -44926,66 +45029,65 @@ SENDGRID_FROM_EMAIL = "you@example.com"  # SendGridでSingle Sender Verification
         ["🇯🇵 日本株（日経平均）", "🇺🇸 米国株（S&P500/NASDAQ/ダウ）", "⚠️ 下落リスク（20日）", "📚 検証レポート",
          "🏁 AIの答え合わせ", "📅 決算後レビュー"])
     with tab_jp_pred:
-        render_nikkei_prediction()
+        _safe_section(render_nikkei_prediction)
     with tab_us_pred:
-        render_us_prediction()
+        _safe_section(render_us_prediction)
     with tab_dd_pred:
-        render_drawdown_risk_model()
+        _safe_section(render_drawdown_risk_model)
     with tab_report:
-        render_model_validation_report()
+        _safe_section(render_model_validation_report)
     with tab_fc:
-        render_ai_forecast_scoreboard()
+        _safe_section(render_ai_forecast_scoreboard)
     with tab_er:
-        render_earnings_review()
+        _safe_section(render_earnings_review)
     st.divider()
 
     # ★ マーケットリサーチAI
-    render_market_research_ai()
+    _safe_section(render_market_research_ai)
     st.divider()
 
     # ★ 米議員株トレード監視
-    render_congress_tracker()
+    _safe_section(render_congress_tracker)
     st.divider()
 
     # ★ 日米業種リードラグシグナル
-    render_leadlag_section()
+    _safe_section(render_leadlag_section)
     st.divider()
 
     # ★ 高度市場解析
-    render_advanced_analytics()
+    _safe_section(render_advanced_analytics)
     st.divider()
 
     # ★ クオンツ・ラボ（VaR/GARCH・モンテカルロ・ペアトレード・ファクター回帰など）
-    render_quant_lab()
+    _safe_section(render_quant_lab)
     st.divider()
 
     # 市場データ表示
     for title, items in MARKETS.items():
         st.subheader(f"📈 {title}")
-        render_market_row(items, cols=responsive_cols)
+        _safe_section(render_market_row, items, cols=responsive_cols)
         st.divider()
 
     # Market News Board
-    render_market_news_board(translate_mode=translate_mode)
+    _safe_section(render_market_news_board, translate_mode=translate_mode)
     st.divider()
 
     # AIインフラ投資マネーフロー
-    render_ai_infra_moneyflow()
+    _safe_section(render_ai_infra_moneyflow)
     st.divider()
 
     # 銘柄需給・バリュエーション評価
-    render_stock_screener()
+    _safe_section(render_stock_screener)
     st.divider()
 
     # 銘柄チャート & 年別トレンド比較
-    render_ticker_chart_compare()
+    _safe_section(render_ticker_chart_compare)
     st.divider()
 
     # RSSニュース（調査報道・経済メディア）
     st.header("📰 経済ニュース・調査報道")
     st.caption("東洋経済・文春オンライン・Bloomberg・Reuters等。タブで媒体を切り替えてください。")
-    render_rss_news(translate_mode=translate_mode)
-
+    _safe_section(render_rss_news, translate_mode=translate_mode)
     # TDnet自動解析
     st.header("📄 TDnet自動解析（決算・適時開示）")
 
@@ -45138,8 +45240,7 @@ SENDGRID_FROM_EMAIL = "you@example.com"  # SendGridでSingle Sender Verification
     # ── アクセス解析は ?analytics=on のときのみ表示 ──────────
     if st.query_params.get("analytics") == "on":
         st.divider()
-        render_analytics_dashboard()
-
+        _safe_section(render_analytics_dashboard)
     # ── カレンダー・マクロ指標・弱気相場・モメンタムをプレースホルダーに埋め込む ──
     # 後続セクションの描画が終わった時点でスレッドの結果を回収する。
     # キャッシュ済みなら即時返却、初回でも並列フェッチ中に他のセクションが描画済み。
@@ -45157,11 +45258,11 @@ SENDGRID_FROM_EMAIL = "you@example.com"  # SendGridでSingle Sender Verification
     _mom_mtum_s   = _f_mom_mtum.result()
     _cal_executor.shutdown(wait=False)
     with _calendar_placeholder.container():
-        render_economic_events_section(preloaded=_preloaded)
+        _safe_section(render_economic_events_section, preloaded=_preloaded)
     with _macro_placeholder.container():
-        render_macro_indicators(macro=_macro_result)
+        _safe_section(render_macro_indicators, macro=_macro_result)
     with _bear_placeholder.container():
-        render_bear_market_checker(data=_bear_result)
+        _safe_section(render_bear_market_checker, data=_bear_result)
     with _momentum_placeholder.container():
         render_momentum_ranking(
             df_nk=_mom_nk_df, df_ndx=_mom_ndx_df, df_sp=_mom_sp_df, mtum_monthly=_mom_mtum_s,
