@@ -224,6 +224,13 @@ To avoid being a black box, here's how the core analytics are computed and where
   so the record has no hindsight bias. (3) The same question goes to two AIs and only the differing items are shown;
   the pair is picked from configured keys, or set with `SECOND_OPINION_PROVIDERS = "gemini,mistral"`. With only one key,
   adding a second one turns it on.
+- **Look-ahead check and playbook (added 2026-12)**: two ideas borrowed from Morgan Stanley's AlphaLab.
+  (1) `tests/test_lookahead.py` (run by CI on every push) checks that changing prices after a point in time does not change
+  any feature up to that point, that training stays before the locked test period, and that the code has no look-ahead-prone
+  patterns (`nearest`, `bfill`, unmarked `shift(-N)`). The five leaks it found when added (US/JP next-day backtests, sentiment
+  history, the RSI-below-25 study, the Marks-style backtest) are fixed.
+  (2) `docs/playbook.md` gets one entry per validation or scoring run: what was tried, the result, the baseline and the takeaway
+  (the prediction-log scoring, Marks-style backtest and reversal-stats jobs append automatically).
 
 ## Architecture and design decisions
 
@@ -319,7 +326,7 @@ A running log of real issues found in production and how they were resolved.
 | Visualization | Plotly, Matplotlib |
 | Scheduled delivery | GitHub Actions (daily snapshot recording, LINE/Slack portfolio digest), Slack Bot (Flask) |
 | Hosting | Streamlit Community Cloud (auto-deploys on push to `main`) |
-| CI/CD | GitHub Actions (compile-check + Ruff lint on every push/PR), Streamlit Cloud (deploy on push) |
+| CI/CD | GitHub Actions (compile-check, Ruff lint and look-ahead tests on every push/PR), Streamlit Cloud (deploy on push) |
 | Static analysis | Ruff |
 
 ## File layout
@@ -340,7 +347,8 @@ scripts/
   adr_gap_alert.py              Notifies when JP ADRs in yen diverge from the Tokyo close, or Nikkei futures move overnight
   debug/debug_*.py              One-off check scripts (generic tickers only)
 data/                            Precomputed public data (JSON) and hand-written notes (news, merger deals, power map). Nothing tied to a user's holdings is stored here
-docs/                            Analysis notes (docs/analysis/) and the slide version of this README (.pptx)
+docs/                            Analysis notes (docs/analysis/), the slide version of this README (.pptx) and the experiment playbook (playbook.md)
+tests/                           Look-ahead/leakage checks and playbook tests (synthetic data only, run by CI)
 .github/workflows/               Scheduled GitHub Actions that run the scripts above, plus push/PR CI
 ```
 

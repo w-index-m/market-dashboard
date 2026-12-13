@@ -16,7 +16,7 @@ Secrets are listed by name only; values live in GitHub Secrets, never in the rep
 | `precompute-sp600-candidates.yml` | daily 2:00 | `precompute_sp600_candidates.py`, `precompute_jp_tenbagger.py`, `check_tenbagger_health.py` | Candidates for 🌱 Growth and 🚀 JP Tenbagger, plus a health check | `data/sp600_candidates.json`, `data/jp_tenbagger_raw.json` | 6 AI keys |
 | `options-cache.yml` | Tue–Sat 4:35 | `precompute_options.py` | Option-implied earnings moves for US holdings | private Sheet `options_cache` | `GOOGLE_SHEETS_ID`, `GOOGLE_SERVICE_ACCOUNT_JSON` |
 | `marks-valuation.yml` | Tue–Sat 7:20 | `precompute_marks_valuation.py` | Valuation for 💎 Marks mode | `data/marks_valuation.json` | none |
-| `ai-forecast-log.yml` | Tue–Sat 7:30 | `ai_forecast_log.py` | Logs and grades several AIs' 4-week forecasts; also logs and grades 📒 strategy-mode picks and drawdown-risk calls | `data/ai_forecasts.json`, `data/prediction_log.json` | 6 AI keys |
+| `ai-forecast-log.yml` | Tue–Sat 7:30 | `ai_forecast_log.py` | Logs and grades several AIs' 4-week forecasts; also logs and grades 📒 strategy-mode picks and drawdown-risk calls | `data/ai_forecasts.json`, `data/prediction_log.json`, `docs/playbook.md` | 6 AI keys |
 | `rising-candidates.yml` | Tue–Sat 7:30 | `precompute_rising.py` | 🔥 Rising-stock screener (~1,330 names) | `data/rising_candidates.json` | none |
 | `earnings-review.yml` | Tue–Sat 7:40 | `precompute_earnings_review.py` | 📅 Post-earnings review | `data/earnings_reviews.json` | none |
 | `mode-backtest.yml` | Tue–Sat 7:50 | `precompute_mode_backtest.py` | 1- and 3-year results for the nine strategy modes | `data/mode_backtest.json` | 6 AI keys |
@@ -46,15 +46,15 @@ Secrets are listed by name only; values live in GitHub Secrets, never in the rep
 | `hyperscaler-finance.yml` | Mon 6:40 | `precompute_hyperscaler_finance.py` | Operating cash flow, capex, FCF and debt of six hyperscalers | `data/hyperscaler_finance.json` |
 | `tokyo-re-index.yml` | Tue 5:30 | `precompute_tokyo_re_index.py` | Tokyo residential price index | `data/tokyo_re_index.json` |
 | `cot-positions.yml` | Sat 12:00 | `precompute_cot.py` | CFTC futures positioning | `data/cot_positions.json` |
-| `reversal-stats.yml` | 2nd of month 7:10 | `precompute_reversal_stats.py` | Reversal-signal validation table | `data/reversal_stats.json` |
+| `reversal-stats.yml` | 2nd of month 7:10 | `precompute_reversal_stats.py` | Reversal-signal validation table | `data/reversal_stats.json`, `docs/playbook.md` |
 | `longterm-returns.yml` | 3rd of month 6:15 | `precompute_longterm_returns.py` | Data for long-term compounding | `data/longterm_returns.json` |
-| `marks-backtest.yml` | 3rd of month 13:00 | `precompute_marks_backtest.py` | Backtest of Marks-style rules | `data/marks_backtest.json` |
+| `marks-backtest.yml` | 3rd of month 13:00 | `precompute_marks_backtest.py` | Backtest of Marks-style rules | `data/marks_backtest.json`, `docs/playbook.md` |
 
 ## Checks and manual runs
 
 | Workflow | When | What it does |
 |---|---|---|
-| `ci.yml` | every push, PRs to main | `py_compile` syntax check and Ruff lint |
+| `ci.yml` | every push, PRs to main | `py_compile` syntax check, Ruff lint and look-ahead tests (`tests/`) |
 | `debug-adhoc.yml` | manual | Runs a named script in `scripts/debug/` or `scripts/`, output to the `adhoc-output` branch |
 | `debug-sp600-fetch.yml` | manual | Runs debug scripts for candidate fetching |
 

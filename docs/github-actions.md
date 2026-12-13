@@ -16,7 +16,7 @@ Secretは名前だけを記載しています（値はGitHubのSecretsにあり�
 | `precompute-sp600-candidates.yml` | 毎日 2:00 | `precompute_sp600_candidates.py`, `precompute_jp_tenbagger.py`, `check_tenbagger_health.py` | 🌱長期育成・🚀日本株10倍株候補の候補を計算し、出来を点検 | `data/sp600_candidates.json`, `data/jp_tenbagger_raw.json` | AIのキー6種 |
 | `options-cache.yml` | 火〜土 4:35 | `precompute_options.py` | 保有米国株のオプションが織り込む決算時の変動幅 | 非公開Sheet `options_cache` | `GOOGLE_SHEETS_ID`, `GOOGLE_SERVICE_ACCOUNT_JSON` |
 | `marks-valuation.yml` | 火〜土 7:20 | `precompute_marks_valuation.py` | 💎マークスモードの割安度 | `data/marks_valuation.json` | なし |
-| `ai-forecast-log.yml` | 火〜土 7:30 | `ai_forecast_log.py` | 複数AIの4週間後の予想を記録・採点。📒戦略モードの選定銘柄と下落リスクの予測も記録・採点 | `data/ai_forecasts.json`, `data/prediction_log.json` | AIのキー6種 |
+| `ai-forecast-log.yml` | 火〜土 7:30 | `ai_forecast_log.py` | 複数AIの4週間後の予想を記録・採点。📒戦略モードの選定銘柄と下落リスクの予測も記録・採点 | `data/ai_forecasts.json`, `data/prediction_log.json`, `docs/playbook.md` | AIのキー6種 |
 | `rising-candidates.yml` | 火〜土 7:30 | `precompute_rising.py` | 🔥上昇銘柄スクリーナー（約1,330銘柄） | `data/rising_candidates.json` | なし |
 | `earnings-review.yml` | 火〜土 7:40 | `precompute_earnings_review.py` | 📅決算後レビュー | `data/earnings_reviews.json` | なし |
 | `mode-backtest.yml` | 火〜土 7:50 | `precompute_mode_backtest.py` | 9つの戦略モードの1年・3年成績 | `data/mode_backtest.json` | AIのキー6種 |
@@ -46,15 +46,15 @@ Secretは名前だけを記載しています（値はGitHubのSecretsにあり�
 | `hyperscaler-finance.yml` | 月 6:40 | `precompute_hyperscaler_finance.py` | 大手6社の営業CF・設備投資・FCF・債務 | `data/hyperscaler_finance.json` |
 | `tokyo-re-index.yml` | 火 5:30 | `precompute_tokyo_re_index.py` | 東京の住宅価格指数 | `data/tokyo_re_index.json` |
 | `cot-positions.yml` | 土 12:00 | `precompute_cot.py` | CFTCの先物ポジション | `data/cot_positions.json` |
-| `reversal-stats.yml` | 毎月2日 7:10 | `precompute_reversal_stats.py` | 反転サインの検証表 | `data/reversal_stats.json` |
+| `reversal-stats.yml` | 毎月2日 7:10 | `precompute_reversal_stats.py` | 反転サインの検証表 | `data/reversal_stats.json`, `docs/playbook.md` |
 | `longterm-returns.yml` | 毎月3日 6:15 | `precompute_longterm_returns.py` | 長期の複利シミュレーション用データ | `data/longterm_returns.json` |
-| `marks-backtest.yml` | 毎月3日 13:00 | `precompute_marks_backtest.py` | マークス流ルールの過去検証 | `data/marks_backtest.json` |
+| `marks-backtest.yml` | 毎月3日 13:00 | `precompute_marks_backtest.py` | マークス流ルールの過去検証 | `data/marks_backtest.json`, `docs/playbook.md` |
 
 ## チェックと手動の確認用
 
 | ワークフロー | いつ | 何をするか |
 |---|---|---|
-| `ci.yml` | すべてのpush、mainへのPR | `py_compile` による構文チェックとRuff lint |
+| `ci.yml` | すべてのpush、mainへのPR | `py_compile` による構文チェックとRuff lint、先読みチェックのテスト（`tests/`） |
 | `debug-adhoc.yml` | 手動 | `scripts/debug/` か `scripts/` の指定スクリプトを実行し、結果を `adhoc-output` ブランチへ |
 | `debug-sp600-fetch.yml` | 手動 | 候補取得などの確認用スクリプトを実行 |
 

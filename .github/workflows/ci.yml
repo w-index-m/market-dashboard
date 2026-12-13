@@ -29,3 +29,21 @@ jobs:
 
       - name: Lint (ruff)
         run: ruff check .
+
+  # 先読み（未来のデータの混入）・データ漏れのチェックと、プレイブックの書き足しのテスト。
+  # 合成データだけで動き、Yahoo等には接続しない（tests/test_lookahead.py・tests/test_playbook.py）。
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -q -r requirements.txt pytest
+
+      - name: Look-ahead / leakage tests
+        run: python -m pytest tests -q -p no:cacheprovider

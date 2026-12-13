@@ -94,19 +94,24 @@ def single_stock() -> dict:
         if len(s) < 400:
             continue
         r, ma200 = rsi(s), s.rolling(200).mean()
-        f20, f60 = (s.shift(-20) / s - 1) * 100, (s.shift(-60) / s - 1) * 100
-        mn20 = s[::-1].rolling(20).min()[::-1].shift(-1)
+        f20, f60 = (s.shift(-20) / s - 1) * 100, (s.shift(-60) / s - 1) * 100  # ラベル用（先20・60日）
+        mn20 = s[::-1].rolling(20).min()[::-1].shift(-1)  # ラベル用（先20日の最安値）
         dd5 = (mn20 / s - 1) <= -0.05
         md = mkt_down.reindex(s.index).fillna(False)
         ok = f60.notna() & ma200.notna()
         base += [(f20.iloc[i], f60.iloc[i], bool(dd5.iloc[i])) for i in range(len(s)) if ok.iloc[i]]
-        last = -99
-        for i in range(len(s)):
-            if r.iloc[i] < 30 and i - last > 20 and ok.iloc[i]:
-                last = i
-                rows.append({"f20": f20.iloc[i], "f60": f60.iloc[i], "above200": bool(s.iloc[i] > ma200.iloc[i]), "mkt_down": bool(md.iloc[i]),
-                             "dd5": bool(dd5.iloc[i]), "min_rsi": r.iloc[i:i + 10].min()})
-    ev = pd.DataFrame(rows)
+        # 30未満と25未満は、それぞれ「初めて下回った日」を起点に数える。以前は30未満の日を起点にしたまま
+        # 「その後10日以内に25未満まで下がったか」で分けていたため、起点より後の値動き（さらに下げたこと）で
+        # 事例を選んでおり、25未満の成績が実際より悪く見えていた（先読み）。
+        for thr in (30, 25):
+            last = -99
+            for i in range(len(s)):
+                if r.iloc[i] < thr and i - last > 20 and ok.iloc[i]:
+                    last = i
+                    rows.append({"thr": thr, "f20": f20.iloc[i], "f60": f60.iloc[i], "above200": bool(s.iloc[i] > ma200.iloc[i]),
+                                 "mkt_down": bool(md.iloc[i]), "dd5": bool(dd5.iloc[i])})
+    ev_all = pd.DataFrame(rows)
+    ev = ev_all[ev_all.thr == 30]
 
     def row(name: str, d: pd.DataFrame) -> dict:
         if len(d) < 8:
@@ -116,7 +121,7 @@ def single_stock() -> dict:
     b20, b60 = np.array([b[0] for b in base]), np.array([b[1] for b in base])
     tbl = [{"name": "基準（全日・同じ銘柄）", "n": None, "m20": round(float(np.median(b20)), 1), "p20": round(float((b20 > 0).mean() * 100)),
             "m60": round(float(np.median(b60)), 1), "p60": round(float((b60 > 0).mean() * 100)), "again": round(float(np.mean([b[2] for b in base]) * 100))},
-           row("全体", ev), row("RSI25未満まで下がった", ev[ev.min_rsi < 25]), row("市場（QQQ）も下落局面", ev[ev.mkt_down]),
+           row("全体", ev), row("RSI25未満に初めて入った日から", ev_all[ev_all.thr == 25]), row("市場（QQQ）も下落局面", ev[ev.mkt_down]),
            row("市場は下落局面ではない（個別要因）", ev[~ev.mkt_down]), row("200日線の下かつ市場も下落", ev[~ev.above200 & ev.mkt_down]),
            row("200日線の上かつ市場も下落", ev[ev.above200 & ev.mkt_down])]
     return {"universe": len([t for t in UNIVERSE if t in raw.columns]), "since": "2012", "events": int(len(ev)), "table": tbl}
@@ -139,6 +144,28 @@ def main() -> None:
     if "--write" in sys.argv:
         with open(OUT, "w", encoding="utf-8") as f:
             json.dump(res, f, ensure_ascii=False, indent=1)
+        _append_playbook(res)
+
+
+def _append_playbook(res: dict) -> None:
+    """📓 再計算のたびにプレイブック（docs/playbook.md）へ書き足す。"""
+    try:
+        import playbook
+        tbl = {r["name"]: r for r in res["single_stock"]["table"]}
+        base, allr = tbl.get("基準（全日・同じ銘柄）", {}), tbl.get("全体", {})
+        r25 = tbl.get("RSI25未満に初めて入った日から", {})
+        fmt = lambda r: (f"20日後 中央値{r.get('m20')}%（プラス{r.get('p20')}%）・60日後 {r.get('m60')}%"  # noqa: E731
+                         if r.get("m20") is not None else "件数不足")
+        d20 = (allr.get("m20") or 0) - (base.get("m20") or 0)
+        playbook.append_entry(
+            "🧭 反転サインの検証（RSI・VIX・金利）",
+            tried=f"個別株{res['single_stock']['universe']}銘柄（{res['single_stock']['since']}年〜）でRSIが30・25を初めて下回った日から先の騰落を集計。指数はSMH・QQQ・光通信バスケット",
+            result=f"RSI30未満 {allr.get('n')}件: {fmt(allr)}。RSI25未満 {r25.get('n')}件: {fmt(r25)}",
+            baseline=f"同じ銘柄の全日: {fmt(base)}",
+            takeaway=f"RSI30未満の20日後の中央値は全日より{d20:+.1f}pt。差が数pt以内なら、単独の買いの合図としては弱い。",
+        )
+    except Exception as e:
+        print(f"playbook append failed: {e}")
 
 
 if __name__ == "__main__":

@@ -4755,6 +4755,9 @@ def run_backtest_us(symbol: str = "^GSPC", lookback_years: int = 3) -> Dict[str,
         labels   = []
         base = tgt if symbol != "^GSPC" else sp
 
+        # 他の系列は「この日以前で最も新しい行」（method="pad"）で引く。以前の"nearest"は、
+        # その日の行が欠けていると翌日の行を拾うことがあり（同じ距離なら後ろを選ぶ）、
+        # 翌日の値動き＝ラベルそのものが特徴量に混ざっていた（tests/test_lookahead.py）。
         for i in range(50, len(base) - 1):
             date  = base.index[i]
             feats = {}
@@ -4762,7 +4765,7 @@ def run_backtest_us(symbol: str = "^GSPC", lookback_years: int = 3) -> Dict[str,
             def _feat(ser, days, scale, default=0.0):
                 """直近のリターンを計算してtanhで正規化"""
                 try:
-                    idx = ser.index.get_indexer([date], method="nearest")[0]
+                    idx = ser.index.get_indexer([date], method="pad")[0]
                     if idx >= days:
                         ret = (float(ser.iloc[idx]) / float(ser.iloc[idx-days]) - 1) * 100
                         return float(np.tanh(ret / scale))
@@ -4773,10 +4776,12 @@ def run_backtest_us(symbol: str = "^GSPC", lookback_years: int = 3) -> Dict[str,
             def _level(ser, target_val, scale, default=0.0):
                 """水準シグナル"""
                 try:
-                    idx = ser.index.get_indexer([date], method="nearest")[0]
-                    return float(np.tanh(-(float(ser.iloc[idx]) - target_val) / scale))
+                    idx = ser.index.get_indexer([date], method="pad")[0]
+                    if idx >= 0:
+                        return float(np.tanh(-(float(ser.iloc[idx]) - target_val) / scale))
                 except Exception:
-                    return default
+                    pass
+                return default
 
             # S&P500 モメンタム（1日・5日・20日）
             feats["sp_ret1"]  = _feat(sp,  1,  1.5)
@@ -4815,7 +4820,8 @@ def run_backtest_us(symbol: str = "^GSPC", lookback_years: int = 3) -> Dict[str,
             feats["iwm_rel"] = float(np.tanh((iwm_r5 - spy_r5) * 5))
 
             # テクニカル（S&P500）
-            sp_slice = sp.iloc[max(0, i-25):i+1]
+            # base（対象指数）とspの行番号はずれることがあるため、日付で「この日まで」に切る
+            sp_slice = sp.loc[:date].iloc[-26:]
             if len(sp_slice) >= 15:
                 feats["sp_rsi"] = float(np.tanh(
                     -(_calc_rsi(sp_slice, 14) - 50) / 50 * 1.5))
@@ -6271,7 +6277,7 @@ def compute_drawdown_risk_model() -> Dict[str, Any]:
             return {"ok": False, "reason": "S&P500/VIXのデータを取得できませんでした。"}
 
         score = vix.rolling(252).rank(pct=True)
-        _fwd_min = pd.concat([spy.shift(-k) for k in range(1, _DD_HORIZON + 1)], axis=1).min(axis=1)
+        _fwd_min = pd.concat([spy.shift(-k) for k in range(1, _DD_HORIZON + 1)], axis=1).min(axis=1)  # ラベル用（先20日）
         _dd = (_fwd_min / spy - 1).where(_fwd_min.notna())
         _label = (_dd <= _DD_THRESHOLD).astype(float).where(_dd.notna())
 
@@ -7068,6 +7074,39 @@ def _pred_log_mode_scores(recs: list) -> pd.DataFrame:
     if not rows:
         return pd.DataFrame()
     return pd.DataFrame(rows).sort_values("_sort", ascending=False).drop(columns="_sort")
+
+
+def _pred_log_playbook_summary(recs: list, newly_graded: int, min_n: int = 8) -> Dict[str, str]:
+    """採点のたびにプレイブック（docs/playbook.md）へ書き足す1件分の文章。数字は採点済みの記録だけから出す。"""
+    _g = [r for r in recs if r.get("grade")]
+    _modes: Dict[str, list] = {}
+    for r in _g:
+        if r.get("kind") == "mode":
+            _modes.setdefault(r["source"], []).append(r["grade"]["excess_pct"])
+    _parts = [f"{_PRED_LOG_MODE_LABELS.get(k, k)} {np.mean(v):+.2f}pt（{len(v)}件）"
+              for k, v in sorted(_modes.items(), key=lambda kv: -np.mean(kv[1]))]
+    _dd = [r["grade"] for r in _g if r.get("kind") == "dd"]
+    _dd_txt = (f"下落リスクのブライアースコア {np.mean([d['brier'] for d in _dd]):.4f}（{len(_dd)}件）"
+               if _dd else "下落リスクはまだ採点なし")
+    _ready = {k: v for k, v in _modes.items() if len(v) >= min_n}
+    _take = []
+    if _ready:
+        _best = max(_ready, key=lambda k: np.mean(_ready[k]))
+        _beat = [k for k, v in _ready.items() if np.mean(v) > 0]
+        _take.append(f"{min_n}件以上採点されたモードのうち、S&P500を平均で上回ったのは{len(_beat)}/{len(_ready)}。"
+                     f"最も良いのは{_PRED_LOG_MODE_LABELS.get(_best, _best)}")
+    else:
+        _take.append(f"どのモードも採点が{min_n}件未満のため、まだ判断しない")
+    if len(_dd) >= 20:
+        _b, _bb = np.mean([d["brier"] for d in _dd]), np.mean([d["brier_base"] for d in _dd])
+        _take.append("下落リスクの確率は、平均の確率を答えるだけの予想より" + ("良い" if _b < _bb else "良くない"))
+    return {
+        "tried": f"記録した予測のうち期日が来た{newly_graded}件を、実際の終値で採点（モードは約4週間のS&P500との差）",
+        "result": "モード別の平均の超過リターン: " + ("、".join(_parts) if _parts else "なし") + "。" + _dd_txt,
+        "baseline": ("S&P500（モード）／いつも平均の確率を答える予想のブライアースコア "
+                     + (f"{np.mean([d['brier_base'] for d in _dd]):.4f}" if _dd else "—") + "（下落リスク）"),
+        "takeaway": "。".join(_take) + "。",
+    }
 
 
 def render_prediction_scorecard():
@@ -8331,6 +8370,19 @@ def render_correlation_heatmap():
 # =====================================================
 # [D] センチメント複合スコア
 # =====================================================
+def _weighted_hist_score(series_map: Dict[str, Tuple[pd.Series, float]], min_weight_share: float = 0.5) -> pd.Series:
+    """構成指標（0〜100）の重み付き平均を日ごとに出す。各日はその日までに値がある指標だけで計算し、
+    重みを付け直す。以前は欠けを後ろの値で埋めて（bfill）いたため、後から始まる指標の未来の値が
+    過去の日のスコアに混ざり、スコア帯ごとの将来リターンの集計（バックテスト）が先読みになっていた。
+    その日に値がある指標の重みが全体のmin_weight_share未満の日は出さない。"""
+    _df = pd.DataFrame({n: ser for n, (ser, _w) in series_map.items()}).sort_index().ffill()
+    _w = pd.Series({n: float(w) for n, (_s, w) in series_map.items()})
+    _have = _df.notna().mul(_w, axis=1).sum(axis=1)
+    _score = _df.mul(_w, axis=1).sum(axis=1) / _have.where(_have > 0)
+    _ok = _have >= _w.sum() * min_weight_share
+    return _score[_ok].dropna().clip(0, 100)
+
+
 @st.cache_data(ttl=TTL_DAILY, show_spinner=False)
 def compute_composite_sentiment() -> Dict[str, Any]:
     """
@@ -8726,13 +8778,7 @@ def compute_composite_sentiment() -> Dict[str, Any]:
             hist_debug_info["series_map_keys"] = list(series_map.keys())
 
             if series_map:
-                total_w = sum(w for _, w in series_map.values())
-                df_parts = {
-                    name: ser * (w / total_w)
-                    for name, (ser, w) in series_map.items()
-                }
-                hist_combined = pd.DataFrame(df_parts).ffill().bfill().dropna(how="all")
-                hist_score    = hist_combined.sum(axis=1).clip(0, 100)
+                hist_score    = _weighted_hist_score(series_map)
                 hist_df = pd.DataFrame({
                     "date":  pd.to_datetime(hist_score.index),
                     "score": hist_score.values,
@@ -8805,14 +8851,10 @@ def compute_composite_sentiment() -> Dict[str, Any]:
                 us_map = {k: v for k, v in series_map.items() if k in _US_HIST}
                 jp_map = {k: v for k, v in series_map.items() if k in _JP_HIST}
                 if us_map:
-                    _uw = sum(w for _, w in us_map.values())
-                    _ud = pd.DataFrame({n: s * (w / _uw) for n, (s, w) in us_map.items()})
-                    _us = _ud.ffill().bfill().dropna(how="all").sum(axis=1).clip(0, 100)
+                    _us = _weighted_hist_score(us_map)
                     us_hist_df = pd.DataFrame({"date": pd.to_datetime(_us.index), "score": _us.values}).tail(1100).reset_index(drop=True)
                 if jp_map:
-                    _jw = sum(w for _, w in jp_map.values())
-                    _jd = pd.DataFrame({n: s * (w / _jw) for n, (s, w) in jp_map.items()})
-                    _js = _jd.ffill().bfill().dropna(how="all").sum(axis=1).clip(0, 100)
+                    _js = _weighted_hist_score(jp_map)
                     jp_hist_df = pd.DataFrame({"date": pd.to_datetime(_js.index), "score": _js.values}).tail(1100).reset_index(drop=True)
             except Exception as _sub_e:
                 logger.warning(f"sub-hist error: {_sub_e}")
@@ -8940,8 +8982,9 @@ def compute_4indicator_correlation(days: int = 90) -> Dict[str, Any]:
         else:
             df["CNN_FearGreed"] = np.nan
 
-        # 前埋め補完（週末・祝日のギャップ対策）
-        df = df.ffill().bfill()
+        # 前埋め補完（週末・祝日のギャップ対策）。後ろの値で埋める(bfill)と、系列の始まる前の日に
+        # 未来の値が入るため使わない（相関は値がある日だけで計算される）
+        df = df.ffill()
 
         # 必須列でdropna
         df = df.dropna(subset=["日経平均225", "S&P500", "AI_Sentiment"])
@@ -18169,7 +18212,7 @@ def render_composite_sentiment():
                         results = []
                         for hold_days in [10, 30, 60, 90]:
                             merged_bt[f"fwd_{hold_days}"] = (
-                                merged_bt["nikkei"].shift(-hold_days) / merged_bt["nikkei"] - 1
+                                merged_bt["nikkei"].shift(-hold_days) / merged_bt["nikkei"] - 1  # ラベル用（先N日）
                             ) * 100
 
                         for z in ZONES:
@@ -19119,6 +19162,9 @@ def run_backtest(symbol: str = "^N225", lookback_years: int = 3) -> Dict[str, An
         features = []
         labels   = []
 
+        # 他の系列は「この日以前で最も新しい行」（method="pad"）で引く。日経の日付（東京0時）に対し、
+        # 以前の"nearest"はドル円（ロンドン0時＝東京8〜9時）で当日の行を選んでいた。その行は
+        # 翌朝までの値動きを含み、日経の引け時点ではまだ分からない（tests/test_lookahead.py）。
         for i in range(50, len(nk) - 1):
             date = nk.index[i]
             feats = {}
@@ -19126,7 +19172,7 @@ def run_backtest(symbol: str = "^N225", lookback_years: int = 3) -> Dict[str, An
             # SP500 前日リターン
             if len(sp) >= i+1:
                 try:
-                    sp_idx = sp.index.get_indexer([date], method="nearest")[0]
+                    sp_idx = sp.index.get_indexer([date], method="pad")[0]
                     if sp_idx > 0:
                         feats["sp_ret1"] = float(
                             np.tanh((sp.iloc[sp_idx] / sp.iloc[sp_idx-1] - 1) * 100 / 1.5))
@@ -19140,8 +19186,8 @@ def run_backtest(symbol: str = "^N225", lookback_years: int = 3) -> Dict[str, An
             # VIX 水準
             if len(vix) > 0:
                 try:
-                    v_idx = vix.index.get_indexer([date], method="nearest")[0]
-                    feats["vix_level"] = float(np.tanh(-(vix.iloc[v_idx] - 20) / 8))
+                    v_idx = vix.index.get_indexer([date], method="pad")[0]
+                    feats["vix_level"] = float(np.tanh(-(vix.iloc[v_idx] - 20) / 8)) if v_idx >= 0 else 0.0
                     if v_idx > 0:
                         vix_ch = (vix.iloc[v_idx] / vix.iloc[v_idx-1] - 1) * 100
                         feats["vix_ch1"] = float(np.tanh(-vix_ch / 8))
@@ -19157,7 +19203,7 @@ def run_backtest(symbol: str = "^N225", lookback_years: int = 3) -> Dict[str, An
             # USD/JPY モメンタム
             if len(fx) > 0:
                 try:
-                    f_idx = fx.index.get_indexer([date], method="nearest")[0]
+                    f_idx = fx.index.get_indexer([date], method="pad")[0]
                     if f_idx > 0:
                         feats["fx_ret1"] = float(
                             np.tanh((fx.iloc[f_idx] / fx.iloc[f_idx-1] - 1) * 100 / 0.8))
@@ -19194,7 +19240,7 @@ def run_backtest(symbol: str = "^N225", lookback_years: int = 3) -> Dict[str, An
             # 金利変化
             if len(tnx) > 0:
                 try:
-                    t_idx = tnx.index.get_indexer([date], method="nearest")[0]
+                    t_idx = tnx.index.get_indexer([date], method="pad")[0]
                     if t_idx > 0:
                         feats["tnx_ch1"] = float(
                             np.tanh(-(tnx.iloc[t_idx] - tnx.iloc[t_idx-1]) / 0.1))
@@ -19208,7 +19254,7 @@ def run_backtest(symbol: str = "^N225", lookback_years: int = 3) -> Dict[str, An
             # EWJ リターン
             if len(ewj) > 0:
                 try:
-                    e_idx = ewj.index.get_indexer([date], method="nearest")[0]
+                    e_idx = ewj.index.get_indexer([date], method="pad")[0]
                     if e_idx > 0:
                         feats["ewj_ret1"] = float(
                             np.tanh((ewj.iloc[e_idx] / ewj.iloc[e_idx-1] - 1) * 100 / 1.5))
@@ -21990,7 +22036,9 @@ def render_reversal_checklist():
     with st.expander(_ss_title, expanded=False):
         if _ss.get("table"):
             st.markdown("RSI30未満に初めて入った日のあと。\n\n" + _reversal_stats_md(_ss["table"], "条件", "事例") + "\n\n"
-                        "**読み取れること（2026-10-15時点の所見）**: 個別株のRSI30未満の優位は小さく、25未満まで下がると、指数と違って悪化しました（個別の悪材料の可能性）。"
+                        "**読み取れること（2026-10-15時点の所見）**: 個別株のRSI30未満の優位は小さめでした。"
+                        "（以前ここにあった「25未満まで下がると悪化」は、起点の後の値動きで事例を選ぶ先読みの集計によるもので、"
+                        "2026-12-13に集計方法を直しました。25未満の行は直した方法での数字です。）"
                         "市場全体も下落している局面のほうが、戻りは良好でした。銘柄ごとの差も大きく、RSIが低くても戻りにくい銘柄があります。"
                         "上の数字は毎月更新されますが、この文章は手動で見直しています。")
         else:
@@ -21998,12 +22046,11 @@ def render_reversal_checklist():
                 "| 条件（RSI30未満に初めて入った日） | 事例 | 20日後 | 60日後 | 20日内に-5%再下落 |\n|---|---|---|---|---|\n"
                 "| 基準（全日・同じ銘柄） | — | +2.2%（60%） | +6.3%（65%） | 42% |\n"
                 "| 全体 | 646 | +3.4%（65%） | +7.1%（66%） | 41% |\n"
-                "| RSI25未満まで下がった | 210 | +0.6%（54%） | +2.8%（58%） | 68% |\n"
                 "| 市場（QQQ）も下落局面 | 244 | +4.1%（63%） | +11.5%（73%） | 48% |\n"
                 "| 市場は下落局面ではない（個別要因） | 402 | +2.9%（66%） | +5.2%（62%） | 37% |\n"
                 "| 200日線の下かつ市場も下落 | 204 | +4.9%（66%） | +13.2%（71%） | 48% |\n"
                 "| 200日線の上かつ市場も下落 | 40 | +0.1%（50%） | +8.0%（80%） | 50% |\n\n"
-                "**読み取れること**: 個別株のRSI30未満の優位は小さく、25未満まで下がると、指数と違って悪化しました（個別の悪材料の可能性）。"
+                "**読み取れること**: 個別株のRSI30未満の優位は小さめでした。"
                 "市場全体も下落している局面のほうが、戻りは良好でした。銘柄ごとの差も大きく、RSIが低くても戻りにくい銘柄があります。")
         st.caption("※ 銘柄は生き残った大型・中型株に偏っており、上場廃止になった銘柄は含みません。将来の保証ではありません。")
     _ix = _rs.get("indexes") or {}
@@ -31382,8 +31429,7 @@ def render_holdings_checklist():
             st.markdown("\n".join(f"- {n}" for n in notes))
         st.caption("※ RSIは14日の終値ベースで、ページを開いたときに計算します（保有銘柄は公開リポジトリに保存しません）。個別株のRSIは、指数より値動きが荒く、"
                    "指数の検証の数字はそのまま当てはまりません。個別株34銘柄・646回の検証（2012年〜）では、RSI30未満の20日後は中央値+3.4%（プラス65%）で、"
-                   "基準（+2.2%・60%）との差は小さく、RSI25未満まで下がると20日後+0.6%（プラス54%）・20日内に-5%再下落68%と、むしろ悪化しました"
-                   "（個別の悪材料で売られている可能性）。市場全体も下落している局面のほうが、戻りは良好でした（60日後+11.5%・プラス73%）。"
+                   "基準（+2.2%・60%）との差は小さめでした。市場全体も下落している局面のほうが、戻りは良好でした（60日後+11.5%・プラス73%）。"
                    "米国株のみが対象です。損切りラインは、ご自身で決めた価格をそのまま使います（AIの提案ではありません）。"
                    "決算日は保存済みのオプションデータから取るため、無い銘柄は空欄です。影響額は為替・時間外を含まない単純な試算です。")
 

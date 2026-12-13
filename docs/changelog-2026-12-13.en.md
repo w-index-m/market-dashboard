@@ -56,4 +56,25 @@ users sheet was created. It was removed.
 The list of scheduled jobs (when, which script, what it writes, secret names) is in [github-actions.en.md](github-actions.en.md).
 21 of the 24 workflows run on a schedule.
 
+## 5. Look-ahead check and playbook
+
+Two ideas borrowed from Morgan Stanley's AlphaLab (AlphaLab itself is not included).
+
+- **Look-ahead check** (`tests/test_lookahead.py`, run by CI on every push): changing prices after a point in time must not change
+  any feature up to that point; locked-period training must stay before its start date; no look-ahead-prone code patterns.
+  Synthetic data only.
+- **Leaks found and fixed (5)**
+
+| # | Where | What happened |
+|---|---|---|
+| 1 | US next-day backtest | When a series was missing that day's row, it picked up the next day's row (the answer day) |
+| 2 | Japan next-day backtest | The USD/JPY row dated that day (London midnight) included moves after the Nikkei close |
+| 3 | Sentiment-history return by score band | Gaps before later-starting indicators were back-filled with future values |
+| 4 | Single-stock RSI-below-25 study | Events were chosen by whether prices fell further afterwards (the "worse below 25" note is withdrawn) |
+| 5 | Marks-style backtest | Only stocks still priced at the end of each quarter were eligible |
+
+- **Playbook** (`docs/playbook.md`): one entry per validation or scoring run (what was tried, result, baseline, takeaway).
+  The prediction-log scoring, Marks-style backtest and reversal-stats jobs append automatically; earlier findings are
+  written up from the code and data.
+
 *For information only; not investment advice.*

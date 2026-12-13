@@ -103,7 +103,9 @@ def main() -> None:
             if ttm <= 0 or prev <= 0:
                 continue
             c = close[t]
-            p0, p1 = c.iloc[a], c.iloc[b]
+            # 期末の株価が無い銘柄（期中の上場廃止・売買停止）を除外すると、選んだ時点では分からない
+            # 「期末まで残った」という未来の情報で銘柄を絞ることになる。期中の最後の値で評価する
+            p0, p1 = c.iloc[a], c.iloc[a:b + 1].ffill().iloc[-1]
             if not (np.isfinite(p0) and np.isfinite(p1)) or p0 <= 0:
                 continue
             w2y = c.iloc[a - 504:a + 1]
@@ -154,6 +156,27 @@ def main() -> None:
     for k, v in out["stats"].items():
         print(k, v)
     print(f"wrote {OUTPUT_PATH}")
+    _append_playbook(out)
+
+
+def _append_playbook(out: dict) -> None:
+    """📓 検証のたびにプレイブック（docs/playbook.md）へ書き足す。"""
+    try:
+        import playbook
+        st_ = out["stats"]
+        gap = st_["picks"]["cagr"] - st_["uni"]["cagr"]
+        playbook.append_entry(
+            "🧪 マークス型の選定ルールの検証",
+            tried=f"{out['first']}〜{out['last']}の{out['n_periods']}四半期、S&P500の現在の構成銘柄からルール上位{out['top_n']}銘柄を等ウェイトで保有",
+            result=(f"年率 {st_['picks']['cagr']:+.1f}%・最大下落 {st_['picks']['mdd']:.1f}%・母集団に勝った四半期 {st_['picks']['hit']:.0f}%"
+                    f"（モメンタム上位 {st_['mom']['cagr']:+.1f}%、低PER上位 {st_['lowper']['cagr']:+.1f}%）"),
+            baseline=f"母集団の等ウェイト 年率 {st_['uni']['cagr']:+.1f}%、SPY {st_['spy']['cagr']:+.1f}%",
+            takeaway=(f"ルールは母集団を年率{gap:+.1f}pt{'上回った' if gap > 0 else '下回った'}"
+                      + ("が、モメンタム上位の方が高かった" if st_["mom"]["cagr"] > st_["picks"]["cagr"] else "")
+                      + "。母集団が現在の構成銘柄（生存者バイアス）・実績PERのため、実際より良く見えやすい。"),
+        )
+    except Exception as e:
+        print(f"playbook append failed: {e}")
 
 
 if __name__ == "__main__":

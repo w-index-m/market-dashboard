@@ -107,6 +107,13 @@ def prediction_log(today: str) -> None:
                 r["grade"] = g
                 n += 1
         print(f"prediction log: graded {n}/{len(due)} due")
+        if n:
+            # 📓 採点のたびにプレイブックへ書き足す（docs/playbook.md）
+            try:
+                import playbook
+                playbook.append_entry("📒 予測の記録の採点", date=today, **app._pred_log_playbook_summary(recs, n))
+            except Exception as e:
+                print(f"playbook append failed: {e}")
 
     # 2) 今日の予測を記録（同じ日・同じ予測は1件まで）
     try:

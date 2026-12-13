@@ -218,6 +218,12 @@ yfinanceから実際に取得してAgent Cに渡しています。他モード�
   S&P500との差・ブライアースコアで採点（後知恵バイアスのない成績）、
   ③同じ質問を2つのAIに聞き、答えが分かれた項目だけを表示（使うAIは設定済みのキーから自動で選び、
   `SECOND_OPINION_PROVIDERS = "gemini,mistral"` のように指定も可能。キーが1つだけなら2つ目を設定すると使える）。
+- **先読みチェックとプレイブック（2026-12追加）**: Morgan StanleyのAlphaLabの考え方を2つ借りています。
+  ①`tests/test_lookahead.py`（CIで毎回実行）が、ある時点より後の価格だけを変えてもその時点までの特徴量が変わらないか、
+  学習が固定したテスト期間より前だけか、先読みしやすい書き方（`nearest`・`bfill`・印のない`shift(-N)`）が無いかを調べます。
+  追加した時点で見つかった5件（翌日方向の米・日バックテスト、センチメント履歴、RSI25未満の集計、マークス型の検証）は修正済みです。
+  ②`docs/playbook.md`に、検証・採点のたびに「試したこと・結果・基準・学び」を書き足します（予測の記録の採点・マークス型の検証・
+  反転サインの検証のジョブが自動で追記）。
 
 ## アーキテクチャと設計判断
 
@@ -305,7 +311,7 @@ main()                … トップレベルのエントリーポイント
 | 可視化 | Plotly, Matplotlib |
 | 自動配信 | GitHub Actions（日次スナップショット記録・LINE/Slackへのポートフォリオ配信）、Slack Bot（Flask） |
 | ホスティング | Streamlit Community Cloud（`main`ブランチへのpushで自動デプロイ） |
-| CI/CD | GitHub Actions（push/PR時に構文チェック・Ruff lint自動実行）、Streamlit Cloud（push即デプロイ） |
+| CI/CD | GitHub Actions（push/PR時に構文チェック・Ruff lint・先読みチェックのテストを自動実行）、Streamlit Cloud（push即デプロイ） |
 | 静的解析 | Ruff |
 
 ## ファイル構成
@@ -325,7 +331,8 @@ scripts/
   adr_gap_alert.py              日本株ADRの円換算と東証終値の乖離、日経先物の夜間の動きを通知
   debug/debug_*.py              確認用の単発スクリプト（汎用の銘柄だけを使用）
 data/                            事前計算した公開データ（JSON）と手作業メモ（ニュース・買収案件・電力地図）。保有銘柄に紐づくデータは含めない
-docs/                            分析メモ（docs/analysis/）と、このREADMEのスライド版（.pptx）
+docs/                            分析メモ（docs/analysis/）、このREADMEのスライド版（.pptx）、実験のプレイブック（playbook.md）
+tests/                           先読み・データ漏れのチェックとプレイブックのテスト（合成データのみ、CIで実行）
 .github/workflows/               上記スクリプトを定時実行するGitHub Actions、およびpush/PR時のCI
 ```
 
