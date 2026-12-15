@@ -8901,7 +8901,109 @@
     "usdjpy": "down"
    },
    "scenario": "米指標緩和で利下げ期待残るもFRB慎重で金利反発、日銀利上げ・介入警戒で円高進行し輸出株重し"
+  },
+  {
+   "id": "2026-12-15-groq",
+   "date": "2026-12-15",
+   "model": "Groq (openai/gpt-oss-20b)",
+   "snapshot": {
+    "sp500": {
+     "value": 6968.1,
+     "chg20_pct": -6.05,
+     "date": "2026-12-15"
+    },
+    "nikkei": {
+     "value": 58683.559,
+     "chg20_pct": -4.02,
+     "date": "2026-12-14"
+    },
+    "tnx": {
+     "value": 4.865,
+     "chg20_pct": -5.0,
+     "date": "2026-12-15"
+    },
+    "usdjpy": {
+     "value": 161.957,
+     "chg20_pct": 1.53,
+     "date": "2026-12-15"
+    }
+   },
+   "calls": {
+    "sp500": "up",
+    "nikkei": "up",
+    "tnx": "down",
+    "usdjpy": "down"
+   },
+   "scenario": "米国景気回復期待と金利低下で株価上昇、円安圧力緩和。"
+  },
+  {
+   "id": "2026-12-15-mistral",
+   "date": "2026-12-15",
+   "model": "Mistral (open-mistral-nemo)",
+   "snapshot": {
+    "sp500": {
+     "value": 6968.1,
+     "chg20_pct": -6.05,
+     "date": "2026-12-15"
+    },
+    "nikkei": {
+     "value": 58683.559,
+     "chg20_pct": -4.02,
+     "date": "2026-12-14"
+    },
+    "tnx": {
+     "value": 4.865,
+     "chg20_pct": -5.0,
+     "date": "2026-12-15"
+    },
+    "usdjpy": {
+     "value": 161.957,
+     "chg20_pct": 1.53,
+     "date": "2026-12-15"
+    }
+   },
+   "calls": {
+    "sp500": "up",
+    "nikkei": "up",
+    "tnx": "down",
+    "usdjpy": "up"
+   },
+   "scenario": "Fedの利下げ期待強まり、米10年債利回り低下。リスク資産回復基調。日米景気差縮小で日経上昇。ドル円は米利下げ遅れ、日本金融緩和継続で円安維持。"
+  },
+  {
+   "id": "2026-12-15-nvidia",
+   "date": "2026-12-15",
+   "model": "NVIDIA (nvidia/nemotron-3-ultra-550b-a55b)",
+   "snapshot": {
+    "sp500": {
+     "value": 6968.1,
+     "chg20_pct": -6.05,
+     "date": "2026-12-15"
+    },
+    "nikkei": {
+     "value": 58683.559,
+     "chg20_pct": -4.02,
+     "date": "2026-12-14"
+    },
+    "tnx": {
+     "value": 4.865,
+     "chg20_pct": -5.0,
+     "date": "2026-12-15"
+    },
+    "usdjpy": {
+     "value": 161.957,
+     "chg20_pct": 1.53,
+     "date": "2026-12-15"
+    }
+   },
+   "calls": {
+    "sp500": "down",
+    "nikkei": "down",
+    "tnx": "down",
+    "usdjpy": "down"
+   },
+   "scenario": "成長懸念で株安・債券高継続。日銀介入警戒と米利下げ織り込みで円高進行"
   }
  ],
- "updated_at": "2026-12-12T12:01:54Z"
+ "updated_at": "2026-12-15T16:14:27Z"
 }

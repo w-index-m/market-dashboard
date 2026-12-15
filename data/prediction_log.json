@@ -1,1 +1,178 @@
-{"records": []}
+{
+ "records": [
+  {
+   "id": "2026-12-15-mode-growth",
+   "date": "2026-12-15",
+   "kind": "mode",
+   "source": "growth",
+   "tickers": [
+    "BKE",
+    "INSW",
+    "MCRI",
+    "LPG",
+    "FIZZ",
+    "CENX",
+    "HCI",
+    "USLM",
+    "DAVE",
+    "CARG"
+   ],
+   "basket_as_of": "2026-12-12"
+  },
+  {
+   "id": "2026-12-15-mode-momentum",
+   "date": "2026-12-15",
+   "kind": "mode",
+   "source": "momentum",
+   "tickers": [
+    "PANW",
+    "ZS",
+    "4502.T",
+    "AMGN",
+    "CRWD",
+    "LLY",
+    "SHOP",
+    "V",
+    "MA",
+    "ABBV"
+   ],
+   "basket_as_of": "2026-12-12"
+  },
+  {
+   "id": "2026-12-15-mode-ai_mix",
+   "date": "2026-12-15",
+   "kind": "mode",
+   "source": "ai_mix",
+   "tickers": [
+    "NVDA",
+    "MSFT",
+    "GOOGL",
+    "AMZN",
+    "META",
+    "AVGO",
+    "TSM",
+    "AMD",
+    "ASML",
+    "PLTR"
+   ],
+   "basket_as_of": "2026-12-12"
+  },
+  {
+   "id": "2026-12-15-mode-optical_mix",
+   "date": "2026-12-15",
+   "kind": "mode",
+   "source": "optical_mix",
+   "tickers": [
+    "LITE",
+    "COHR",
+    "GLW",
+    "VRT",
+    "CIEN",
+    "MRVL",
+    "CSCO",
+    "APH",
+    "5803.T",
+    "AAOI"
+   ],
+   "basket_as_of": "2026-12-12"
+  },
+  {
+   "id": "2026-12-15-mode-dividend_stable",
+   "date": "2026-12-15",
+   "kind": "mode",
+   "source": "dividend_stable",
+   "tickers": [
+    "JNJ",
+    "PG",
+    "KO",
+    "PEP",
+    "MCD",
+    "XOM",
+    "CVX",
+    "VZ",
+    "8058.T",
+    "8306.T"
+   ],
+   "basket_as_of": "2026-12-12"
+  },
+  {
+   "id": "2026-12-15-mode-etf_core",
+   "date": "2026-12-15",
+   "kind": "mode",
+   "source": "etf_core",
+   "tickers": [
+    "VT",
+    "VTI",
+    "VUG",
+    "VIG"
+   ],
+   "basket_as_of": "2026-12-12"
+  },
+  {
+   "id": "2026-12-15-mode-stable_growth",
+   "date": "2026-12-15",
+   "kind": "mode",
+   "source": "stable_growth",
+   "tickers": [
+    "8316.T",
+    "CAH",
+    "8309.T",
+    "MCK",
+    "8630.T",
+    "PH",
+    "7186.T",
+    "WAB",
+    "9434.T",
+    "8001.T"
+   ],
+   "basket_as_of": "2026-12-12"
+  },
+  {
+   "id": "2026-12-15-mode-marks",
+   "date": "2026-12-15",
+   "kind": "mode",
+   "source": "marks",
+   "tickers": [
+    "MSFT",
+    "TSM",
+    "COHR",
+    "ASML",
+    "AVGO",
+    "META",
+    "QCOM",
+    "CIEN",
+    "AMD",
+    "ANET"
+   ],
+   "basket_as_of": "2026-12-12"
+  },
+  {
+   "id": "2026-12-15-mode-jp_tenbagger",
+   "date": "2026-12-15",
+   "kind": "mode",
+   "source": "jp_tenbagger",
+   "tickers": [
+    "6227.T",
+    "4335.T",
+    "4616.T",
+    "1770.T",
+    "1866.T",
+    "6176.T",
+    "3168.T",
+    "3173.T",
+    "4234.T",
+    "3267.T"
+   ],
+   "basket_as_of": "2026-12-12"
+  },
+  {
+   "id": "2026-12-15-dd",
+   "date": "2026-12-15",
+   "kind": "dd",
+   "source": "dd_vix",
+   "prob": 0.242,
+   "base_rate": 0.138
+  }
+ ],
+ "updated_at": "2026-12-15T16:14:27Z"
+}
