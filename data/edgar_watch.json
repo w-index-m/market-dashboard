@@ -199,17 +199,22 @@
    "title": "8-K Marvell Technology, Inc.  (MRVL)  (CIK 0001835632)",
    "url": "https://www.sec.gov/Archives/edgar/data/1835632/000162828026078397/",
    "date": "2026-12-10"
+  },
+  "0001104659-26-138474": {
+   "title": "S-4/A Marvell Technology, Inc.  (MRVL)  (CIK 0001835632)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1835632/000110465926138474/",
+   "date": "2026-12-17"
   }
  },
  "log": [],
  "initialized": true,
- "last_check": "2026-12-12T09:37:15Z",
+ "last_check": "2026-12-17T22:07:50Z",
  "diag": [
   "fts:Anthropic:200:19",
   "atom:Anthropic:S-1:200:0",
   "atom:Anthropic:S-1/A:200:0",
   "atom:Anthropic:424B4:200:0",
   "fts:Lumentum:200:30",
-  "fts:Marvell:200:35"
+  "fts:Marvell:200:45"
  ]
 }
