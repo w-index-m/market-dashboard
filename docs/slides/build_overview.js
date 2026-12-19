@@ -1,26 +1,20 @@
 // market-dashboard の概要スライド（日本語・英語）を作るスクリプト。
 // 使い方:
-//   npm install pptxgenjs react react-dom react-icons sharp   （このフォルダの外で一度だけ）
+//   npm install pptxgenjs react react-dom react-icons sharp   （このフォルダの外で一度だけ。jszip は pptxgenjs と一緒に入る）
 //   node docs/slides/build_overview.js ja docs/slides/market-dashboard-overview.pptx
 //   node docs/slides/build_overview.js en docs/slides/market-dashboard-overview.en.pptx
 // 中身はREADME.md / README.en.md と同じ時点（2026-12）の実装内容です。
+// 見た目は deck_style.js（syslog-analyzer の使い方スライドと同じ作法）。表紙の画面の絵はイメージです。
 const pptxgen = require("pptxgenjs");
 const React = require("react");
 const ReactDOMServer = require("react-dom/server");
 const sharp = require("sharp");
 const fa = require("react-icons/fa");
+const { makeStyle } = require("./deck_style.js");
 
 const LANG = process.argv[2] === "en" ? "en" : "ja";
 const OUT = process.argv[3] || (LANG === "en" ? "market-dashboard-overview.en.pptx" : "market-dashboard-overview.pptx");
 const FONT = LANG === "en" ? "Calibri" : "メイリオ";
-
-// アプリと同じダークの配色
-const HEX = {
-  bg: "0F172A", card: "1E293B", line: "334155",
-  text: "E2E8F0", muted: "94A3B8",
-  cyan: "22D3EE", amber: "F59E0B", green: "34D399", pink: "F472B6", violet: "A78BFA",
-};
-const W = 10, H = 5.625;
 
 async function icon(name, color) {
   const svg = ReactDOMServer.renderToStaticMarkup(React.createElement(fa[name], { color: "#" + color, size: "256" }));
@@ -279,83 +273,84 @@ const T = {
 }[LANG];
 
 (async () => {
-  const pres = new pptxgen();
-  pres.layout = "LAYOUT_16x9";
-  pres.title = T.title + " — " + T.subtitle;
-  pres.author = "w-index-m";
-  pres.theme = { headFontFace: FONT, bodyFontFace: FONT };
-
-  pres.defineSlideMaster({
-    title: "CONTENT",
-    background: { color: HEX.bg },
-    objects: [
-      { placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.3, w: 9, h: 0.7, fontSize: 28, bold: true, color: HEX.text, fontFace: FONT, valign: "middle", margin: 0 }, text: "" } },
-      { text: { text: T.footer, options: { x: 0.5, y: 5.2, w: 7.5, h: 0.3, fontSize: 9, color: HEX.muted, fontFace: FONT, margin: 0 } } },
-    ],
-    slideNumber: { x: 9.0, y: 5.2, w: 0.5, h: 0.3, fontSize: 9, color: HEX.muted, fontFace: FONT, align: "right" },
-  });
-  pres.defineSlideMaster({ title: "COVER", background: { color: HEX.bg } });
-
-  const accents = [HEX.cyan, HEX.amber, HEX.green, HEX.pink, HEX.violet, HEX.cyan];
-  const content = (title) => {
-    const s = pres.addSlide({ masterName: "CONTENT" });
-    s.addText(title, { placeholder: "title" });
-    return s;
+  const pptx = new pptxgen();
+  pptx.title = T.title + " — " + T.subtitle;
+  pptx.author = "w-index-m";
+  const { C, W, base, box, txt, arrow, card, circleNum, column, dots, windowPic, terminalPic, table, save } = makeStyle(pptx, { font: FONT, footer: T.footer });
+  const ACC = [C.blue, C.teal, C.amber, C.red, C.slate, C.brown];
+  const iconCircle = async (s, name, x, y, d, bg) => {
+    s.addShape(pptx.ShapeType.ellipse, { x, y, w: d, h: d, fill: { color: bg }, line: { color: bg } });
+    s.addImage({ data: await icon(name, C.paper), x: x + d * 0.24, y: y + d * 0.24, w: d * 0.52, h: d * 0.52 });
   };
-  const tb = (s, text, o) => s.addText(text, Object.assign({ isTextBox: true, fontFace: FONT, color: HEX.text, margin: 0, valign: "top" }, o));
-  const card = (s, x, y, w, h, name) => s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.08, fill: { color: HEX.card }, line: { color: HEX.line, width: 0.75 }, objectName: name });
+  const note = (s, t, y = 6.25) => {
+    box(s, 0.6, y, 12.1, 0.62, C.mist, C.line);
+    txt(s, t, 0.75, y + 0.04, 11.8, 0.54, { fontSize: 12.5, color: C.sub, valign: "middle", fit: "shrink" });
+  };
 
-  // 6枚のカード（3列×2段）。各カードはアイコン＋見出し＋説明
+  // 6枚のカード（3列×2段）。色帯＋アイコン＋見出し＋説明
   async function grid6(title, items) {
-    const s = content(title);
-    const cw = 2.85, ch = 1.85, gx = 0.225, gy = 0.3, x0 = 0.5, y0 = 1.25;
+    const s = base(title);
+    const cw = 3.9, ch = 2.35, gx = 0.2, gy = 0.3, x0 = 0.6, y0 = 1.55;
     for (let i = 0; i < items.length; i++) {
       const [ic, head, body] = items[i];
       const x = x0 + (i % 3) * (cw + gx), y = y0 + Math.floor(i / 3) * (ch + gy);
-      const col = accents[i % accents.length];
-      card(s, x, y, cw, ch, "card" + (i + 1));
-      s.addShape(pres.shapes.OVAL, { x: x + 0.2, y: y + 0.2, w: 0.5, h: 0.5, fill: { color: HEX.bg }, line: { color: col, width: 1 } });
-      s.addImage({ data: await icon(ic, col), x: x + 0.32, y: y + 0.32, w: 0.26, h: 0.26 });
-      tb(s, head, { x: x + 0.82, y: y + 0.2, w: cw - 0.95, h: 0.5, fontSize: LANG === "en" ? 15 : 14, bold: true, valign: "middle", fit: "shrink" });
-      tb(s, body, { x: x + 0.2, y: y + 0.85, w: cw - 0.4, h: ch - 1.0, fontSize: 12, color: HEX.muted });
+      const col = ACC[i % ACC.length];
+      box(s, x, y, cw, ch, C.paper, C.line);
+      s.addShape(pptx.ShapeType.rect, { x: x + 0.02, y: y + 0.02, w: cw - 0.04, h: 0.1, fill: { color: col }, line: { color: col } });
+      await iconCircle(s, ic, x + 0.2, y + 0.32, 0.62, col);
+      txt(s, head, x + 0.95, y + 0.32, cw - 1.1, 0.62, { fontSize: 17, bold: true, valign: "middle", fit: "shrink" });
+      txt(s, body, x + 0.2, y + 1.08, cw - 0.4, ch - 1.18, { fontSize: 14, color: C.sub });
     }
     return s;
   }
 
   // 1. 表紙
   {
-    const s = pres.addSlide({ masterName: "COVER" });
-    s.addImage({ data: await icon("FaChartLine", HEX.cyan), x: 0.7, y: 1.05, w: 0.7, h: 0.7 });
-    tb(s, T.title, { x: 0.7, y: 1.9, w: 8.6, h: 0.9, fontSize: 44, bold: true });
-    tb(s, T.subtitle, { x: 0.7, y: 2.85, w: 8.6, h: 0.6, fontSize: 18, color: HEX.cyan });
-    tb(s, T.titleNote, { x: 0.7, y: 4.2, w: 8.6, h: 0.5, fontSize: 12, color: HEX.muted });
-    tb(s, T.disclaimer, { x: 0.7, y: 4.75, w: 8.6, h: 0.4, fontSize: 10, color: HEX.muted, italic: true });
+    const s = base(null, { dark: true });
+    s.addImage({ data: await icon("FaChartLine", C.amber), x: 0.7, y: 1.0, w: 0.7, h: 0.7 });
+    txt(s, T.title, 0.7, 1.85, 6.8, 1.1, { fontSize: 44, bold: true, color: C.paper });
+    txt(s, T.subtitle, 0.7, 3.0, 6.5, 1.0, { fontSize: 18, color: C.pale });
+    txt(s, T.titleNote, 0.7, 4.35, 6.5, 0.9, { fontSize: 13, color: "8FB3B6" });
+    txt(s, T.disclaimer, 0.7, 5.35, 6.5, 0.6, { fontSize: 11, color: "8FB3B6", italic: true });
+    // 右の絵: ダッシュボードの画面（イメージ）
+    windowPic(s, 7.9, 1.3, 4.8, 3.5, "0B3036");
+    [C.green, C.amber, C.red].forEach((c, i) => s.addShape(pptx.ShapeType.ellipse, { x: 8.15 + i * 0.5, y: 1.75, w: 0.36, h: 0.36, fill: { color: c }, line: { color: c } }));
+    const pts = [[8.2, 4.3], [8.9, 3.9], [9.6, 4.05], [10.3, 3.3], [11.0, 3.5], [11.7, 2.7], [12.4, 2.4]];
+    for (let i = 1; i < pts.length; i++) {
+      const [x1, y1] = pts[i - 1], [x2, y2] = pts[i];
+      s.addShape(pptx.ShapeType.line, { x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.abs(x2 - x1), h: Math.abs(y2 - y1), flipV: y2 < y1, line: { color: C.teal, width: 3 } });
+    }
+    [0.6, 0.9, 0.5, 1.1, 0.8].forEach((h, i) => s.addShape(pptx.ShapeType.rect, { x: 10.0 + i * 0.5, y: 2.35 - h * 0.5 + 0.0, w: 0.3, h: h * 0.5, fill: { color: "7FC9BD" }, line: { color: "7FC9BD" } }));
+    box(s, 9.6, 5.15, 2.9, 0.9, C.amber);
+    txt(s, "AI Sentiment Index", 9.6, 5.15, 2.9, 0.9, { fontSize: 15, bold: true, align: "center", valign: "middle" });
+    arrow(s, 11.05, 4.85, 11.05, 5.1);
   }
 
   // 2. 規模（大きな数字）
   {
-    const s = content(T.s_overview);
-    const cw = 2.0, gx = 0.333;
+    const s = base(T.s_overview);
     T.stats.forEach(([num, label], i) => {
-      const x = 0.5 + i * (cw + gx);
-      card(s, x, 1.35, cw, 2.2, "stat" + (i + 1));
-      tb(s, num, { x: x + 0.1, y: 1.6, w: cw - 0.2, h: 0.9, fontSize: 36, bold: true, color: accents[i], align: "center", valign: "middle", fit: "shrink" });
-      tb(s, label, { x: x + 0.15, y: 2.6, w: cw - 0.3, h: 0.8, fontSize: 13, color: HEX.muted, align: "center" });
+      const x = 0.6 + i * 3.07;
+      box(s, x, 1.7, 2.9, 3.4, C.paper, C.line);
+      s.addShape(pptx.ShapeType.rect, { x: x + 0.02, y: 1.72, w: 2.86, h: 0.1, fill: { color: ACC[i] }, line: { color: ACC[i] } });
+      txt(s, num, x + 0.15, 2.05, 2.6, 1.2, { fontSize: 44, bold: true, color: ACC[i], align: "center", valign: "middle", fit: "shrink" });
+      txt(s, label, x + 0.2, 3.35, 2.5, 1.5, { fontSize: 15, color: C.sub, align: "center" });
     });
-    tb(s, T.overviewNote, { x: 0.5, y: 3.95, w: 9, h: 0.8, fontSize: 15 });
+    box(s, 0.6, 5.45, 12.1, 1.2, C.deep);
+    txt(s, T.overviewNote, 0.85, 5.5, 11.6, 1.1, { fontSize: 17, bold: true, color: C.paper, valign: "middle" });
   }
 
   // 3. 2つのページ
   {
-    const s = content(T.s_pages);
+    const s = base(T.s_pages);
     for (let i = 0; i < 2; i++) {
       const [head, ic, lines] = T.pages[i];
-      const x = 0.5 + i * 4.6, col = i === 0 ? HEX.cyan : HEX.amber;
-      card(s, x, 1.25, 4.4, 3.7, "page" + (i + 1));
-      s.addImage({ data: await icon(ic, col), x: x + 0.3, y: 1.5, w: 0.4, h: 0.4 });
-      tb(s, head, { x: x + 0.85, y: 1.45, w: 3.4, h: 0.5, fontSize: 17, bold: true, color: col, valign: "middle", fit: "shrink" });
-      tb(s, lines.map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < lines.length - 1 } })),
-        { x: x + 0.3, y: 2.15, w: 3.9, h: 2.6, fontSize: 14, paraSpaceAfter: 6 });
+      const x = 0.6 + i * 6.15, col = i === 0 ? C.blue : C.teal;
+      column(s, x, 1.6, 5.95, 5.15, head, col, { hh: 0.75, hs: 19 });
+      s.addImage({ data: await icon(ic, C.paper), x: x + 5.95 - 0.7, y: 1.75, w: 0.45, h: 0.45 });
+      windowPic(s, x + 0.3, 2.6, 1.6, 1.25, col);
+      [1.1, 0.8, 1.0].forEach((w, j) => s.addShape(pptx.ShapeType.rect, { x: x + 0.45, y: 3.0 + j * 0.24, w, h: 0.12, fill: { color: j === 1 ? C.amber : "7FC9BD" }, line: { color: C.paper, width: 0 } }));
+      dots(s, lines, x + 2.15, 2.5, 3.6, 0.78, { fs: 15, dot: col });
     }
   }
 
@@ -365,121 +360,115 @@ const T = {
 
   // 7. 日本株ツール（2×2）
   {
-    const s = content(T.s_jp);
-    const cw = 4.4, ch = 1.45;
+    const s = base(T.s_jp);
+    const cw = 5.95, ch = 2.05;
     for (let i = 0; i < 4; i++) {
       const [ic, head, body] = T.jp[i];
-      const x = 0.5 + (i % 2) * (cw + 0.2), y = 1.25 + Math.floor(i / 2) * (ch + 0.25);
-      const col = accents[i];
-      card(s, x, y, cw, ch, "jp" + (i + 1));
-      s.addShape(pres.shapes.OVAL, { x: x + 0.25, y: y + 0.4, w: 0.6, h: 0.6, fill: { color: HEX.bg }, line: { color: col, width: 1 } });
-      s.addImage({ data: await icon(ic, col), x: x + 0.4, y: y + 0.55, w: 0.3, h: 0.3 });
-      tb(s, head, { x: x + 1.05, y: y + 0.2, w: cw - 1.25, h: 0.45, fontSize: 15, bold: true, valign: "middle" });
-      tb(s, body, { x: x + 1.05, y: y + 0.65, w: cw - 1.25, h: 0.7, fontSize: 12, color: HEX.muted });
+      const x = 0.6 + (i % 2) * (cw + 0.2), y = 1.6 + Math.floor(i / 2) * (ch + 0.25);
+      const col = ACC[i];
+      box(s, x, y, cw, ch, C.paper, C.line);
+      s.addShape(pptx.ShapeType.rect, { x: x + 0.02, y: y + 0.02, w: cw - 0.04, h: 0.1, fill: { color: col }, line: { color: col } });
+      await iconCircle(s, ic, x + 0.3, y + 0.55, 0.85, col);
+      txt(s, head, x + 1.4, y + 0.3, cw - 1.6, 0.55, { fontSize: 18, bold: true, valign: "middle" });
+      txt(s, body, x + 1.4, y + 0.88, cw - 1.6, 1.05, { fontSize: 14, color: C.sub });
     }
-    tb(s, T.jpNote, { x: 0.5, y: 4.6, w: 9, h: 0.4, fontSize: 12, color: HEX.muted, italic: true });
+    note(s, T.jpNote);
   }
 
   // 8. 9つのモード（3×3）
   {
-    const s = content(T.s_modes);
-    const cw = 2.85, ch = 0.95;
+    const s = base(T.s_modes);
+    const cw = 3.9, ch = 1.32;
     T.modes.forEach(([head, body], i) => {
-      const x = 0.5 + (i % 3) * (cw + 0.225), y = 1.2 + Math.floor(i / 3) * (ch + 0.15);
-      card(s, x, y, cw, ch, "mode" + (i + 1));
-      tb(s, head, { x: x + 0.15, y: y + 0.12, w: cw - 0.3, h: 0.4, fontSize: LANG === "en" ? 15 : 14, bold: true, color: accents[i % 5], fit: "shrink" });
-      tb(s, body, { x: x + 0.2, y: y + 0.52, w: cw - 0.4, h: 0.35, fontSize: 12, color: HEX.muted });
+      const x = 0.6 + (i % 3) * (cw + 0.2), y = 1.55 + Math.floor(i / 3) * (ch + 0.18);
+      card(s, x, y, cw, ch, head, body, ACC[i % ACC.length], { hs: 17, bs: 14 });
     });
-    tb(s, T.modesNote, { x: 0.5, y: 4.6, w: 9, h: 0.4, fontSize: 12, color: HEX.muted, italic: true });
+    note(s, T.modesNote);
   }
 
   // 9. マルチエージェント（流れ図）
   {
-    const s = content(T.s_agents);
-    const n = T.agents.length, bw = 1.6, gap = (9 - n * bw) / (n - 1);
+    const s = base(T.s_agents);
+    const n = T.agents.length, bw = 2.15, gap = (12.1 - n * bw) / (n - 1);
     T.agents.forEach(([head, body], i) => {
-      const x = 0.5 + i * (bw + gap), col = i === 3 ? HEX.amber : HEX.cyan;
-      card(s, x, 1.4, bw, 2.0, "agent" + (i + 1));
-      tb(s, head, { x: x + 0.1, y: 1.55, w: bw - 0.2, h: 0.45, fontSize: 16, bold: true, color: col, align: "center", valign: "middle", fit: "shrink" });
-      tb(s, body, { x: x + 0.12, y: 2.1, w: bw - 0.24, h: 1.2, fontSize: 13, color: HEX.muted, align: "center" });
-      if (i < n - 1) s.addShape(pres.shapes.RIGHT_ARROW, { x: x + bw + 0.02, y: 2.15, w: gap - 0.04, h: 0.25, fill: { color: HEX.line }, line: { color: HEX.line } });
+      const x = 0.6 + i * (bw + gap);
+      const ai = /^Agent/.test(head);
+      box(s, x, 1.9, bw, 2.6, ai ? C.deep : (i === 3 ? C.sand : C.mist), ai ? C.deep : C.line);
+      circleNum(s, i + 1, x + bw / 2 - 0.21, 1.6);
+      txt(s, head, x + 0.1, 2.2, bw - 0.2, 0.6, { fontSize: 18, bold: true, color: ai ? C.paper : C.ink, align: "center", valign: "middle", fit: "shrink" });
+      txt(s, body, x + 0.15, 2.85, bw - 0.3, 1.5, { fontSize: 14, color: ai ? C.pale : C.sub, align: "center" });
+      if (i < n - 1) arrow(s, x + bw + 0.05, 3.2, x + bw + gap - 0.05, 3.2);
     });
-    tb(s, T.agentsNote, { x: 0.5, y: 3.75, w: 9, h: 1.2, fontSize: 15 });
+    box(s, 0.6, 4.95, 12.1, 1.75, C.mist, C.line);
+    txt(s, T.agentsNote, 0.8, 5.0, 11.7, 1.65, { fontSize: 15, color: C.ink, valign: "middle" });
   }
 
   await grid6(T.s_pf, T.pf);
 
   // 11. しくみ（流れ）
   {
-    const s = content(T.s_arch);
-    const pos = [[0.5, 1.3], [3.7, 1.3], [3.7, 2.75], [6.9, 2.0]];
-    const cols = [HEX.amber, HEX.cyan, HEX.pink, HEX.green];
-    const bw = 2.6, bh = 1.15;
-    T.arch.forEach(([head, body], i) => {
+    const s = base(T.s_arch);
+    const pos = [[0.6, 1.75], [4.75, 1.75], [4.75, 3.85], [8.9, 2.8]];
+    const cols = [C.amber, C.blue, C.red, C.teal];
+    const icons = ["FaGithub", "FaFileCode", "FaTable", "FaCloud"];
+    const bw = 3.8, bh = 1.65;
+    for (let i = 0; i < 4; i++) {
+      const [head, body] = T.arch[i];
       const [x, y] = pos[i];
-      card(s, x, y, bw, bh, "arch" + (i + 1));
-      tb(s, head, { x: x + 0.15, y: y + 0.1, w: bw - 0.3, h: 0.4, fontSize: 15, bold: true, color: cols[i] });
-      tb(s, body, { x: x + 0.15, y: y + 0.5, w: bw - 0.3, h: 0.6, fontSize: 12, color: HEX.muted });
-    });
-    const ln = (x1, y1, x2, y2) => s.addShape(pres.shapes.LINE, { x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.abs(x2 - x1), h: Math.abs(y2 - y1), flipV: y2 < y1, line: { color: HEX.muted, width: 1.25, endArrowType: "triangle" } });
-    ln(3.1, 1.85, 3.7, 1.85);
-    ln(3.1, 2.1, 3.7, 3.3);
-    ln(6.3, 1.85, 6.9, 2.4);
-    ln(6.3, 3.3, 6.9, 2.75);
-    tb(s, T.archNote, { x: 0.5, y: 4.2, w: 9, h: 0.8, fontSize: 14 });
+      box(s, x, y, bw, bh, C.paper, C.line);
+      s.addShape(pptx.ShapeType.rect, { x: x + 0.02, y: y + 0.02, w: bw - 0.04, h: 0.1, fill: { color: cols[i] }, line: { color: cols[i] } });
+      await iconCircle(s, icons[i], x + 0.2, y + 0.35, 0.6, cols[i]);
+      txt(s, head, x + 0.95, y + 0.3, bw - 1.1, 0.6, { fontSize: 18, bold: true, valign: "middle", fit: "shrink" });
+      txt(s, body, x + 0.2, y + 1.0, bw - 0.4, 0.6, { fontSize: 13.5, color: C.sub });
+    }
+    arrow(s, 4.45, 2.55, 4.7, 2.55);
+    arrow(s, 4.45, 2.85, 4.7, 4.5);
+    arrow(s, 8.6, 2.55, 8.85, 3.35);
+    arrow(s, 8.6, 4.65, 8.85, 3.9);
+    note(s, T.archNote, 5.95);
   }
 
   // 12. データ源（表）
-  {
-    const s = content(T.s_data);
-    const hdr = T.dataHead.map((t) => ({ text: t, options: { bold: true, color: HEX.bg, fill: { color: HEX.cyan } } }));
-    const rows = T.dataRows.map((r) => r.map((t, j) => ({ text: t, options: { color: j === 0 ? HEX.text : HEX.muted, bold: j === 0 } })));
-    s.addTable([hdr, ...rows], {
-      x: 0.5, y: 1.25, w: 9, colW: [2.4, 2.9, 3.7], fontFace: FONT, fontSize: 13,
-      fill: { color: HEX.card }, border: { type: "solid", color: HEX.line, pt: 0.75 }, rowH: 0.48, valign: "middle", margin: 0.08,
-    });
-  }
+  table(base(T.s_data), T.dataHead, T.dataRows, { colW: [3.2, 3.9, 5.0], fontSize: 15, rowH: 0.68 });
 
   // 13. 自動ジョブ
   {
-    const s = content(T.s_jobs);
+    const s = base(T.s_jobs);
     const icons = ["FaSun", "FaBell", "FaDatabase", "FaHeartbeat"];
     for (let i = 0; i < 4; i++) {
       const [head, body] = T.jobs[i];
-      const y = 1.2 + i * 0.85, col = accents[i];
-      card(s, 0.5, y, 9, 0.72, "job" + (i + 1));
-      s.addImage({ data: await icon(icons[i], col), x: 0.72, y: y + 0.21, w: 0.3, h: 0.3 });
-      tb(s, head, { x: 1.25, y: y + 0.1, w: 2.4, h: 0.52, fontSize: 15, bold: true, color: col, valign: "middle", fit: "shrink" });
-      tb(s, body, { x: 3.75, y: y + 0.1, w: 5.55, h: 0.52, fontSize: 12, color: HEX.muted, valign: "middle" });
+      const y = 1.6 + i * 1.07, col = ACC[i];
+      box(s, 0.6, y, 4.3, 0.9, col);
+      await iconCircle(s, icons[i], 0.75, y + 0.15, 0.6, C.deep);
+      txt(s, head, 1.5, y, 3.3, 0.9, { fontSize: 17, bold: true, color: i === 2 ? C.ink : C.paper, valign: "middle", fit: "shrink" });
+      arrow(s, 5.0, y + 0.45, 5.6, y + 0.45);
+      box(s, 5.7, y, 7.0, 0.9, C.mist, C.line);
+      txt(s, body, 5.85, y, 6.75, 0.9, { fontSize: 14, valign: "middle" });
     }
-    tb(s, T.jobsNote, { x: 0.5, y: 4.65, w: 9, h: 0.35, fontSize: 12, color: HEX.muted, italic: true });
+    note(s, T.jobsNote);
   }
 
   // 14. 限界と守っていること（2列）
   {
-    const s = content(T.s_limits);
-    const cols = [[T.limitsHead, T.limits, HEX.amber, "FaExclamationCircle"], [T.rulesHead, T.rules, HEX.green, "FaLock"]];
-    for (let i = 0; i < 2; i++) {
-      const [head, lines, col, ic] = cols[i];
-      const x = 0.5 + i * 4.6;
-      card(s, x, 1.25, 4.4, 3.7, "lim" + (i + 1));
-      s.addImage({ data: await icon(ic, col), x: x + 0.3, y: 1.5, w: 0.35, h: 0.35 });
-      tb(s, head, { x: x + 0.8, y: 1.45, w: 3.4, h: 0.45, fontSize: 17, bold: true, color: col, valign: "middle" });
-      tb(s, lines.map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < lines.length - 1 } })),
-        { x: x + 0.3, y: 2.1, w: 3.85, h: 2.7, fontSize: 13, paraSpaceAfter: 8 });
-    }
+    const s = base(T.s_limits);
+    [[T.limitsHead, T.limits, C.red], [T.rulesHead, T.rules, C.teal]].forEach(([head, lines, col], i) => {
+      const x = 0.6 + i * 6.15;
+      column(s, x, 1.6, 5.95, 5.15, head, col, { hh: 0.7, hs: 19 });
+      dots(s, lines, x + 0.3, 2.55, 5.45, 1.0, { fs: 15, dot: col });
+    });
   }
 
   // 15. 使い始めるには
   {
-    const s = content(T.s_end);
-    card(s, 0.5, 1.3, 9, 1.1, "code");
-    tb(s, T.endCode, { x: 0.8, y: 1.45, w: 8.4, h: 0.8, fontSize: 16, fontFace: "Courier New", color: HEX.cyan, valign: "middle" });
-    tb(s, T.endLines.map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < T.endLines.length - 1 } })),
-      { x: 0.5, y: 2.7, w: 9, h: 1.5, fontSize: 15, paraSpaceAfter: 8 });
-    tb(s, T.disclaimer, { x: 0.5, y: 4.5, w: 9, h: 0.4, fontSize: 11, color: HEX.muted, italic: true });
+    const s = base(T.s_end);
+    terminalPic(s, 0.6, 1.65, 5.9, 2.2, "$ " + T.endCode.split("\n").join("\n$ "), { fs: 16 });
+    T.endLines.forEach((t, i) => {
+      circleNum(s, i + 1, 6.9, 1.75 + i * 0.75);
+      txt(s, t, 7.45, 1.7 + i * 0.75, 5.25, 0.6, { fontSize: 14.5, valign: "middle" });
+    });
+    box(s, 0.6, 4.4, 12.1, 0.9, C.sand);
+    txt(s, T.disclaimer, 0.8, 4.4, 11.7, 0.9, { fontSize: 15, bold: true, color: C.brown, valign: "middle" });
   }
 
-  await pres.writeFile({ fileName: OUT });
-  console.log("wrote", OUT);
+  await save(OUT);
 })();

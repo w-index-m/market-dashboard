@@ -1,17 +1,15 @@
 // 2026-12-13 の作業記録スライド（日本語・英語）を作るスクリプト。
-// 使い方（このフォルダの外で一度だけ npm install pptxgenjs）:
+// 使い方（このフォルダの外で一度だけ npm install pptxgenjs。jszip は一緒に入る）:
 //   node docs/slides/build_changelog.js ja docs/slides/changelog-2026-12-13.pptx
 //   node docs/slides/build_changelog.js en docs/slides/changelog-2026-12-13.en.pptx
 // 中身は docs/changelog-2026-12-13.md / .en.md と docs/github-actions.md / .en.md と同じです。
+// 見た目は deck_style.js（syslog-analyzer の使い方スライドと同じ作法）。
 const pptxgen = require("pptxgenjs");
+const { makeStyle } = require("./deck_style.js");
 
 const LANG = process.argv[2] === "en" ? "en" : "ja";
 const OUT = process.argv[3] || (LANG === "en" ? "changelog-2026-12-13.en.pptx" : "changelog-2026-12-13.pptx");
 const FONT = LANG === "en" ? "Calibri" : "メイリオ";
-const HEX = { bg: "0F172A", card: "1E293B", line: "334155", text: "E2E8F0", muted: "94A3B8",
-  cyan: "22D3EE", amber: "F59E0B", green: "34D399", pink: "F472B6", violet: "A78BFA" };
-const ACC = [HEX.cyan, HEX.amber, HEX.green, HEX.pink, HEX.violet];
-
 const T = {
   ja: {
     footer: "market-dashboard — 2026-12-13 の作業記録",
@@ -145,115 +143,122 @@ const T = {
   },
 }[LANG];
 
-const pres = new pptxgen();
-pres.layout = "LAYOUT_16x9";
-pres.title = T.title;
-pres.author = "w-index-m";
-pres.theme = { headFontFace: FONT, bodyFontFace: FONT };
-pres.defineSlideMaster({
-  title: "CONTENT", background: { color: HEX.bg },
-  objects: [
-    { placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.3, w: 9, h: 0.7, fontSize: 26, bold: true, color: HEX.text, fontFace: FONT, valign: "middle", margin: 0 }, text: "" } },
-    { text: { text: T.footer, options: { x: 0.5, y: 5.2, w: 7.5, h: 0.3, fontSize: 9, color: HEX.muted, fontFace: FONT, margin: 0 } } },
-  ],
-  slideNumber: { x: 9.0, y: 5.2, w: 0.5, h: 0.3, fontSize: 9, color: HEX.muted, fontFace: FONT, align: "right" },
-});
-const content = (title) => { const s = pres.addSlide({ masterName: "CONTENT" }); s.addText(title, { placeholder: "title" }); return s; };
-const tb = (s, text, o) => s.addText(text, Object.assign({ isTextBox: true, fontFace: FONT, color: HEX.text, margin: 0, valign: "top", fit: "shrink" }, o));
-const card = (s, x, y, w, h, col) => s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.08, fill: { color: HEX.card }, line: { color: col || HEX.line, width: 0.75 } });
-const bullets = (s, items, o) => tb(s, items.map((t, i) => ({ text: t, options: { bullet: true, breakLine: i < items.length - 1 } })), Object.assign({ fontSize: 15, paraSpaceAfter: 8 }, o));
-const table = (s, head, rows, colW, o) => s.addTable(
-  [head.map((h) => ({ text: h, options: { bold: true, color: HEX.cyan, fill: { color: HEX.card } } }))].concat(rows.map((r) => r.map((c) => ({ text: c })))),
-  Object.assign({ x: 0.5, y: 1.15, w: 9, colW, fontFace: FONT, fontSize: 11, color: HEX.text, border: { type: "solid", pt: 0.5, color: HEX.line }, fill: { color: HEX.bg }, margin: 0.05, valign: "middle" }, o));
+const pptx = new pptxgen();
+pptx.title = T.title;
+pptx.author = "w-index-m";
+const { C, base, box, txt, arrow, card, circleNum, column, dots, table, save } = makeStyle(pptx, { font: FONT, footer: T.footer });
+const ACC = [C.blue, C.teal, C.amber, C.red, C.slate];
 
 // 1 表紙
 {
-  const s = pres.addSlide(); s.background = { color: HEX.bg };
-  s.addShape(pres.shapes.RECTANGLE, { x: 0.7, y: 1.55, w: 0.12, h: 1.6, fill: { color: HEX.cyan }, line: { color: HEX.cyan } });
-  tb(s, T.title, { x: 1.0, y: 1.5, w: 8.3, h: 0.9, fontSize: 38, bold: true });
-  tb(s, T.subtitle, { x: 1.0, y: 2.45, w: 8.3, h: 0.6, fontSize: 18, color: HEX.cyan });
-  tb(s, T.coverNote, { x: 1.0, y: 3.4, w: 8.3, h: 0.4, fontSize: 12, color: HEX.muted });
+  const s = base(null, { dark: true });
+  txt(s, T.title, 0.7, 1.6, 7.0, 1.6, { fontSize: 44, bold: true, color: C.paper });
+  txt(s, T.subtitle, 0.7, 3.3, 6.6, 1.0, { fontSize: 18, color: C.pale });
+  txt(s, T.coverNote, 0.7, 4.6, 6.6, 0.9, { fontSize: 13, color: "8FB3B6" });
+  // 右の絵: この日の4つの流れ
+  T.flow.forEach(([n, h], i) => {
+    const y = 1.2 + i * 1.3;
+    box(s, 8.4, y, 4.2, 0.95, i === 2 ? C.amber : "D6E3E4");
+    circleNum(s, n, 8.6, y + 0.27);
+    txt(s, h, 9.2, y, 3.3, 0.95, { fontSize: 14, bold: true, color: C.deep, valign: "middle", fit: "shrink" });
+    if (i < 3) arrow(s, 10.5, y + 0.98, 10.5, y + 1.27);
+  });
 }
 // 2 流れ
 {
-  const s = content(T.s_flow);
+  const s = base(T.s_flow);
   T.flow.forEach(([n, h, b, c], i) => {
-    const y = 1.2 + i * 0.95, col = ACC[i];
-    card(s, 0.5, y, 9, 0.8, col);
-    s.addShape(pres.shapes.OVAL, { x: 0.7, y: y + 0.15, w: 0.5, h: 0.5, fill: { color: HEX.bg }, line: { color: col, width: 1.5 } });
-    tb(s, n, { x: 0.7, y: y + 0.15, w: 0.5, h: 0.5, fontSize: 16, bold: true, color: col, align: "center", valign: "middle" });
-    tb(s, h, { x: 1.4, y: y + 0.1, w: 3.2, h: 0.6, fontSize: 15, bold: true, valign: "middle" });
-    tb(s, b, { x: 4.6, y: y + 0.1, w: 3.4, h: 0.6, fontSize: 12, color: HEX.muted, valign: "middle" });
-    tb(s, c, { x: 8.0, y: y + 0.1, w: 1.35, h: 0.6, fontSize: 11, color: col, align: "right", valign: "middle" });
+    const y = 1.65 + i * 1.25, col = ACC[i];
+    circleNum(s, n, 0.6, y + 0.27, 0.5);
+    if (i < 3) s.addShape(pptx.ShapeType.line, { x: 0.85, y: y + 0.8, w: 0, h: 0.7, line: { color: C.amber, width: 3 } });
+    box(s, 1.35, y, 11.35, 1.05, C.paper, C.line);
+    s.addShape(pptx.ShapeType.rect, { x: 1.37, y: y + 0.02, w: 0.1, h: 1.01, fill: { color: col }, line: { color: col } });
+    txt(s, h, 1.7, y, 4.4, 1.05, { fontSize: 18, bold: true, valign: "middle", fit: "shrink" });
+    txt(s, b, 6.2, y, 4.6, 1.05, { fontSize: 14, color: C.sub, valign: "middle" });
+    box(s, 10.95, y + 0.3, 1.55, 0.45, C.mist, C.line);
+    txt(s, c, 10.95, y + 0.3, 1.55, 0.45, { fontSize: 12, bold: true, color: col, align: "center", valign: "middle", margin: 0, fontFace: c.length === 7 ? "Consolas" : undefined });
   });
 }
 // 3 README
-{ const s = content(T.s_readme); card(s, 0.5, 1.2, 9, 3.7); bullets(s, T.readme, { x: 0.8, y: 1.45, w: 8.4, h: 3.2, fontSize: 16 }); }
+{
+  const s = base(T.s_readme);
+  box(s, 0.6, 1.75, 2.6, 3.0, C.sky);
+  txt(s, "README.md\nREADME.en.md", 0.6, 1.95, 2.6, 0.9, { fontSize: 15, bold: true, color: C.blue, align: "center" });
+  arrow(s, 1.9, 2.95, 1.9, 3.45);
+  box(s, 0.85, 3.55, 2.1, 0.95, C.deep);
+  txt(s, ".pptx", 0.85, 3.55, 2.1, 0.95, { fontSize: 18, bold: true, color: C.paper, align: "center", valign: "middle" });
+  dots(s, T.readme, 3.7, 1.75, 9.0, 1.0, { fs: 16 });
+}
 // 4 9件
-{ const s = content(T.s_fix); table(s, T.fixHead, T.fixes, [0.4, 4.3, 4.3], { fontSize: LANG === "en" ? 11 : 10.5, rowH: 0.38 }); }
+table(base(T.s_fix), T.fixHead, T.fixes, { colW: [0.6, 5.75, 5.75], fontSize: LANG === "en" ? 13 : 12.5, rowH: 0.52, y: 1.6 });
 // 5 残作業
 {
-  const s = content(T.s_todo);
-  card(s, 0.5, 1.2, 9, 1.2, HEX.amber);
-  tb(s, T.todoFound, { x: 0.75, y: 1.35, w: 8.5, h: 0.9, fontSize: 14, valign: "middle" });
-  card(s, 0.5, 2.65, 9, 2.25, HEX.pink);
-  tb(s, T.todoHead, { x: 0.75, y: 2.8, w: 8.5, h: 0.4, fontSize: 16, bold: true, color: HEX.pink });
-  bullets(s, T.todos, { x: 0.75, y: 3.3, w: 8.5, h: 1.45, fontSize: 15 });
+  const s = base(T.s_todo);
+  card(s, 0.6, 1.65, 12.1, 1.75, "", "", C.amber, { fill: C.sand, line: C.sand });
+  txt(s, T.todoFound, 0.85, 1.85, 11.6, 1.4, { fontSize: 16, valign: "middle" });
+  column(s, 0.6, 3.75, 12.1, 3.0, T.todoHead, C.red, { hh: 0.65, hs: 18 });
+  T.todos.forEach((t, i) => {
+    circleNum(s, i + 1, 0.9, 4.65 + i * 0.95);
+    txt(s, t, 1.5, 4.55 + i * 0.95, 11.0, 0.65, { fontSize: 16, valign: "middle" });
+  });
 }
 // 6 3機能
 {
-  const s = content(T.s_three);
+  const s = base(T.s_three);
   T.three.forEach(([h, b, w], i) => {
-    const x = 0.5 + i * 3.05, col = ACC[i];
-    card(s, x, 1.25, 2.9, 3.6, col);
-    tb(s, h, { x: x + 0.2, y: 1.45, w: 2.5, h: 0.6, fontSize: LANG === "en" ? 17 : 15, bold: true, color: col });
-    tb(s, b, { x: x + 0.2, y: 2.2, w: 2.5, h: 1.6, fontSize: 14 });
-    tb(s, w, { x: x + 0.2, y: 4.1, w: 2.5, h: 0.55, fontSize: 11, color: HEX.muted });
+    const x = 0.6 + i * 4.1, col = ACC[i];
+    card(s, x, 1.65, 3.9, 3.0, h, b, col, { hs: 19, bs: 17 });
+    arrow(s, x + 1.95, 4.75, x + 1.95, 5.25);
+    box(s, x, 5.35, 3.9, 0.8, C.mist, C.line);
+    txt(s, w, x + 0.1, 5.35, 3.7, 0.8, { fontSize: 13, color: C.sub, align: "center", valign: "middle", fit: "shrink" });
   });
 }
 // 7 テスト期間
-{ const s = content(T.s_lock); card(s, 0.5, 1.2, 9, 3.7, HEX.cyan); bullets(s, T.lock, { x: 0.8, y: 1.45, w: 8.4, h: 3.2, fontSize: 15 }); }
+{
+  const s = base(T.s_lock);
+  column(s, 0.6, 1.6, 12.1, 5.15, "_LOCKED_TEST", C.blue, { hh: 0.6, hs: 16 });
+  dots(s, T.lock, 0.9, 2.4, 11.6, 0.85, { fs: 16, dot: C.blue });
+}
 // 8 記録と2つのAI
 {
-  const s = content(T.s_log);
-  [[T.logHead, T.log, HEX.amber], [T.twoHead, T.two, HEX.green]].forEach(([h, items, col], i) => {
-    const x = 0.5 + i * 4.6;
-    card(s, x, 1.2, 4.4, 3.7, col);
-    tb(s, h, { x: x + 0.25, y: 1.4, w: 3.9, h: 0.5, fontSize: 16, bold: true, color: col });
-    bullets(s, items, { x: x + 0.25, y: 2.0, w: 3.9, h: 2.7, fontSize: 13.5 });
+  const s = base(T.s_log);
+  [[T.logHead, T.log, C.amber], [T.twoHead, T.two, C.teal]].forEach(([h, items, col], i) => {
+    const x = 0.6 + i * 6.15;
+    column(s, x, 1.6, 5.95, 5.15, h, col, { hh: 0.7, hs: 18, hc: i === 0 ? C.ink : C.paper });
+    dots(s, items, x + 0.3, 2.55, 5.45, 1.25, { fs: 15, dot: col });
   });
 }
 // 9 Actions の流れ
 {
-  const s = content(T.s_gha);
+  const s = base(T.s_gha);
   T.ghaFlow.forEach(([h, b], i) => {
-    const x = 0.5 + i * 2.3, col = ACC[i];
-    card(s, x, 1.2, 2.1, 1.3, col);
-    tb(s, h, { x: x + 0.12, y: 1.3, w: 1.86, h: 0.45, fontSize: 14, bold: true, color: col, align: "center" });
-    tb(s, b, { x: x + 0.12, y: 1.8, w: 1.86, h: 0.6, fontSize: 11, align: "center" });
-    if (i < 3) s.addShape(pres.shapes.RIGHT_TRIANGLE, { x: x + 2.12, y: 1.75, w: 0.15, h: 0.2, rotate: 90, fill: { color: HEX.muted }, line: { color: HEX.muted } });
+    const x = 0.6 + i * 3.1;
+    card(s, x, 1.6, 2.75, 1.75, h, b, ACC[i], { hs: 16, bs: 13 });
+    if (i < 3) arrow(s, x + 2.8, 2.5, x + 3.05, 2.5);
   });
   T.ghaStats.forEach(([n, l], i) => {
-    const x = 0.5 + i * 2.3;
-    tb(s, n, { x, y: 2.85, w: 2.1, h: 0.8, fontSize: 36, bold: true, color: ACC[i], align: "center" });
-    tb(s, l, { x, y: 3.65, w: 2.1, h: 0.4, fontSize: 12, color: HEX.muted, align: "center" });
+    const x = 0.6 + i * 3.1;
+    box(s, x, 3.7, 2.75, 1.9, i === 0 ? C.deep : C.mist, i === 0 ? C.deep : C.line);
+    txt(s, n, x, 3.8, 2.75, 1.0, { fontSize: 40, bold: true, color: i === 0 ? C.amber : ACC[i], align: "center", valign: "middle" });
+    txt(s, l, x, 4.85, 2.75, 0.55, { fontSize: 15, bold: true, color: i === 0 ? C.paper : C.ink, align: "center" });
   });
-  tb(s, T.ghaNote, { x: 0.5, y: 4.35, w: 9, h: 0.6, fontSize: 12, color: HEX.muted });
+  box(s, 0.6, 5.95, 12.1, 0.8, C.mist, C.line);
+  txt(s, T.ghaNote, 0.8, 5.95, 11.7, 0.8, { fontSize: 13, color: C.sub, valign: "middle" });
 }
 // 10 主なジョブ
 {
-  const s = content(T.s_jobs);
-  table(s, T.jobsHead, T.jobs, [1.9, 3.9, 3.2], { fontSize: 10, rowH: 0.42 });
-  tb(s, T.jobsNote, { x: 0.5, y: 4.75, w: 9, h: 0.35, fontSize: 11, color: HEX.muted });
+  const s = base(T.s_jobs);
+  table(s, T.jobsHead, T.jobs, { colW: [2.6, 5.3, 4.2], fontSize: 12, rowH: 0.55, y: 1.5, plainFirst: false });
+  box(s, 0.6, 6.4, 12.1, 0.5, C.mist, C.line);
+  txt(s, T.jobsNote, 0.8, 6.4, 11.7, 0.5, { fontSize: 12.5, color: C.sub, valign: "middle" });
 }
 // 11 確認
 {
-  const s = content(T.s_check);
-  [[T.checkHead, T.checks, HEX.green], [T.noteHead, T.notes, HEX.amber]].forEach(([h, items, col], i) => {
-    const x = 0.5 + i * 4.6;
-    card(s, x, 1.2, 4.4, 3.7, col);
-    tb(s, h, { x: x + 0.25, y: 1.4, w: 3.9, h: 0.5, fontSize: 16, bold: true, color: col });
-    bullets(s, items, { x: x + 0.25, y: 2.0, w: 3.9, h: 2.7, fontSize: 13.5 });
+  const s = base(T.s_check);
+  [[T.checkHead, T.checks, C.teal], [T.noteHead, T.notes, C.amber]].forEach(([h, items, col], i) => {
+    const x = 0.6 + i * 6.15;
+    column(s, x, 1.6, 5.95, 5.15, h, col, { hh: 0.7, hs: 18, hc: i === 1 ? C.ink : C.paper });
+    dots(s, items, x + 0.3, 2.55, 5.45, 1.25, { fs: 15, dot: col });
   });
 }
-pres.writeFile({ fileName: OUT }).then((f) => console.log("wrote " + f));
+save(OUT);
