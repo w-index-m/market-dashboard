@@ -13,7 +13,7 @@ DeepSeek/NVIDIA/OpenRouter/Mistral, and more) working together. See
 [The AI multi-agent pipeline](#the-ai-multi-agent-pipeline) and
 [Data sources and redundancy](#data-sources-and-redundancy) for details.
 
-**🔗 Live: [windex.streamlit.app](https://windex.streamlit.app/)** | 📄 Slides: [English](docs/market-dashboard-overview.en.pptx) / [日本語](docs/market-dashboard-overview.pptx)
+**🔗 Live: [windex.streamlit.app](https://windex.streamlit.app/)** | 📄 Slides: [English](docs/slides/market-dashboard-overview.en.pptx) / [日本語](docs/slides/market-dashboard-overview.pptx)
 
 > ⚠️ Information and AI-generated commentary shown in this app are for reference only and do not
 > constitute investment advice or a solicitation to trade. Investment decisions are your own responsibility.
@@ -347,7 +347,7 @@ scripts/
   adr_gap_alert.py              Notifies when JP ADRs in yen diverge from the Tokyo close, or Nikkei futures move overnight
   debug/debug_*.py              One-off check scripts (generic tickers only)
 data/                            Precomputed public data (JSON) and hand-written notes (news, merger deals, power map). Nothing tied to a user's holdings is stored here
-docs/                            Analysis notes (docs/analysis/), the slide version of this README (.pptx) and the experiment playbook (playbook.md)
+docs/                            Analysis notes (docs/analysis/), slides (docs/slides/: the .pptx decks such as the slide version of this README, and their build scripts) and the experiment playbook (playbook.md)
 tests/                           Look-ahead/leakage checks and playbook tests (synthetic data only, run by CI)
 .github/workflows/               Scheduled GitHub Actions that run the scripts above, plus push/PR CI
 ```

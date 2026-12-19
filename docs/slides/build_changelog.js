@@ -1,7 +1,7 @@
 // 2026-12-13 の作業記録スライド（日本語・英語）を作るスクリプト。
 // 使い方（このフォルダの外で一度だけ npm install pptxgenjs）:
-//   node docs/slides/build_changelog.js ja docs/changelog-2026-12-13.pptx
-//   node docs/slides/build_changelog.js en docs/changelog-2026-12-13.en.pptx
+//   node docs/slides/build_changelog.js ja docs/slides/changelog-2026-12-13.pptx
+//   node docs/slides/build_changelog.js en docs/slides/changelog-2026-12-13.en.pptx
 // 中身は docs/changelog-2026-12-13.md / .en.md と docs/github-actions.md / .en.md と同じです。
 const pptxgen = require("pptxgenjs");
 

@@ -12,7 +12,7 @@
 組み合わせて動いている点が特徴です。詳しくは[AIマルチエージェント・パイプライン](#aiマルチエージェントパイプライン)と
 [データソースと冗長化戦略](#データソースと冗長化戦略)をご覧ください。
 
-**🔗 公開URL: [windex.streamlit.app](https://windex.streamlit.app/)** ｜ 📄 スライド資料: [日本語](docs/market-dashboard-overview.pptx) / [English](docs/market-dashboard-overview.en.pptx)
+**🔗 公開URL: [windex.streamlit.app](https://windex.streamlit.app/)** ｜ 📄 スライド資料: [日本語](docs/slides/market-dashboard-overview.pptx) / [English](docs/slides/market-dashboard-overview.en.pptx)
 
 > ⚠️ 本アプリで表示される情報・AIによる分析コメントは投資判断の参考情報であり、投資の助言や勧誘を
 > 目的としたものではありません。実際の投資判断はご自身の責任で行ってください。
@@ -331,7 +331,7 @@ scripts/
   adr_gap_alert.py              日本株ADRの円換算と東証終値の乖離、日経先物の夜間の動きを通知
   debug/debug_*.py              確認用の単発スクリプト（汎用の銘柄だけを使用）
 data/                            事前計算した公開データ（JSON）と手作業メモ（ニュース・買収案件・電力地図）。保有銘柄に紐づくデータは含めない
-docs/                            分析メモ（docs/analysis/）、このREADMEのスライド版（.pptx）、実験のプレイブック（playbook.md）
+docs/                            分析メモ（docs/analysis/）、スライド（docs/slides/。このREADMEのスライド版などの .pptx と生成スクリプト）、実験のプレイブック（playbook.md）
 tests/                           先読み・データ漏れのチェックとプレイブックのテスト（合成データのみ、CIで実行）
 .github/workflows/               上記スクリプトを定時実行するGitHub Actions、およびpush/PR時のCI
 ```
