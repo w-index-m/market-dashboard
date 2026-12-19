@@ -1,8 +1,8 @@
 // market-dashboard の概要スライド（日本語・英語）を作るスクリプト。
 // 使い方:
 //   npm install pptxgenjs react react-dom react-icons sharp   （このフォルダの外で一度だけ）
-//   node docs/slides/build_overview.js ja docs/market-dashboard-overview.pptx
-//   node docs/slides/build_overview.js en docs/market-dashboard-overview.en.pptx
+//   node docs/slides/build_overview.js ja docs/slides/market-dashboard-overview.pptx
+//   node docs/slides/build_overview.js en docs/slides/market-dashboard-overview.en.pptx
 // 中身はREADME.md / README.en.md と同じ時点（2026-12）の実装内容です。
 const pptxgen = require("pptxgenjs");
 const React = require("react");

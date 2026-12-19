@@ -6,7 +6,7 @@ mainへのpushでStreamlit Cloud（windex.streamlit.app）が自動で再デプ�
 ## 1. README の日英分割と概要スライド（commit `c037971`）
 
 - `README.md`（日本語）と `README.en.md`（英語）に分け、機能・設計判断・データ源・自動ジョブ・設定名を最新化
-- 概要スライド `docs/market-dashboard-overview.pptx` / `.en.pptx` と、作成スクリプト `docs/slides/build_overview.js` を追加
+- 概要スライド `docs/slides/market-dashboard-overview.pptx` / `.en.pptx` と、作成スクリプト `docs/slides/build_overview.js` を追加
 
 ## 2. 点検で見つかった9件の修正（commit `15b76da`）
 

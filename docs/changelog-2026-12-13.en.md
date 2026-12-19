@@ -6,7 +6,7 @@ redeploys the app on Streamlit Cloud (windex.streamlit.app).
 ## 1. README split into Japanese/English, plus overview slides (commit `c037971`)
 
 - Split into `README.md` (Japanese) and `README.en.md` (English) and brought features, design decisions, data sources, scheduled jobs and setting names up to date
-- Added overview slides `docs/market-dashboard-overview.pptx` / `.en.pptx` and the build script `docs/slides/build_overview.js`
+- Added overview slides `docs/slides/market-dashboard-overview.pptx` / `.en.pptx` and the build script `docs/slides/build_overview.js`
 
 ## 2. Nine fixes from the review (commit `15b76da`)
 
