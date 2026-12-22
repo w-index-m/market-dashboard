@@ -1,7 +1,57 @@
 {
- "updated_at": "2026-11-23",
+ "updated_at": "2026-12-22",
  "note": "報道で確認できた内容を、日付と出所つきで手動でまとめたメモ。公開データのみ。数値は報道ごとに食い違うことがある。",
  "items": [
+  {
+   "date": "2026-12-17",
+   "title": "米国株が急反発：S&P500 +3.2%、ナスダック +4.1%、NVIDIA 約+12%",
+   "summary": "S&P500は今年2番目の上げ（7,196.60）、ナスダック総合は24,420.18、ダウは+2.2%と報じられた。理由として、AnthropicがNVIDIAのチップ購入のため約170億ドルの資金調達を検討との報道、NVIDIAがクラウド会社と新たな収益分配の仕組みを検討との報道（Bloomberg）、対中チップ輸出拡大への期待、2か月の売りの反動が挙げられている。ベッセント財務長官はH200より高性能なAIチップの対中販売は否定。S&P500は最高値からなお約8%下。",
+   "status": "複数の報道で確認",
+   "sources": [
+    "https://www.fool.com/coverage/stock-market-today/2026/12/17/stock-market-today-dec-17-stocks-surge-as-nvidia-jumps-nearly-12-is-wall-street-s-ai-sell-off-over/",
+    "https://invezz.com/news/2026/12/17/nasdaq-jumps-4-1-as-nvidia-leads-wall-street-rally-chip-stocks-surge/"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "title": "マイクロンがアップルと85億ドルの契約（米国でのメモリ生産）、半導体が反発",
+   "summary": "マイクロンは約7〜8%上昇、ナスダック総合は+1.4〜1.5%と報じられた。12月の反発前は、ダウとナスダックが12月だけで-6%超（WSJの報道）。同日、Anthropic株は4日続伸、12/15に上場来高値131.82ドル（取引中）。ナスダック100への採用は12/21予定。",
+   "status": "複数の報道で確認",
+   "sources": [
+    "https://invezz.com/news/2026/12/16/nasdaq-closes-1-4-higher-as-chipmakers-rally-micron-jumps-on-apple-deal/",
+    "https://www.bloomberg.com/news/articles/2026-12-16/anthropic-leads-ai-stock-rebound-as-chip-demand-fears-ease"
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "title": "11月CPIは前月比-0.1%、ただしFRBは2027年も引き締めを示唆",
+   "summary": "11月のCPIは前月比-0.1%・前年比+3.7%と報じられた。直前のFRBの金利見通しはタカ派的で、AIインフラの資金調達への懸念とあわせて、ナスダック100先物は一時-1%超。",
+   "status": "報道（数値は原典未確認）",
+   "sources": [
+    "https://www.fxempire.com/forecasts/article/november-cpi-falls-0-1-as-core-inflation-cools-gold-drops-and-dollar-rises-1651252",
+    "https://www.fool.com/coverage/stock-market-today/2026/12/09/stock-market-today-dec-9-nasdaq-gains-as-micron-soars-11-despite-fed-s-warning-of-more-rate-hikes/"
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "title": "マーベル決算を受け、取引開始前にMRVL -8%超・LITEも連れ安",
+   "summary": "マーベルの決算がルメンタム買収への不安を払拭できなかったと報じられ、取引開始前にMRVLが-8%超。LITEの価格は合併条件（MRVL×4.5）に連動。同日、半導体・メモリが広く売られ、議会がフアン氏の証言を問題視との報道も。来週のFOMCで0.5%利上げの確率が約10%に上昇と報じられた。バフェット氏の訃報も報じられた（1社の速報のみで未確認）。",
+   "status": "報道（取引開始前の値）",
+   "sources": [
+    "https://www.techi.com/premarket-ai-hardware-stocks-wednesday-marvell-results-credo-mongodb-nvidia/",
+    "https://finance.yahoo.com/markets/live/stock-market-today-dow-sp-500-nasdaq-investors-mourn-warren-buffett-090503924.html"
+   ]
+  },
+  {
+   "date": "2026-11-19",
+   "title": "Anthropicがナスダックに上場（ANT、公開価格83ドル）",
+   "summary": "公開価格83ドル（仮条件70〜78ドルを上回る）、初日は111.50ドルで始まり終値97.17ドル、時価総額約1.76兆ドル。S-1/A（11/17）：2026年1〜9月の売上332億ドル、7〜9月の営業損失5.67億ドル（営業利益率-3%）、計算資源などへの支払いの約束は約9,009億ドル。",
+   "status": "報道とS-1/Aで確認",
+   "sources": [
+    "https://www.cnn.com/2026/11/19/business/live-news/anthropic-ipo",
+    "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074338/anthropicpbc-sx1ax3.htm"
+   ]
+  },
   {
    "date": "2026-11-23",
    "title": "NVIDIAがフアン氏をCEOに復帰させ、株価が急騰（取引時間中に約+26〜33%）",

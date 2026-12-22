@@ -20946,6 +20946,19 @@ def _generate_optical_brief(date_key: str, facts: str, headlines: str) -> dict:
         return {"text": "", "model": "", "error": str(e)[:100]}
 
 
+def _stale_note(updated_at: str, label: str, days: int = 14) -> str:
+    """手動で更新するデータが古いとき、画面に出す注意のHTML（古くなければ空文字）。"""
+    try:
+        age = (datetime.now(JST).date() - pd.Timestamp(str(updated_at)[:10]).date()).days
+    except Exception:
+        return ""
+    if age <= days:
+        return ""
+    return (f'<div style="background:#422006;border-left:4px solid #f59e0b;border-radius:6px;padding:6px 10px;margin:4px 0 8px;'
+            f'font-size:12px;color:#fde68a">⚠️ {label}は手動で更新する情報で、最終更新（{html.escape(str(updated_at)[:10])}）から{age}日たっています。'
+            f'最新の状況と違う可能性があります（更新はClaudeに依頼できます）。</div>')
+
+
 def _load_news_memo() -> dict:
     """data/news_memo.json（報道で確認できた内容の、日付・出所つきメモ）を読む。無ければ {}。"""
     import json as _json_nm
@@ -20963,6 +20976,9 @@ def _render_news_memo():
     if not items:
         return
     items = sorted(items, key=lambda x: x.get("date", ""), reverse=True)
+    _sn = _stale_note(memo.get("updated_at", ""), "このニュースメモ")
+    if _sn:
+        st.markdown(_sn, unsafe_allow_html=True)
     parts = []
     for it in items:
         srcs = " ".join(f'<a href="{html.escape(u)}" target="_blank" style="color:#7dd3fc">[{i + 1}]</a>' for i, u in enumerate(it.get("sources", [])))
@@ -21295,6 +21311,9 @@ def render_power_map():
     except Exception:
         st.info("電力の地図のデータを読み込めませんでした。")
         return
+    _sn = _stale_note(pm.get("updated_at", ""), "この電力の地図", days=45)
+    if _sn:
+        st.markdown(_sn, unsafe_allow_html=True)
     st.caption(f"更新: {pm.get('updated_at', '')}　{pm.get('note', '')}")
     cards = []
     for r in pm.get("regions", []):
