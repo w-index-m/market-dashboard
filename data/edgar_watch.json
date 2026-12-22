@@ -204,17 +204,22 @@
    "title": "S-4/A Marvell Technology, Inc.  (MRVL)  (CIK 0001835632)",
    "url": "https://www.sec.gov/Archives/edgar/data/1835632/000110465926138474/",
    "date": "2026-12-17"
+  },
+  "0001104659-26-140133": {
+   "title": "DEFM14A Lumentum Holdings Inc.  (LITE)  (CIK 0001633978)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/",
+   "date": "2026-12-22"
   }
  },
  "log": [],
  "initialized": true,
- "last_check": "2026-12-22T14:04:50Z",
+ "last_check": "2026-12-22T23:09:39Z",
  "diag": [
   "fts:Anthropic:200:19",
   "atom:Anthropic:S-1:200:0",
   "atom:Anthropic:S-1/A:200:0",
   "atom:Anthropic:424B4:200:0",
-  "fts:Lumentum:500:0",
+  "fts:Lumentum:200:31",
   "fts:Marvell:200:45"
  ]
 }
