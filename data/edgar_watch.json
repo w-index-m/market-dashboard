@@ -208,13 +208,13 @@
  },
  "log": [],
  "initialized": true,
- "last_check": "2026-12-17T22:07:50Z",
+ "last_check": "2026-12-22T00:38:21Z",
  "diag": [
-  "fts:Anthropic:200:19",
+  "fts:Anthropic:500:0",
   "atom:Anthropic:S-1:200:0",
   "atom:Anthropic:S-1/A:200:0",
   "atom:Anthropic:424B4:200:0",
-  "fts:Lumentum:200:30",
-  "fts:Marvell:200:45"
+  "fts:Lumentum:500:0",
+  "fts:Marvell:500:0"
  ]
 }
