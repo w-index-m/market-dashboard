@@ -1,0 +1,30 @@
+name: UI smoke test (open every page)
+
+on:
+  push:
+    branches: ["**"]
+    paths: ["app.py", "analytics.py", "requirements.txt", "tests/smoke_ui.py", ".github/workflows/ui-smoke.yml"]
+  workflow_dispatch: {}
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          pip install -q -r requirements.txt playwright
+          python -m playwright install --with-deps chromium
+      - name: Open every page
+        run: python tests/smoke_ui.py
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-shots
+          path: smoke-shots/

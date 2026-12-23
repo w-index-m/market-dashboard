@@ -1835,40 +1835,8 @@ def _build_nav_html(lang: str = "ja") -> str:
     font-size:12px;font-weight:700;white-space:nowrap;
 }
 </style>"""
-    if lang == "en":
-        label_prefix = "📍 On this page"
-        links = [
-            ("#market-snapshot", "📊 Market"),
-            ("#eco-calendar",    "📅 Eco Calendar"),
-            ("#macro",           "🌐 Macro"),
-            ("#bear-risk",       "🐻 Bear Risk"),
-            ("#momentum",        "🚀 Momentum"),
-            ("?page=trading",    "💹 Trading"),
-            ("#optical-semi",    "📡 Optical vs Semi"),
-            ("#ticker-chart",    "📈 Ticker Chart"),
-            ("#earnings-forecast", "📊 Index Forecast"),
-            ("#fear-greed",      "😱 Fear&amp;Greed"),
-            ("#sector",          "🔄 Sectors"),
-            ("#nikkei-pred",     "🔮 Nikkei Forecast"),
-            ("#us-pred",         "🎯 US Forecast"),
-        ]
-    else:
-        label_prefix = "📍 このページ内"
-        links = [
-            ("#market-snapshot", "📊 マーケット"),
-            ("#eco-calendar",    "📅 経済イベント"),
-            ("#macro",           "🌐 マクロ指標"),
-            ("#bear-risk",       "🐻 弱気判定"),
-            ("#momentum",        "🚀 モメンタム"),
-            ("?page=trading",    "💹 売買"),
-            ("#optical-semi",    "📡 光通信vs半導体"),
-            ("#ticker-chart",    "📈 銘柄チャート"),
-            ("#earnings-forecast", "📊 指数予測"),
-            ("#fear-greed",      "😱 Fear&amp;Greed"),
-            ("#sector",          "🔄 セクター"),
-            ("#nikkei-pred",     "🔮 日経予測"),
-            ("#us-pred",         "🎯 米国予測"),
-        ]
+    label_prefix = "🔗"
+    links = [("?page=trading", "💹 Trading" if lang == "en" else "💹 売買")]
     nav_items = "".join(f'<a class="nav-btn" href="{href}">{label}</a>' for href, label in links)
     return f"""{_css}
 <div style="background:#111111;border:1px solid #333;border-radius:10px;
@@ -20990,6 +20958,26 @@ def _render_news_memo():
             f'<div style="font-size:11px;margin-top:2px">出所: {srcs}</div></div>')
     st.markdown("".join(parts), unsafe_allow_html=True)
     st.caption(f"※ {memo.get('note', '')}（最終更新 {memo.get('updated_at', '')}）。自動では更新されません。")
+    _render_news_candidates()
+
+
+def _render_news_candidates():
+    """🗞️ ニュースメモの候補（公開RSSの見出しを毎日自動で収集。内容は未確認）。"""
+    import json as _j
+    try:
+        with open(os.path.join(os.path.dirname(__file__), "data", "news_candidates.json"), encoding="utf-8") as f_:
+            d = _j.load(f_)
+    except Exception:
+        return
+    items = [x for x in d.get("items") or [] if str(x.get("url", "")).startswith("http")][:25]
+    if not items:
+        return
+    st.markdown(f"**🗞️ 新しい見出しの候補（自動収集・未確認）**　更新 {str(d.get('updated_at', ''))[:10]}")
+    st.markdown("".join(
+        f'<div style="font-size:12px;color:#cbd5e1;border-top:1px solid #334155;padding:4px 0">{html.escape(x.get("date", ""))}　'
+        f'<a href="{html.escape(x["url"])}" target="_blank" style="color:#93c5fd;text-decoration:none">{html.escape(x.get("title", ""))}</a>'
+        f'<span style="color:#64748b">　{html.escape(x.get("source", ""))}</span></div>' for x in items), unsafe_allow_html=True)
+    st.caption("英語の見出しをそのまま表示しています。メモに残したいものは、Claudeに依頼してください。")
 
 
 def _news_memo_for_prompt(days: int = 7) -> str:
@@ -31348,6 +31336,168 @@ def render_holdings_stress_test():
                         f'保有は <b style="color:#f87171">{fmt_m(f5["pnl"])}（{f5["pnl_pct"]:+.1f}%）</b></div>', unsafe_allow_html=True)
         st.caption("※ 各日の各銘柄の実際の騰落率を、今の評価額（円換算）に掛けた単純な概算です。日本株・投資信託・現金は含みません。"
                    "過去の急落が、同じように再現するとは限りません。売買の指示ではありません。")
+
+
+_AI_EXTRA_TICKERS = {"ANT", "APH", "VRT", "ETN", "GEV", "ANET", "AVGO", "AMD", "NVDA", "MU", "TSM", "ASML", "AMAT", "LRCX", "KLAC", "MRVL", "ARM",
+                     "MSFT", "GOOGL", "AMZN", "META", "ORCL", "SMH", "SOXX", "PLTR", "SMCI", "DELL", "NBIS", "IREN", "APLD", "CRWV",
+                     "5803.T", "5801.T", "5802.T", "6857.T", "8035.T", "6146.T", "285A.T", "9984.T"}
+_CASH_HEADERS = ["username", "cash_usd", "updated_at"]
+
+
+def _concentration(values: dict, cash: float, ai: set, limit_pct: float, funds: set = frozenset({"VOO", "VT", "VTI", "SPY", "QQQ"})) -> dict:
+    """保有の集中度（純粋関数）。values: {ティッカー: 評価額}、cash: 同じ通貨の現金。比率はすべて現金込みの総額に対する%。"""
+    total = sum(values.values()) + max(cash, 0.0)
+    if total <= 0:
+        return {}
+    weights = sorted(((t_, v / total * 100) for t_, v in values.items()), key=lambda x: -x[1])
+    return {"total": total, "ai_pct": sum(w for t_, w in weights if t_ in ai), "cash_pct": max(cash, 0.0) / total * 100,
+            "weights": weights, "over": [(t_, w) for t_, w in weights if w > limit_pct and t_ not in funds]}
+
+
+def _load_cash(username: str) -> float:
+    try:
+        ws = _trading_ws("claude_cash", _CASH_HEADERS)
+        u = (username or "admin").strip()
+        for r in (ws.get_all_records() if ws else []):
+            if str(r.get("username") or "admin") == u:
+                return float(r.get("cash_usd") or 0)
+    except Exception as e:
+        logger.warning(f"[cash] 読込失敗: {e}")
+    return 0.0
+
+
+def _save_cash(username: str, cash: float) -> bool:
+    try:
+        ws = _trading_ws("claude_cash", _CASH_HEADERS)
+        if not ws:
+            return False
+        u = (username or "admin").strip()
+        keep = [[str(r.get("username")), r.get("cash_usd"), str(r.get("updated_at") or "")]
+                for r in ws.get_all_records() if r.get("username") and str(r.get("username")) != u]
+        ws.clear()
+        ws.update([_CASH_HEADERS] + keep + [[u, float(cash), datetime.now(JST).strftime("%Y-%m-%d %H:%M")]], "A1", value_input_option="RAW")
+        return True
+    except Exception as e:
+        logger.warning(f"[cash] 保存失敗: {e}")
+        return False
+
+
+@st.fragment
+def render_holdings_concentration():
+    """⚖️ 集中度: AI関連の比率、1銘柄の上限、現金比率（非公開の保有データを画面上でだけ計算する）。"""
+    _u = st.session_state.get("_trading_user", "") or ""
+    pos = {t_: p for t_, p in _get_open_positions(_u).items() if t_ not in _JP_FUND_MAP}
+    st.markdown("**⚖️ 持株の集中度**")
+    if not pos:
+        st.info("保有銘柄がありません。")
+        return
+    pr = _fetch_portfolio_prices(tuple(pos))
+    fx = float(pr.get("_usdjpy") or 150.0)
+    vals = {}
+    for t_, p in pos.items():
+        price = float((pr.get(t_) or {}).get("price") or 0)
+        if price > 0:
+            vals[t_] = p["qty"] * price * (1.0 if t_.endswith(".T") else fx)
+    c1, c2 = st.columns(2)
+    limit = c1.slider("1銘柄の上限（%）", 5, 50, 20, 1, key="conc_limit")
+    cash = c2.number_input("手元の現金（ドル）", min_value=0.0, value=_load_cash(_u), step=1000.0, key="conc_cash")
+    if c2.button("💾 現金を保存", key="conc_cash_save"):
+        st.success("保存しました。") if _save_cash(_u, cash) else st.error("保存に失敗しました。")
+    r = _concentration(vals, cash * fx, _AI_EXTRA_TICKERS | {x for g in _BREADTH_GROUPS.values() for x in g}, limit)
+    if not r:
+        st.info("評価額を計算できませんでした。")
+        return
+    m1, m2, m3 = st.columns(3)
+    m1.metric("AI関連の比率", f"{r['ai_pct']:.0f}%")
+    m2.metric("現金の比率", f"{r['cash_pct']:.0f}%")
+    m3.metric(f"上限{limit}%を超える銘柄", f"{len(r['over'])}件")
+    rows = "".join(
+        f'<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#e2e8f0;margin:2px 0"><span style="width:70px">{t_}</span>'
+        f'<div style="flex:1;background:#1e293b;border-radius:4px"><div style="width:{min(w, 100):.1f}%;height:12px;border-radius:4px;'
+        f'background:{"#f87171" if t_ in dict(r["over"]) else "#38bdf8"}"></div></div><span style="width:48px;text-align:right">{w:.1f}%</span></div>'
+        for t_, w in r["weights"])
+    st.markdown(rows, unsafe_allow_html=True)
+    skipped = sorted(set(pos) - set(vals))
+    st.caption("投資信託は含みません。指数ETF（VOOなど）は、1銘柄の上限の対象外です。AI関連かどうかは、あらかじめ決めた銘柄の一覧で判定しています。" +
+               (f" 価格を取得できず除いた銘柄: {', '.join(skipped)}" if skipped else ""))
+
+
+def _warn_level(value: float | None, yellow: float, red: float) -> str:
+    """値がしきい値を超えたら警戒度を返す（大きいほど悪い指標向け）。値が無ければ "na"。"""
+    if value is None or value != value:
+        return "na"
+    return "red" if value >= red else "yellow" if value >= yellow else "green"
+
+
+def _capex_change(companies: dict) -> tuple:
+    """大手の直近四半期の設備投資合計と、その前の四半期との比（%）。2四半期そろう会社だけで比べる（純粋関数）。"""
+    now = prev = 0.0
+    used = []
+    for sym, c in (companies or {}).items():
+        if sym == "CRWV":
+            continue
+        q = [x for x in (c.get("quarters") or [])[:2] if x.get("capex") is not None]
+        if len(q) < 2:
+            continue
+        # 四半期が抜けている会社（前の行が半年前など）は比べない
+        if not 60 <= (pd.Timestamp(q[0]["period"]) - pd.Timestamp(q[1]["period"])).days <= 120:
+            continue
+        now += q[0]["capex"]
+        prev += q[1]["capex"]
+        used.append(sym)
+    return (((now / prev - 1) * 100) if prev else None), now, used
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def _fetch_warning_prices() -> dict:
+    """米10年債の利回りと原油（WTI）の直近値。取れないものは入れない。"""
+    out = {}
+    for key, sym in (("tnx", "^TNX"), ("oil", "CL=F")):
+        try:
+            c = yf.Ticker(sym).history(period="3mo")["Close"].dropna()
+            if len(c) > 21:
+                out[key] = {"last": float(c.iloc[-1]), "chg": float(c.iloc[-1] - c.iloc[-22]), "date": str(c.index[-1].date())}
+        except Exception as e:
+            logger.warning(f"[warning_signs] {sym}: {e}")
+    return out
+
+
+def render_warning_signs():
+    """🚨 警戒サイン: 持株の売り時を考える材料（米10年債・AI投資の削減・資金繰り・原油）を1か所で見る。"""
+    import json as _j
+    st.markdown('<a id="warning-signs"></a>', unsafe_allow_html=True)
+    st.markdown(t("### 🚨 警戒サイン", "### 🚨 Warning signs"))
+    px = _fetch_warning_prices()
+    try:
+        with open(os.path.join(os.path.dirname(__file__), "data", "hyperscaler_finance.json"), encoding="utf-8") as f_:
+            hf = _j.load(f_)
+    except Exception:
+        hf = {}
+    comps = hf.get("companies") or {}
+    items = []
+    tnx, oil = px.get("tnx"), px.get("oil")
+    items.append(("米10年債の利回り", _warn_level(tnx["last"] if tnx else None, 5.25, 5.75),
+                  f'{tnx["last"]:.2f}%（1か月で{tnx["chg"]:+.2f}pt）' if tnx else "取得できません", "黄=5.25%以上／赤=5.75%以上（6%に接近）"))
+    chg, total, used = _capex_change(comps)
+    lv = "na" if chg is None else "red" if chg <= -5 else "yellow" if chg < 0 else "green"
+    items.append(("AI設備投資（大手の四半期合計）", lv,
+                  f"前の四半期比 {chg:+.0f}%（{total:,.0f}0億ドル・{len(used)}社）" if chg is not None else "データがありません",
+                  "黄=減少／赤=5%以上の減少。決算で分かるので、反映は四半期ごと"))
+    latest = [c["quarters"][0] for c in comps.values() if c.get("quarters") and c["quarters"][0].get("fcf") is not None]
+    neg = sum(1 for q in latest if q["fcf"] < 0) if latest else None
+    items.append(("資金繰り（FCFがマイナスの会社）", _warn_level(neg, 2, 4),
+                  f"{len(latest)}社中{neg}社" if latest else "データがありません", "黄=2社以上／赤=4社以上。設備投資を手元資金で賄えていない状態"))
+    items.append(("原油（WTI）", _warn_level(oil["last"] if oil else None, 100, 120),
+                  f'{oil["last"]:,.1f}ドル（1か月で{oil["chg"]:+.1f}）' if oil else "取得できません", "黄=100ドル以上／赤=120ドル以上"))
+    color = {"red": ("#f87171", "🔴 警戒"), "yellow": ("#fbbf24", "🟡 注意"), "green": ("#4ade80", "🟢 平常"), "na": ("#94a3b8", "⚪ 不明")}
+    cards = "".join(
+        f'<div style="flex:1 1 220px;background:#1e293b;border-left:4px solid {color[lv][0]};border-radius:6px;padding:10px 12px;color:#e2e8f0">'
+        f'<div style="font-size:12px;color:#94a3b8">{name}</div><div style="font-size:14px;font-weight:800;color:{color[lv][0]}">{color[lv][1]}</div>'
+        f'<div style="font-size:14px;margin:2px 0">{val}</div><div style="font-size:11px;color:#94a3b8">{rule}</div></div>'
+        for name, lv, val, rule in items)
+    st.markdown(f'<div style="display:flex;flex-wrap:wrap;gap:8px">{cards}</div>', unsafe_allow_html=True)
+    st.caption(f"財務データの更新日: {hf.get('updated_at', '不明')}（yfinance由来で、決算書の表示とずれることがあります）。"
+               "しきい値は目安で、売買の指示ではありません。色が変わったら何をするかを、先に決めておくと使いやすくなります。")
 
 
 @st.fragment
@@ -42387,6 +42537,7 @@ def render_claude_trading_project():
                     render_portfolio_risk_simulation()
                     render_goal_tracker()
                     render_portfolio_fundamentals()
+                    render_holdings_concentration()
                     render_holdings_checklist()
                     render_holdings_stress_test()
                     render_holdings_selloff_overlap()
@@ -43825,7 +43976,7 @@ _CHANGELOG = [
 
 def render_admin_changelog():
     """パスワード保護付き管理者チェンジログ"""
-    admin_pw = st.secrets.get("ADMIN_PASSWORD", "")
+    admin_pw = get_env_var("ADMIN_PASSWORD", "")   # secrets が1つも無い環境でも例外にしない
     if not admin_pw:
         return  # secretsに未設定の場合はパネル自体を表示しない
 
@@ -44578,6 +44729,800 @@ def _safe_section(fn, *args, **kwargs):
         return None
 
 
+def _block_fear_greed():
+    """Fear & Greed（米国・日本タブ）と AI Sentiment Index。"""
+    st.markdown('<a id="fear-greed"></a>', unsafe_allow_html=True)
+    st.header("😱 Fear & Greed Index")
+    tab_us, tab_jp = st.tabs([
+        t("🇺🇸 米国版", "🇺🇸 US"),
+        t("🇯🇵 日本版", "🇯🇵 Japan"),
+    ])
+
+    with tab_us:
+        st.subheader(t("米国市場の投資家心理（CNN Fear & Greed Index）",
+                       "US Market Sentiment (CNN Fear & Greed Index)"))
+        with st.spinner(t("Fear & Greed Indexを取得中...", "Loading Fear & Greed Index...")):
+            fg_data = fetch_fear_greed_index()
+
+        if fg_data:
+            score = fg_data["score"]
+            rating = fg_data["rating"]
+            prev_close = fg_data.get("previous_close")
+            hist_df = fg_data.get("historical")
+            score_change = (score - prev_close) if prev_close is not None else None
+            label, color = get_fear_greed_label(score)
+
+            col1, col2, col3 = st.columns([2, 1, 1])
+            with col1:
+                png_bytes = make_fear_greed_gauge(score)
+                if isinstance(png_bytes, bytes):
+                    st.image(png_bytes)
+                else:
+                    st.pyplot(png_bytes, clear_figure=True)
+            with col2:
+                st.metric(t("現在スコア", "Current Score"), f"{score:.0f}/100",
+                          delta=f"{score_change:+.1f}" if score_change else None,
+                          delta_color="inverse")
+                st.markdown(f"**{t('状態', 'Status')}:** <span style='color:{color};font-weight:bold'>{label}</span>", unsafe_allow_html=True)
+                st.caption(f"{t('レーティング', 'Rating')}: {rating}")
+            with col3:
+                st.markdown(f"**📊 {t('指標の見方', 'Scale')}**")
+                st.caption("0-25: Extreme Fear")
+                st.caption("25-45: Fear")
+                st.caption("45-55: Neutral")
+                st.caption("55-75: Greed")
+                st.caption("75-100: Extreme Greed")
+
+            if hist_df is not None and not hist_df.empty:
+                with st.expander(t("📈 履歴トレンド", "📈 Historical Trend"), expanded=True):
+                    draw_trend_chart(
+                        hist_df,
+                        title=t("米国 Fear & Greed Index 推移", "US Fear & Greed Index History"),
+                        ylabel="Fear & Greed Score",
+                        y_min=0, y_max=100,
+                        add_fg_bands=True,
+                        color=LINE_NEUTRAL,
+                    )
+                    st.markdown(DASHBOARD_LINKS_HTML, unsafe_allow_html=True)
+        else:
+            st.error(t("⚠️ Fear & Greed Indexを取得できませんでした",
+                       "⚠️ Failed to load Fear & Greed Index"))
+
+        st.divider()
+        st.caption(t("🤖 CNN Fear & Greed Indexとは別手法で、市場全体を総合評価した参考スコアです。",
+                     "🤖 An independent composite score evaluating overall market sentiment."))
+
+        # ── AI Sentiment Index を先に描画（重いNAAIMを待たない） ──
+        _safe_section(render_composite_sentiment)
+        st.divider()
+
+    with tab_jp:
+        st.subheader("日本市場の投資家心理（複合指標ベース）")
+        st.caption("日経平均のボラティリティ、モメンタム、移動平均からスコアを算出")
+        with st.spinner("日本市場データを取得中..."):
+            jp_fg_data = fetch_japan_fear_greed_index()
+
+        if jp_fg_data:
+            score = jp_fg_data["score"]
+            prev_close = jp_fg_data.get("previous_close")
+            hist_df = jp_fg_data.get("historical")
+            volatility = jp_fg_data.get("volatility")
+            momentum = jp_fg_data.get("momentum")
+            ma_diff = jp_fg_data.get("ma_diff")
+            score_change = (score - prev_close) if prev_close is not None else None
+            label, color = get_fear_greed_label(score)
+
+            col1, col2, col3 = st.columns([2, 1, 1])
+            with col1:
+                png_bytes = make_fear_greed_gauge(score)
+                if isinstance(png_bytes, bytes):
+                    st.image(png_bytes)
+                else:
+                    st.pyplot(png_bytes, clear_figure=True)
+            with col2:
+                st.metric("現在スコア", f"{score:.0f}/100",
+                          delta=f"{score_change:+.1f}" if score_change else None,
+                          delta_color="inverse")
+                st.markdown(f"**状態:** <span style='color:{color};font-weight:bold'>{label}</span>", unsafe_allow_html=True)
+            with col3:
+                st.markdown("**📊 構成指標**")
+                st.caption(f"ボラティリティ: {volatility:.2f}%")
+                st.caption(f"モメンタム(30日): {momentum:+.2f}%")
+                st.caption(f"MA50乖離率: {ma_diff:+.2f}%")
+
+            with st.expander("ℹ️ 指標の算出方法", expanded=False):
+                st.markdown("""
+**日本版Fear & Greedスコアの計算方法:**
+1. **ボラティリティ（40%）**: 過去30日の日次変動率の標準偏差
+2. **モメンタム（40%）**: 過去30日間のリターン
+3. **移動平均乖離率（20%）**: 50日移動平均との差
+                """)
+
+            # ★ 日本版も4期間タブで表示
+            if hist_df is not None and not hist_df.empty:
+                with st.expander("📈 履歴トレンド", expanded=True):
+                    draw_trend_chart(
+                        hist_df,
+                        title="日本版 Fear & Greed Index 推移",
+                        ylabel="Fear & Greed Score",
+                        y_min=0, y_max=100,
+                        add_fg_bands=True,
+                        color="#e91e63",  # ピンク系で米国版と区別
+                    )
+        else:
+            st.error("⚠️ 日本市場データを取得できませんでした")
+
+    st.divider()
+
+
+def _block_trading_link():
+    """売買専用ページへのリンク。"""
+    st.markdown('<a id="claude-trading"></a>', unsafe_allow_html=True)
+    st.markdown(
+        '<div style="background:#0f172a;border:1px solid #334155;border-radius:12px;'
+        'padding:18px 22px;margin:8px 0 16px;">'
+        '<div style="font-size:17px;font-weight:700;color:#e2e8f0;margin-bottom:6px;">'
+        '💹 Claude 個別株トレーディングプロジェクト</div>'
+        '<div style="font-size:13px;color:#94a3b8;margin-bottom:14px;">'
+        'AI分析シグナル・取引記録・損益管理・ポートフォリオ追跡を専用ページで提供しています。'
+        'メインダッシュボードとは分離しているため、高速に開きます。'
+        '</div>'
+        '<a href="/?page=trading" style="display:inline-flex;align-items:center;gap:8px;'
+        'background:linear-gradient(135deg,#1e40af,#2563eb);color:#fff !important;'
+        'padding:10px 22px;border-radius:8px;text-decoration:none !important;'
+        'font-size:14px;font-weight:700;box-shadow:0 3px 12px rgba(37,99,235,0.4);">'
+        '💹 売買プロジェクトを開く →'
+        '</a>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
+    st.divider()
+
+
+def _block_sentiment_detail():
+    """センチメントの詳細（AI合意度・4指標相関・構成7指標）。"""
+    st.header("🔬 センチメントの詳細（AI合意度・指標の相関・構成7指標）")
+    # ── AIマルチモデル合意度 ──────────────────────────────
+    _safe_section(render_ai_consensus)
+    st.divider()
+
+    # ── 4指標相関分析 + AIコメント ────────────────────────
+    _safe_section(render_4indicator_correlation)
+    st.divider()
+
+    # ─── 7指標詳細 ─────────────────────────────
+    st.divider()
+    st.markdown("#### 🔬 構成7指標の詳細")
+    st.caption("CNNと同じ7指標をYahoo Financeデータから独自算出しています。")
+
+    # 最初から開いた状態で表示
+    if "show_fg_components" not in st.session_state:
+        st.session_state["show_fg_components"] = True
+    if False:  # ボタンは使用しない
+        pass
+    else:
+        with st.spinner("7指標を計算中（初回30秒ほどかかります）..."):
+            comps = fetch_fg_components()
+        # 指標定義
+        COMP_META = [
+        {
+            "key":   "momentum",
+            "title": "① Market Momentum",
+            "sub":   "S&P 500 vs 125-Day Moving Average",
+            "icon":  "📈",
+            "color": "#1565c0",
+            "desc":  (
+                "S&P500の現値が過去125営業日の移動平均より**上**にあれば強気モメンタム（Greed）、"
+                "**下**にあれば投資家が慎重になっているサイン（Fear）。"
+                "CNNはこの移動平均乖離を主要シグナルとして使用。"
+            ),
+            "metric_fn": lambda c: (
+                f"S&P500: {c['sp500']:,.0f}",
+                f"MA125: {c['ma125']:,.0f}",
+                f"乖離: {c['pct_diff']:+.2f}%",
+            ),
+        },
+        {
+            "key":   "strength",
+            "title": "② Stock Price Strength",
+            "sub":   "Net New 52-Week Highs and Lows on the NYSE",
+            "icon":  "💪",
+            "color": "#2e7d32",
+            "desc":  (
+                "NYSE銘柄の52週高値更新数と52週安値更新数の差。"
+                "高値更新>安値更新が多いほど強気（Greed）。"
+                "一部の大型株だけでなく市場全体の方向性を確認する指標。"
+            ),
+            "metric_fn": lambda c: (
+                f"高値圏ETF: {c['new_highs']}銘柄",
+                f"安値圏ETF: {c['new_lows']}銘柄",
+                f"净差: {c['net']:+d}",
+            ),
+        },
+        {
+            "key":   "breadth",
+            "title": "③ Stock Price Breadth",
+            "sub":   "McClellan Volume Summation Index",
+            "icon":  "📊",
+            "color": "#6a1b9a",
+            "desc":  (
+                "NYSE上昇銘柄出来高と下落銘柄出来高の差から算出するMcClellan Volume Summation Index。"
+                "正（プラス）なら市場全体が強く（Greed）、負（マイナス）なら弱い（Fear）。"
+            ),
+            "metric_fn": lambda c: (
+                f"MSI: {c['msi']:+.1f}",
+                "正=市場強", "負=市場弱",
+            ),
+        },
+        {
+            "key":   "put_call",
+            "title": "④ Put and Call Options",
+            "sub":   "CBOE Put/Call Ratio",
+            "icon":  "📋",
+            "color": "#e65100",
+            "desc":  (
+                "プット（売る権利）とコール（買う権利）の比率。"
+                "P/C比が上昇している＝投資家が守りに入っている＝Fear。"
+                "**P/C > 1.0** は弱気（Bearish）シグナル。"
+            ),
+            "metric_fn": lambda c: (
+                f"Ratio: {c['ratio']:.3f}",
+                f"Source: {c.get('source','CBOE')}",
+                "High=Fear / Low=Greed",
+            ),
+        },
+        {
+            "key":   "volatility",
+            "title": "⑤ Market Volatility",
+            "sub":   "CBOE Volatility Index (VIX)",
+            "icon":  "😰",
+            "color": "#b71c1c",
+            "desc":  (
+                "VIXは今後30日間のS&P500オプションの予想変動率。"
+                "上昇相場ではVIXが低下し、急落時に急騰する。"
+                "**VIX > 25** はFear警戒ゾーン。長期平均との比較も重要。"
+            ),
+            "metric_fn": lambda c: (
+                f"VIX: {c['vix']:.2f}",
+                f"MA50: {c['ma50']:.2f}",
+                "25超=Fear圏",
+            ),
+        },
+        {
+            "key":   "safe_haven",
+            "title": "⑥ Safe Haven Demand",
+            "sub":   "Treasury Bond vs Stock Returns (20 days)",
+            "icon":  "🏦",
+            "color": "#004d40",
+            "desc":  (
+                "過去20営業日の米国債(TLT)と株式(SPY)のリターン差。"
+                "投資家が怖がっているとき、安全資産の国債を買い株を売るため"
+                "TLTがSPYをアウトパフォームする＝**Safe Haven Demand増加＝Fear**。"
+            ),
+            "metric_fn": lambda c: (
+                f"TLT 20日: {c['tlt_ret20']:+.2f}%",
+                f"SPY 20日: {c['spy_ret20']:+.2f}%",
+                f"差: {c['spread']:+.2f}%pt",
+            ),
+        },
+        {
+            "key":   "junk_bond",
+            "title": "⑦ Junk Bond Demand",
+            "sub":   "High Yield (HYG) vs Investment Grade (LQD)",
+            "icon":  "💰",
+            "color": "#37474f",
+            "desc":  (
+                "ジャンク債（高利回り）は高リスク。投資家がリスクを取りたいとき"
+                "ジャンク債を買うため利回りが低下しIGとのスプレッドが縮まる＝**Greed**。"
+                "スプレッド拡大は慎重ムード＝Fear。HYG/LQD比率で追跡。"
+            ),
+            "metric_fn": lambda c: (
+                f"HYG/LQD: {c['ratio']:.3f}",
+                f"MA20比: {c['spread']:+.2f}%",
+                "上昇=Greed",
+            ),
+        },
+    ]
+
+        # 2列グリッドで表示
+        # 最後の1件（例: Junk Bond）も横幅が広がりすぎないよう、常に2列を確保する
+        for i in range(0, len(COMP_META), 2):
+            row_metas = COMP_META[i:i+2]
+            cols = st.columns(2)
+            for col, meta in zip(cols, row_metas):
+                with col:
+                    comp = comps.get(meta["key"], {})
+                    comp_score = comp.get("score")
+                    comp_label = comp.get("label", "N/A")
+                    comp_color = meta["color"]
+
+                    if comp_score is not None:
+                        fg_label, fg_color = get_fear_greed_label(comp_score)
+                        score_text = f"{comp_score:.0f}/100"
+                    else:
+                        fg_label, fg_color = "N/A", "#999"
+                        score_text = "N/A"
+
+                    # カードHTML
+                    st.markdown(
+                        f'<div style="border:1px solid #ddd;border-radius:10px;'
+                        f'padding:12px 14px;margin-bottom:4px;'
+                        f'border-left:4px solid {comp_color};">'
+                        f'<div style="font-size:15px;font-weight:700;color:{comp_color};">'
+                        f'{meta["icon"]} {meta["title"]}</div>'
+                        f'<div style="font-size:11px;color:#888;margin-bottom:6px;">'
+                        f'{meta["sub"]}</div>'
+                        f'<div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">'
+                        f'<span style="font-size:22px;font-weight:900;color:{fg_color};">'
+                        f'{score_text}</span>'
+                        f'<span style="font-size:13px;color:{fg_color};font-weight:700;">'
+                        f'{fg_label}</span>'
+                        f'</div>'
+                        f'<div style="font-size:11px;color:#555;margin-bottom:8px;">'
+                        f'{comp_label}</div>'
+                        f'</div>',
+                        unsafe_allow_html=True
+                    )
+
+                    # サブメトリクス
+                    if comp and meta.get("metric_fn"):
+                        try:
+                            m1, m2, m3 = meta["metric_fn"](comp)
+                            mc1, mc2, mc3 = st.columns(3)
+                            mc1.caption(m1)
+                            mc2.caption(m2)
+                            mc3.caption(m3)
+                        except Exception:
+                            pass
+
+                    # 説明（折りたたみ）
+                    with st.expander("📖 指標説明", expanded=False):
+                        st.markdown(meta["desc"])
+
+                    # ミニチャート
+                    if comp.get("hist_df") is not None and not comp["hist_df"].empty:
+                        _draw_component_chart(comp, meta["key"], comp_color)
+
+        # 末尾ソースリンク
+        st.caption("📌 スコアはYahoo Financeデータから独自計算。CNN公式値と若干差異があります。")
+        st.markdown(DASHBOARD_LINKS_HTML, unsafe_allow_html=True)
+
+    st.divider()
+
+
+def _block_vi_vix():
+    """日経VI と VIX の履歴。"""
+    # ===================================================
+    # ★ 日経VI（日本版恐怖指数）セクション
+    # ===================================================
+    st.header("🌊 日経VI（ボラティリティ指数）")
+    st.caption("日本版恐怖指数。高いほど市場の不安・変動が大きい。^JNIVが取得できない場合は日経平均の実現ボラティリティで代替表示。")
+
+    with st.spinner("日経VIデータを取得中..."):
+        nk_vi_df = fetch_nikkei_vi_history(years=4)
+
+    if not nk_vi_df.empty:
+        source_label = nk_vi_df.attrs.get("source", "")
+        current_vi = float(nk_vi_df["score"].iloc[-1])
+        prev_vi = float(nk_vi_df["score"].iloc[-2]) if len(nk_vi_df) >= 2 else None
+        vi_change = (current_vi - prev_vi) if prev_vi is not None else None
+
+        col_vi1, col_vi2, col_vi3 = st.columns([1, 1, 2])
+        with col_vi1:
+            st.metric(
+                "日経VI 現在値",
+                f"{current_vi:.2f}",
+                delta=f"{vi_change:+.2f}" if vi_change is not None else None,
+                delta_color="inverse",  # 上昇=危険=赤
+            )
+        with col_vi2:
+            vi_level = "🔴 高（恐怖）" if current_vi > 30 else ("🟡 中（注意）" if current_vi > 20 else "🟢 低（安定）")
+            st.metric("水準", vi_level)
+        with col_vi3:
+            st.markdown("**📊 日経VIの目安**")
+            st.caption("20以下: 安定・楽観的な市場")
+            st.caption("20〜30: やや不安定・注意")
+            st.caption("30以上: 高ボラ・恐怖状態")
+            st.caption("40以上: 極度の恐怖（リーマン級）")
+        if source_label:
+            st.caption(f"データソース: {source_label}")
+
+        with st.expander("📈 日経VI 履歴トレンド", expanded=True):
+            y_max_vi = max(60.0, float(nk_vi_df["score"].max()) * 1.1)
+            draw_trend_chart(
+                nk_vi_df,
+                title="日経VI 推移",
+                ylabel="日経VI（ボラティリティ）",
+                y_min=0, y_max=y_max_vi,
+                add_fg_bands=False,
+                color="#ff6b35",  # オレンジ系
+            )
+    else:
+        st.error("⚠️ 日経VIデータを取得できませんでした")
+
+    st.divider()
+
+    # ===================================================
+    # ★ VIX（米国恐怖指数）履歴チャートセクション
+    # ===================================================
+    st.header("😰 VIX（米国恐怖指数）履歴")
+    st.caption("S&P500オプションの impliedボラティリティから算出。20以上で警戒、30以上で恐怖状態。")
+
+    with st.spinner("VIXデータを取得中..."):
+        vix_hist_df = fetch_long_history("^VIX", years=4)
+
+    if not vix_hist_df.empty:
+        current_vix = float(vix_hist_df["score"].iloc[-1])
+        prev_vix = float(vix_hist_df["score"].iloc[-2]) if len(vix_hist_df) >= 2 else None
+        vix_change = (current_vix - prev_vix) if prev_vix is not None else None
+
+        col_vix1, col_vix2, col_vix3 = st.columns([1, 1, 2])
+        with col_vix1:
+            st.metric(
+                "VIX 現在値",
+                f"{current_vix:.2f}",
+                delta=f"{vix_change:+.2f}" if vix_change is not None else None,
+                delta_color="inverse",
+            )
+        with col_vix2:
+            vix_level = "🔴 恐怖（30+）" if current_vix >= 30 else ("🟡 警戒（20-30）" if current_vix >= 20 else "🟢 安定（20以下）")
+            st.metric("水準", vix_level)
+        with col_vix3:
+            st.markdown("**📊 VIXの目安**")
+            st.caption("15以下: 非常に安定・楽観")
+            st.caption("15〜20: 通常範囲")
+            st.caption("20〜30: 警戒域")
+            st.caption("30以上: 恐怖状態")
+            st.caption("40以上: 極度の恐怖（危機レベル）")
+
+        with st.expander("📈 VIX 履歴トレンド", expanded=True):
+            # ★ tz-naive正規化
+            vix_plot_df = vix_hist_df.copy()
+            vix_plot_df['date'] = pd.to_datetime(vix_plot_df['date'])
+            if vix_plot_df['date'].dt.tz is not None:
+                vix_plot_df['date'] = vix_plot_df['date'].dt.tz_localize(None)
+            vix_plot_df = vix_plot_df.sort_values('date').reset_index(drop=True)
+
+            tab_3y, tab_1y, tab_3m, tab_all = st.tabs(["3年（デフォルト）", "1年", "3ヶ月", "全期間"])
+
+            def _draw_vix(df_slice: pd.DataFrame, date_fmt: str, locator):
+                if df_slice.empty:
+                    st.info("この期間のデータがありません")
+                    return
+                fig, ax = plt.subplots(figsize=(12, 4))
+                ax.plot(df_slice['date'], df_slice['score'],
+                        linewidth=1.8, color="#9c27b0", marker='o', markersize=1.5)
+                # VIX水準バンド（凡例ラベルは英語でmojibake回避）
+                ax.axhspan(0,  15, alpha=0.08, color='green',  label='Calm(<15)')
+                ax.axhspan(15, 20, alpha=0.08, color='yellow', label='Normal(15-20)')
+                ax.axhspan(20, 30, alpha=0.10, color='orange', label='Caution(20-30)')
+                ax.axhspan(30, 100, alpha=0.10, color='red',   label='Fear(30+)')
+                ax.axhline(20, linewidth=1.0, color='orange', linestyle='--', alpha=0.7)
+                ax.axhline(30, linewidth=1.0, color='red',    linestyle='--', alpha=0.7)
+                # 最新値アノテーション
+                last_val = df_slice['score'].iloc[-1]
+                last_dt = df_slice['date'].iloc[-1]
+                ax.annotate(f"{last_val:.1f}", xy=(last_dt, last_val),
+                            xytext=(8, 0), textcoords="offset points",
+                            fontsize=10, fontweight="bold", color="#9c27b0", va="center")
+                ax.set_ylabel("VIX", fontsize=11, fontfamily="DejaVu Sans")
+                y_max_plot = max(45.0, float(df_slice['score'].max()) * 1.1)
+                ax.set_ylim(0, y_max_plot)
+                ax.legend(loc='upper right', fontsize=8, framealpha=0.7)
+                ax.grid(True, alpha=0.3)
+                ax.xaxis.set_major_formatter(mdates.DateFormatter(date_fmt))
+                ax.xaxis.set_major_locator(locator)
+                plt.xticks(rotation=45)
+                plt.tight_layout()
+                st.pyplot(fig, clear_figure=True)
+                st.caption(
+                    f"データ点数: {len(df_slice)}日 | "
+                    f"平均: {df_slice['score'].mean():.1f} | "
+                    f"最高: {df_slice['score'].max():.1f} | "
+                    f"最低: {df_slice['score'].min():.1f}"
+                )
+
+            cutoff_3y = pd.Timestamp.now() - pd.DateOffset(years=3)
+            cutoff_1y = pd.Timestamp.now() - pd.DateOffset(years=1)
+            cutoff_3m = pd.Timestamp.now() - pd.DateOffset(months=3)
+
+            with tab_3m:
+                _draw_vix(vix_plot_df[vix_plot_df['date'] >= cutoff_3m], '%m/%d', mdates.WeekdayLocator(interval=2))
+            with tab_1y:
+                _draw_vix(vix_plot_df[vix_plot_df['date'] >= cutoff_1y], '%Y/%m', mdates.MonthLocator(interval=1))
+            with tab_3y:
+                _draw_vix(vix_plot_df[vix_plot_df['date'] >= cutoff_3y], '%Y/%m', mdates.MonthLocator(interval=3))
+            with tab_all:
+                _draw_vix(vix_plot_df, '%Y/%m', mdates.YearLocator())
+                if not vix_plot_df.empty:
+                    first_date = vix_plot_df['date'].iloc[0].strftime('%Y-%m-%d')
+                    last_date  = vix_plot_df['date'].iloc[-1].strftime('%Y-%m-%d')
+                    st.caption(f"📅 取得期間: {first_date} 〜 {last_date}（計{len(vix_plot_df)}日分）")
+    else:
+        st.error("⚠️ VIXデータを取得できませんでした")
+
+    st.divider()
+
+
+def _block_predictions():
+    """日本株・米国株の予測と、答え合わせ・決算後レビューのタブ。"""
+    tab_jp_pred, tab_us_pred, tab_dd_pred, tab_report, tab_fc, tab_er = st.tabs(
+        ["🇯🇵 日本株（日経平均）", "🇺🇸 米国株（S&P500/NASDAQ/ダウ）", "⚠️ 下落リスク（20日）", "📚 検証レポート",
+         "🏁 予測の答え合わせ", "📅 決算後レビュー"])
+    with tab_jp_pred:
+        _safe_section(render_nikkei_prediction)
+    with tab_us_pred:
+        _safe_section(render_us_prediction)
+    with tab_dd_pred:
+        _safe_section(render_drawdown_risk_model)
+    with tab_report:
+        _safe_section(render_model_validation_report)
+    with tab_fc:
+        _safe_section(render_ai_forecast_scoreboard)
+        st.divider()
+        _safe_section(render_prediction_scorecard)
+    with tab_er:
+        _safe_section(render_earnings_review)
+    st.divider()
+
+
+def _block_tdnet():
+    """TDnet（決算・適時開示）の自動解析。"""
+    # TDnet自動解析
+    st.header("📄 TDnet自動解析（決算・適時開示）")
+
+    if not PDFPLUMBER_AVAILABLE:
+        st.warning("⚠️ pdfplumberがインストールされていません。")
+    if not GENAI_AVAILABLE or not GEMINI_API_KEY:
+        if not GROQ_API_KEY:
+            st.warning("⚠️ GEMINI_API_KEY も GROQ_API_KEY も設定されていません。")
+        else:
+            st.info("ℹ️ Gemini APIキー未設定のためGroqを使用します")
+
+    tdnet_enabled = PDFPLUMBER_AVAILABLE and ((GENAI_AVAILABLE and GEMINI_API_KEY) or GROQ_API_KEY)
+
+    with st.expander("⚙️ TDnet設定", expanded=False):
+        col1, col2, col3 = st.columns(3)
+        with col1:
+            today_jst = datetime.now(JST).date()
+            tdnet_date = st.date_input("対象日", value=today_jst, key="tdnet_date")
+        with col2:
+            tdnet_keyword = st.text_input("フィルタ", value="", placeholder="銘柄コード/会社名", key="tdnet_keyword")
+        with col3:
+            tdnet_max_items = st.slider("表示件数", 5, 50, 20, key="tdnet_max")
+
+    KESSAN_KEYWORDS = [
+        "決算", "業績", "配当", "増益", "減益", "黒字", "赤字",
+        "上方修正", "下方修正", "業績修正", "予想修正", "経常利益",
+        "営業利益", "純利益", "売上", "収益", "financial results",
+        "earnings", "dividend", "forecast", "通期", "四半期",
+        "第1四半期", "第2四半期", "第3四半期", "中間", "年度",
+    ]
+
+    def is_kessan(item: dict) -> bool:
+        text = ((item.get("title") or "") + " " + (item.get("around") or "")).lower()
+        return any(kw.lower() in text for kw in KESSAN_KEYWORDS)
+
+    if tdnet_enabled:
+        yyyymmdd = tdnet_date.strftime("%Y%m%d")
+        try:
+            with st.spinner(f"TDnet一覧を取得中...（{yyyymmdd}）"):
+                tdnet_items = fetch_tdnet_items_for_date(yyyymmdd)
+
+            total_before = len(tdnet_items)
+            tdnet_items = [it for it in tdnet_items if is_kessan(it)]
+            st.caption(f"🔍 決算フィルタ適用: 全{total_before}件 → 決算関連 {len(tdnet_items)}件")
+
+            if tdnet_keyword.strip():
+                kw = tdnet_keyword.strip().lower()
+                tdnet_items = [
+                    it for it in tdnet_items
+                    if (kw in (it.get("title") or "").lower())
+                    or (kw in (it.get("pdf_url") or "").lower())
+                    or (kw in (it.get("around") or "").lower())
+                    or (kw == (it.get("code") or "").lower())
+                ]
+                st.caption(f"🔎 キーワード「{tdnet_keyword}」: {len(tdnet_items)}件")
+
+            tdnet_items = tdnet_items[:tdnet_max_items]
+            st.caption(f"📊 表示: {len(tdnet_items)}件の決算開示資料")
+
+            if "tdnet_summaries" not in st.session_state:
+                st.session_state.tdnet_summaries = {}
+
+            col_batch1, col_batch2 = st.columns([3, 1])
+            with col_batch1:
+                batch_n = st.number_input("まとめて解析する件数", min_value=1,
+                                          max_value=max(1, len(tdnet_items)),
+                                          value=min(5, len(tdnet_items)), key="batch_n")
+            with col_batch2:
+                run_batch = st.button("🚀 まとめて解析", type="primary", disabled=(len(tdnet_items) == 0))
+
+            if run_batch:
+                try:
+                    target_batch = tdnet_items[:int(batch_n)]
+                    progress = st.progress(0)
+                    for i, it in enumerate(target_batch, start=1):
+                        pdf_url = it["pdf_url"]
+                        title = it["title"]
+                        with st.spinner(f"[{i}/{len(target_batch)}] 解析中: {title[:30]}..."):
+                            try:
+                                pdf_bytes = download_pdf_bytes(pdf_url)
+                                pdf_text = extract_text_from_pdf(pdf_bytes)
+                                if not pdf_text:
+                                    summary = "（PDFからテキストを抽出できませんでした）"
+                                    used_api = ""
+                                else:
+                                    summary, used_api = gemini_summarize_tdnet(pdf_text, title)
+                                st.session_state.tdnet_summaries[pdf_url] = (summary, used_api)
+                            except Exception as e:
+                                st.session_state.tdnet_summaries[pdf_url] = (f"（エラー: {str(e)[:100]}）", "")
+                        progress.progress(i / len(target_batch))
+                        time.sleep(0.1)
+                    st.success("✅ まとめて解析が完了しました")
+                except Exception as e:
+                    st.error(f"❌ バッチ解析エラー: {e}")
+
+            st.divider()
+
+            for idx, it in enumerate(tdnet_items, start=1):
+                title = it["title"]
+                pdf_url = it["pdf_url"]
+                code = it.get("code") or "----"
+                time_str = it.get("time") or "--:--"
+
+                with st.container(border=True):
+                    col1, col2, col3, col4 = st.columns([0.5, 5, 1, 1])
+                    col1.markdown(f"**{idx}**")
+                    col2.markdown(f"**{sanitize_html(title)}**  \n`{code}` {time_str}")
+                    with col3:
+                        st.markdown(
+                            f'<a href="{sanitize_html(pdf_url)}" target="_blank" '
+                            f'style="display:inline-block;padding:0.25rem 0.75rem;'
+                            f'background-color:#f0f2f6;border-radius:0.25rem;'
+                            f'text-decoration:none;color:#262730;font-size:0.875rem;">📄 PDF</a>',
+                            unsafe_allow_html=True
+                        )
+                    run_one = col4.button("🔍", key=f"tdnet_{idx}")
+
+                    if pdf_url in st.session_state.tdnet_summaries:
+                        stored = st.session_state.tdnet_summaries[pdf_url]
+                        summary_text, used_api_tdnet = stored if isinstance(stored, tuple) else (stored, "")
+                        st.markdown("**✅ 解析結果:**")
+                        st.write(summary_text)
+                        if used_api_tdnet:
+                            st.caption(f"🤖 使用AI: {used_api_tdnet}")
+
+                    if run_one:
+                        try:
+                            with st.spinner("解析中..."):
+                                pdf_bytes = download_pdf_bytes(pdf_url)
+                                pdf_text = extract_text_from_pdf(pdf_bytes)
+                                if not pdf_text:
+                                    summary = "（PDFからテキストを抽出できませんでした）"
+                                    used_api_tdnet = ""
+                                else:
+                                    summary, used_api_tdnet = gemini_summarize_tdnet(pdf_text, title)
+                                st.session_state.tdnet_summaries[pdf_url] = (summary, used_api_tdnet)
+                                st.success("✅ 解析完了")
+                                st.write(summary)
+                                if used_api_tdnet:
+                                    st.caption(f"🤖 使用AI: {used_api_tdnet}")
+                        except Exception as e:
+                            st.error(f"❌ 解析エラー: {e}")
+
+        except Exception as e:
+            st.error(f"❌ TDnet一覧の取得に失敗: {e}")
+
+
+PAGE_TABS = (
+    ("home",  "🏠 概要",             "🏠 Overview"),
+    ("ai",    "🤖 AI・半導体",        "🤖 AI & Semis"),
+    ("pred",  "🔮 予測・ランキング",  "🔮 Forecasts"),
+    ("fear",  "😱 恐怖指数の詳細",    "😱 Fear gauges"),
+    ("tools", "🔬 分析ツール",        "🔬 Tools"),
+    ("news",  "📰 市場・ニュース",    "📰 Markets & News"),
+)
+
+
+def _select_page() -> str:
+    """表示するページを選ぶ（?tab=xxx と同期）。選んだページの中身だけを計算するので、表示が速い。"""
+    keys = [k for k, _, _ in PAGE_TABS]
+    labels = {k: t(ja, en) for k, ja, en in PAGE_TABS}
+    cur = st.query_params.get("tab", "home")
+    cur = cur if cur in keys else "home"
+    if st.session_state.get("_page_tab") not in keys:
+        st.session_state["_page_tab"] = cur
+    picked = st.segmented_control(t("表示するページ", "Page"), keys, format_func=lambda k: labels[k],
+                                  key="_page_tab", label_visibility="collapsed")
+    page = picked or cur          # 選択中のボタンをもう一度押すと None になるので、直前のページを保つ
+    if st.query_params.get("tab") != page:
+        st.query_params["tab"] = page
+    return page
+
+
+def _page_home():
+    """🏠 概要: 市場サマリー、Fear & Greed、警戒サイン、背景、経済カレンダー、マクロ、弱気相場判定。"""
+    ex = ThreadPoolExecutor(max_workers=6)
+    f_reactions = ex.submit(_fetch_event_market_reactions)
+    f_fmp = ex.submit(_fetch_eco_actuals_fmp)
+    f_bls = ex.submit(_fetch_eco_actuals_bls)
+    f_fred = ex.submit(_fetch_eco_actuals_fred)
+    f_macro = ex.submit(fetch_macro_indicators)
+    f_bear = ex.submit(compute_bear_market_risk)
+    _safe_section(render_market_summary)
+    _safe_section(render_warning_signs)
+    _safe_section(_block_fear_greed)
+    _safe_section(render_optical_brief)
+
+    def _calendar():
+        render_economic_events_section(preloaded={"reactions": f_reactions.result(), "fmp": f_fmp.result(),
+                                                  "bls": f_bls.result(), "fred": f_fred.result()})
+
+    _safe_section(_calendar)
+    _safe_section(lambda: render_macro_indicators(macro=f_macro.result()))
+    _safe_section(lambda: render_bear_market_checker(data=f_bear.result()))
+    ex.shutdown(wait=False)
+    _safe_section(_block_trading_link)
+
+
+def _page_ai():
+    """🤖 AI・半導体: 買収スプレッド、資金繰り、電力、光通信、急落と反転、テーマ。"""
+    for fn in (render_lite_merger_card, render_ai_capital_card, render_power_map, render_optical_vs_semi, render_optical_basket,
+               render_selloff_breadth, render_reversal_checklist, render_pressure_card, render_memory_card, render_theme_narrative,
+               render_earnings_index_forecast, render_ai_infra_moneyflow):
+        _safe_section(fn)
+        st.divider()
+
+
+def _page_pred():
+    """🔮 予測・ランキング。"""
+    today = datetime.now(JST).strftime("%Y-%m-%d")
+    _safe_section(_block_predictions)
+
+    def _momentum():
+        with ThreadPoolExecutor(max_workers=4) as ex:
+            f_nk = ex.submit(_fetch_momentum_ranking, "nk225")
+            f_ndx = ex.submit(_fetch_momentum_ranking, "nasdaq")
+            f_sp = ex.submit(_fetch_momentum_ranking, "sp500")
+            f_mtum = ex.submit(_fetch_factor_monthly_returns, "MTUM", today, 15)
+        render_momentum_ranking(df_nk=f_nk.result(), df_ndx=f_ndx.result(), df_sp=f_sp.result(), mtum_monthly=f_mtum.result())
+
+    for fn in (_momentum, render_rising_screener, render_sector_flow, render_derivatives_market, render_marks_backtest, render_leadlag_section):
+        _safe_section(fn)
+        st.divider()
+
+
+def _page_fear():
+    """😱 恐怖指数の詳細。"""
+    _safe_section(_block_sentiment_detail)
+    _safe_section(_block_vi_vix)
+
+
+def _page_tools():
+    """🔬 分析ツール。"""
+    for fn in (render_stock_screener, render_ticker_chart_compare, render_advanced_analytics, render_quant_lab,
+               render_market_research_ai, render_congress_tracker):
+        _safe_section(fn)
+        st.divider()
+
+
+def _page_news(translate_mode: bool, cols: int):
+    """📰 市場データとニュース。"""
+    _safe_section(render_jp_night_card)
+    st.divider()
+    for title, items in MARKETS.items():
+        st.subheader(f"📈 {title}")
+        _safe_section(render_market_row, items, cols=cols)
+        st.divider()
+    _safe_section(render_market_news_board, translate_mode=translate_mode)
+    st.divider()
+    st.header("📰 経済ニュース・調査報道")
+    st.caption("東洋経済・文春オンライン・Bloomberg・Reuters等。タブで媒体を切り替えてください。")
+    _safe_section(render_rss_news, translate_mode=translate_mode)
+    _safe_section(_block_tdnet)
+
+
 def main():
     now_jst = datetime.now(JST)
     _disable_browser_translate()
@@ -44898,844 +45843,20 @@ SENDGRID_FROM_EMAIL = "you@example.com"  # SendGridでSingle Sender Verification
         _render_provider_test("Ollama", OLLAMA_URL, summarize_with_ollama)
         _safe_section(render_ai_usage_panel)
         _safe_section(render_server_metrics_panel)
-    # ===================================================
-    # ★ Today's Market Snapshot（全体概要 — 最初に表示）
-    # ===================================================
-    _safe_section(render_market_summary)
-    # 分かりやすいセンチメント指標（Fear & Greed・AI Sentiment Index）は、市場サマリーの直下に置く
-    # ===================================================
-    # ★ Fear & Greed Index（米国・日本）
-    # ===================================================
-    st.markdown('<a id="fear-greed"></a>', unsafe_allow_html=True)
-    st.header("😱 Fear & Greed Index")
-    tab_us, tab_jp = st.tabs([
-        t("🇺🇸 米国版", "🇺🇸 US"),
-        t("🇯🇵 日本版", "🇯🇵 Japan"),
-    ])
-
-    with tab_us:
-        st.subheader(t("米国市場の投資家心理（CNN Fear & Greed Index）",
-                       "US Market Sentiment (CNN Fear & Greed Index)"))
-        with st.spinner(t("Fear & Greed Indexを取得中...", "Loading Fear & Greed Index...")):
-            fg_data = fetch_fear_greed_index()
-
-        if fg_data:
-            score = fg_data["score"]
-            rating = fg_data["rating"]
-            prev_close = fg_data.get("previous_close")
-            hist_df = fg_data.get("historical")
-            score_change = (score - prev_close) if prev_close is not None else None
-            label, color = get_fear_greed_label(score)
-
-            col1, col2, col3 = st.columns([2, 1, 1])
-            with col1:
-                png_bytes = make_fear_greed_gauge(score)
-                if isinstance(png_bytes, bytes):
-                    st.image(png_bytes)
-                else:
-                    st.pyplot(png_bytes, clear_figure=True)
-            with col2:
-                st.metric(t("現在スコア", "Current Score"), f"{score:.0f}/100",
-                          delta=f"{score_change:+.1f}" if score_change else None,
-                          delta_color="inverse")
-                st.markdown(f"**{t('状態', 'Status')}:** <span style='color:{color};font-weight:bold'>{label}</span>", unsafe_allow_html=True)
-                st.caption(f"{t('レーティング', 'Rating')}: {rating}")
-            with col3:
-                st.markdown(f"**📊 {t('指標の見方', 'Scale')}**")
-                st.caption("0-25: Extreme Fear")
-                st.caption("25-45: Fear")
-                st.caption("45-55: Neutral")
-                st.caption("55-75: Greed")
-                st.caption("75-100: Extreme Greed")
-
-            if hist_df is not None and not hist_df.empty:
-                with st.expander(t("📈 履歴トレンド", "📈 Historical Trend"), expanded=True):
-                    draw_trend_chart(
-                        hist_df,
-                        title=t("米国 Fear & Greed Index 推移", "US Fear & Greed Index History"),
-                        ylabel="Fear & Greed Score",
-                        y_min=0, y_max=100,
-                        add_fg_bands=True,
-                        color=LINE_NEUTRAL,
-                    )
-                    st.markdown(DASHBOARD_LINKS_HTML, unsafe_allow_html=True)
-        else:
-            st.error(t("⚠️ Fear & Greed Indexを取得できませんでした",
-                       "⚠️ Failed to load Fear & Greed Index"))
-
-        st.divider()
-        st.caption(t("🤖 CNN Fear & Greed Indexとは別手法で、市場全体を総合評価した参考スコアです。",
-                     "🤖 An independent composite score evaluating overall market sentiment."))
-
-        # ── AI Sentiment Index を先に描画（重いNAAIMを待たない） ──
-        _safe_section(render_composite_sentiment)
-        st.divider()
-
-    with tab_jp:
-        st.subheader("日本市場の投資家心理（複合指標ベース）")
-        st.caption("日経平均のボラティリティ、モメンタム、移動平均からスコアを算出")
-        with st.spinner("日本市場データを取得中..."):
-            jp_fg_data = fetch_japan_fear_greed_index()
-
-        if jp_fg_data:
-            score = jp_fg_data["score"]
-            prev_close = jp_fg_data.get("previous_close")
-            hist_df = jp_fg_data.get("historical")
-            volatility = jp_fg_data.get("volatility")
-            momentum = jp_fg_data.get("momentum")
-            ma_diff = jp_fg_data.get("ma_diff")
-            score_change = (score - prev_close) if prev_close is not None else None
-            label, color = get_fear_greed_label(score)
-
-            col1, col2, col3 = st.columns([2, 1, 1])
-            with col1:
-                png_bytes = make_fear_greed_gauge(score)
-                if isinstance(png_bytes, bytes):
-                    st.image(png_bytes)
-                else:
-                    st.pyplot(png_bytes, clear_figure=True)
-            with col2:
-                st.metric("現在スコア", f"{score:.0f}/100",
-                          delta=f"{score_change:+.1f}" if score_change else None,
-                          delta_color="inverse")
-                st.markdown(f"**状態:** <span style='color:{color};font-weight:bold'>{label}</span>", unsafe_allow_html=True)
-            with col3:
-                st.markdown("**📊 構成指標**")
-                st.caption(f"ボラティリティ: {volatility:.2f}%")
-                st.caption(f"モメンタム(30日): {momentum:+.2f}%")
-                st.caption(f"MA50乖離率: {ma_diff:+.2f}%")
-
-            with st.expander("ℹ️ 指標の算出方法", expanded=False):
-                st.markdown("""
-**日本版Fear & Greedスコアの計算方法:**
-1. **ボラティリティ（40%）**: 過去30日の日次変動率の標準偏差
-2. **モメンタム（40%）**: 過去30日間のリターン
-3. **移動平均乖離率（20%）**: 50日移動平均との差
-                """)
-
-            # ★ 日本版も4期間タブで表示
-            if hist_df is not None and not hist_df.empty:
-                with st.expander("📈 履歴トレンド", expanded=True):
-                    draw_trend_chart(
-                        hist_df,
-                        title="日本版 Fear & Greed Index 推移",
-                        ylabel="Fear & Greed Score",
-                        y_min=0, y_max=100,
-                        add_fg_bands=True,
-                        color="#e91e63",  # ピンク系で米国版と区別
-                    )
-        else:
-            st.error("⚠️ 日本市場データを取得できませんでした")
-
-    st.divider()
-
-
-    # ★ 光通信・AIインフラ株 今日の背景（大きく動いた日だけAIが要約）
-    _safe_section(render_optical_brief)
-    # LITE買収スプレッド（MarvellによるLumentum買収。LITEの値段が、MRVL×4.5に連動する）
-    _safe_section(render_lite_merger_card)
-    _safe_section(render_ai_capital_card)
-    _safe_section(render_power_map)
-    # 日本株の夜間価格（ADR・日経先物）
-    _safe_section(render_jp_night_card)
-    # ===================================================
-    # ★ 米国経済イベントカレンダー（バックグラウンド並列取得）
-    # カレンダーデータを4スレッドで並列フェッチしながら
-    # 後続セクションを先にレンダリングして表示速度を改善する
-    # ===================================================
-    # max_workers: 経済カレンダー4 + マクロ指標1 + 弱気相場判定1 + モメンタム4 = 計10タスクを
-    # 同時に投入できるだけの余裕を持たせる（I/Oバウンドなスレッドなのでコスト自体は小さい）
-    _cal_executor = ThreadPoolExecutor(max_workers=10)
-    _f_reactions  = _cal_executor.submit(_fetch_event_market_reactions)
-    _f_fmp        = _cal_executor.submit(_fetch_eco_actuals_fmp)
-    _f_bls        = _cal_executor.submit(_fetch_eco_actuals_bls)
-    _f_fred       = _cal_executor.submit(_fetch_eco_actuals_fred)
-    # プレースホルダーを配置（後で埋める）
-    _calendar_placeholder = st.empty()
-
-    # ===================================================
-    # ★ マクロ経済指標（CAPE / LEI / PCE）
-    # マクロ指標のfetch_macro_indicators()自体は既に内部で並列化済みだが、
-    # それでも数秒かかるため、経済カレンダーと同様にバックグラウンドで走らせて
-    # 後続セクションのレンダリングをブロックしないようにする
-    # ===================================================
-    _f_macro = _cal_executor.submit(fetch_macro_indicators)
-    _macro_placeholder = st.empty()
-
-    # ===================================================
-    # ★ 弱気相場リスク判定（バックグラウンド並列取得）
-    # ===================================================
-    _f_bear = _cal_executor.submit(compute_bear_market_risk)
-    _bear_placeholder = st.empty()
-
-    # ===================================================
-    # ★ モメンタムランキング（日経225 / ナスダック・バックグラウンド並列取得）
-    # ===================================================
-    _today_factor = datetime.now(JST).strftime("%Y-%m-%d")
-    _f_mom_nk     = _cal_executor.submit(_fetch_momentum_ranking, "nk225")
-    _f_mom_ndx    = _cal_executor.submit(_fetch_momentum_ranking, "nasdaq")
-    _f_mom_sp     = _cal_executor.submit(_fetch_momentum_ranking, "sp500")
-    _f_mom_mtum   = _cal_executor.submit(_fetch_factor_monthly_returns, "MTUM", _today_factor, 15)
-    _momentum_placeholder = st.empty()
-    st.divider()
-
-    # ===================================================
-    # ★ Claude 個別株トレーディングプロジェクト（専用ページ）
-    # ===================================================
-    st.markdown('<a id="claude-trading"></a>', unsafe_allow_html=True)
-    st.markdown(
-        '<div style="background:#0f172a;border:1px solid #334155;border-radius:12px;'
-        'padding:18px 22px;margin:8px 0 16px;">'
-        '<div style="font-size:17px;font-weight:700;color:#e2e8f0;margin-bottom:6px;">'
-        '💹 Claude 個別株トレーディングプロジェクト</div>'
-        '<div style="font-size:13px;color:#94a3b8;margin-bottom:14px;">'
-        'AI分析シグナル・取引記録・損益管理・ポートフォリオ追跡を専用ページで提供しています。'
-        'メインダッシュボードとは分離しているため、高速に開きます。'
-        '</div>'
-        '<a href="/?page=trading" style="display:inline-flex;align-items:center;gap:8px;'
-        'background:linear-gradient(135deg,#1e40af,#2563eb);color:#fff !important;'
-        'padding:10px 22px;border-radius:8px;text-decoration:none !important;'
-        'font-size:14px;font-weight:700;box-shadow:0 3px 12px rgba(37,99,235,0.4);">'
-        '💹 売買プロジェクトを開く →'
-        '</a>'
-        '</div>',
-        unsafe_allow_html=True,
-    )
-    st.divider()
-
-    # ===================================================
-    # ★ 光通信・AIインフラ vs 半導体 パフォーマンス比較
-    # ===================================================
-    _safe_section(render_optical_vs_semi)
-    st.divider()
-
-    # 光通信・AIインフラバスケット（上の比較と同じテーマなので隣に置く）
-    _safe_section(render_optical_basket)
-    st.divider()
-
-    # 急落の広がり確認（光通信などの下落がどこまで波及しているか）
-    _safe_section(render_selloff_breadth)
-    st.divider()
-
-    # 反転チェックリスト（下落局面の反転サインの自動判定）
-    _safe_section(render_reversal_checklist)
-    st.divider()
-
-    # 売り・買いの圧力（日足からの推定）
-    _safe_section(render_pressure_card)
-    st.divider()
-
-    # メモリ株の見方（市況サイクル）
-    _safe_section(render_memory_card)
-    st.divider()
-
-    # ===================================================
-    # ★ テーマ動向解説（AIミックス・光銘柄ミックス）
-    # ===================================================
-    _safe_section(render_theme_narrative)
-    # ===================================================
-    # ★ 決算ベース指数予測（SOX・光通信バスケット）
-    # ===================================================
-    _safe_section(render_earnings_index_forecast)
-    st.divider()
-
-    # ===================================================
-    # ★ 上昇銘柄スクリーナー（日米・S&P500 / S&P600 / 日経225）
-    # ===================================================
-    _safe_section(render_rising_screener)
-    st.divider()
-
-    # ===================================================
-    # ★ 先物・オプション市場の分析
-    # ===================================================
-    _safe_section(render_derivatives_market)
-    st.divider()
-
-    # ===================================================
-    # ★ セクター別の資金の流れ
-    # ===================================================
-    _safe_section(render_sector_flow)
-    st.divider()
-
-    # ===================================================
-    # ★ マークス型ルールの過去検証
-    # ===================================================
-    _safe_section(render_marks_backtest)
-    # ===================================================
-    # ★ センチメントの詳細（AI合意度・4指標相関・構成7指標）— 上の Fear & Greed / AI Sentiment Index の詳しい内訳
-    # ===================================================
-    st.header("🔬 センチメントの詳細（AI合意度・指標の相関・構成7指標）")
-    # ── AIマルチモデル合意度 ──────────────────────────────
-    _safe_section(render_ai_consensus)
-    st.divider()
-
-    # ── 4指標相関分析 + AIコメント ────────────────────────
-    _safe_section(render_4indicator_correlation)
-    st.divider()
-
-    # ─── 7指標詳細 ─────────────────────────────
-    st.divider()
-    st.markdown("#### 🔬 構成7指標の詳細")
-    st.caption("CNNと同じ7指標をYahoo Financeデータから独自算出しています。")
-
-    # 最初から開いた状態で表示
-    if "show_fg_components" not in st.session_state:
-        st.session_state["show_fg_components"] = True
-    if False:  # ボタンは使用しない
-        pass
+    # ── 選んだページだけを描画する ─────────────────────────────
+    page = _select_page()
+    if page == "ai":
+        _page_ai()
+    elif page == "pred":
+        _page_pred()
+    elif page == "fear":
+        _page_fear()
+    elif page == "tools":
+        _page_tools()
+    elif page == "news":
+        _page_news(translate_mode, responsive_cols)
     else:
-        with st.spinner("7指標を計算中（初回30秒ほどかかります）..."):
-            comps = fetch_fg_components()
-        # 指標定義
-        COMP_META = [
-        {
-            "key":   "momentum",
-            "title": "① Market Momentum",
-            "sub":   "S&P 500 vs 125-Day Moving Average",
-            "icon":  "📈",
-            "color": "#1565c0",
-            "desc":  (
-                "S&P500の現値が過去125営業日の移動平均より**上**にあれば強気モメンタム（Greed）、"
-                "**下**にあれば投資家が慎重になっているサイン（Fear）。"
-                "CNNはこの移動平均乖離を主要シグナルとして使用。"
-            ),
-            "metric_fn": lambda c: (
-                f"S&P500: {c['sp500']:,.0f}",
-                f"MA125: {c['ma125']:,.0f}",
-                f"乖離: {c['pct_diff']:+.2f}%",
-            ),
-        },
-        {
-            "key":   "strength",
-            "title": "② Stock Price Strength",
-            "sub":   "Net New 52-Week Highs and Lows on the NYSE",
-            "icon":  "💪",
-            "color": "#2e7d32",
-            "desc":  (
-                "NYSE銘柄の52週高値更新数と52週安値更新数の差。"
-                "高値更新>安値更新が多いほど強気（Greed）。"
-                "一部の大型株だけでなく市場全体の方向性を確認する指標。"
-            ),
-            "metric_fn": lambda c: (
-                f"高値圏ETF: {c['new_highs']}銘柄",
-                f"安値圏ETF: {c['new_lows']}銘柄",
-                f"净差: {c['net']:+d}",
-            ),
-        },
-        {
-            "key":   "breadth",
-            "title": "③ Stock Price Breadth",
-            "sub":   "McClellan Volume Summation Index",
-            "icon":  "📊",
-            "color": "#6a1b9a",
-            "desc":  (
-                "NYSE上昇銘柄出来高と下落銘柄出来高の差から算出するMcClellan Volume Summation Index。"
-                "正（プラス）なら市場全体が強く（Greed）、負（マイナス）なら弱い（Fear）。"
-            ),
-            "metric_fn": lambda c: (
-                f"MSI: {c['msi']:+.1f}",
-                "正=市場強", "負=市場弱",
-            ),
-        },
-        {
-            "key":   "put_call",
-            "title": "④ Put and Call Options",
-            "sub":   "CBOE Put/Call Ratio",
-            "icon":  "📋",
-            "color": "#e65100",
-            "desc":  (
-                "プット（売る権利）とコール（買う権利）の比率。"
-                "P/C比が上昇している＝投資家が守りに入っている＝Fear。"
-                "**P/C > 1.0** は弱気（Bearish）シグナル。"
-            ),
-            "metric_fn": lambda c: (
-                f"Ratio: {c['ratio']:.3f}",
-                f"Source: {c.get('source','CBOE')}",
-                "High=Fear / Low=Greed",
-            ),
-        },
-        {
-            "key":   "volatility",
-            "title": "⑤ Market Volatility",
-            "sub":   "CBOE Volatility Index (VIX)",
-            "icon":  "😰",
-            "color": "#b71c1c",
-            "desc":  (
-                "VIXは今後30日間のS&P500オプションの予想変動率。"
-                "上昇相場ではVIXが低下し、急落時に急騰する。"
-                "**VIX > 25** はFear警戒ゾーン。長期平均との比較も重要。"
-            ),
-            "metric_fn": lambda c: (
-                f"VIX: {c['vix']:.2f}",
-                f"MA50: {c['ma50']:.2f}",
-                "25超=Fear圏",
-            ),
-        },
-        {
-            "key":   "safe_haven",
-            "title": "⑥ Safe Haven Demand",
-            "sub":   "Treasury Bond vs Stock Returns (20 days)",
-            "icon":  "🏦",
-            "color": "#004d40",
-            "desc":  (
-                "過去20営業日の米国債(TLT)と株式(SPY)のリターン差。"
-                "投資家が怖がっているとき、安全資産の国債を買い株を売るため"
-                "TLTがSPYをアウトパフォームする＝**Safe Haven Demand増加＝Fear**。"
-            ),
-            "metric_fn": lambda c: (
-                f"TLT 20日: {c['tlt_ret20']:+.2f}%",
-                f"SPY 20日: {c['spy_ret20']:+.2f}%",
-                f"差: {c['spread']:+.2f}%pt",
-            ),
-        },
-        {
-            "key":   "junk_bond",
-            "title": "⑦ Junk Bond Demand",
-            "sub":   "High Yield (HYG) vs Investment Grade (LQD)",
-            "icon":  "💰",
-            "color": "#37474f",
-            "desc":  (
-                "ジャンク債（高利回り）は高リスク。投資家がリスクを取りたいとき"
-                "ジャンク債を買うため利回りが低下しIGとのスプレッドが縮まる＝**Greed**。"
-                "スプレッド拡大は慎重ムード＝Fear。HYG/LQD比率で追跡。"
-            ),
-            "metric_fn": lambda c: (
-                f"HYG/LQD: {c['ratio']:.3f}",
-                f"MA20比: {c['spread']:+.2f}%",
-                "上昇=Greed",
-            ),
-        },
-    ]
-
-        # 2列グリッドで表示
-        # 最後の1件（例: Junk Bond）も横幅が広がりすぎないよう、常に2列を確保する
-        for i in range(0, len(COMP_META), 2):
-            row_metas = COMP_META[i:i+2]
-            cols = st.columns(2)
-            for col, meta in zip(cols, row_metas):
-                with col:
-                    comp = comps.get(meta["key"], {})
-                    comp_score = comp.get("score")
-                    comp_label = comp.get("label", "N/A")
-                    comp_color = meta["color"]
-
-                    if comp_score is not None:
-                        fg_label, fg_color = get_fear_greed_label(comp_score)
-                        score_text = f"{comp_score:.0f}/100"
-                    else:
-                        fg_label, fg_color = "N/A", "#999"
-                        score_text = "N/A"
-
-                    # カードHTML
-                    st.markdown(
-                        f'<div style="border:1px solid #ddd;border-radius:10px;'
-                        f'padding:12px 14px;margin-bottom:4px;'
-                        f'border-left:4px solid {comp_color};">'
-                        f'<div style="font-size:15px;font-weight:700;color:{comp_color};">'
-                        f'{meta["icon"]} {meta["title"]}</div>'
-                        f'<div style="font-size:11px;color:#888;margin-bottom:6px;">'
-                        f'{meta["sub"]}</div>'
-                        f'<div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">'
-                        f'<span style="font-size:22px;font-weight:900;color:{fg_color};">'
-                        f'{score_text}</span>'
-                        f'<span style="font-size:13px;color:{fg_color};font-weight:700;">'
-                        f'{fg_label}</span>'
-                        f'</div>'
-                        f'<div style="font-size:11px;color:#555;margin-bottom:8px;">'
-                        f'{comp_label}</div>'
-                        f'</div>',
-                        unsafe_allow_html=True
-                    )
-
-                    # サブメトリクス
-                    if comp and meta.get("metric_fn"):
-                        try:
-                            m1, m2, m3 = meta["metric_fn"](comp)
-                            mc1, mc2, mc3 = st.columns(3)
-                            mc1.caption(m1)
-                            mc2.caption(m2)
-                            mc3.caption(m3)
-                        except Exception:
-                            pass
-
-                    # 説明（折りたたみ）
-                    with st.expander("📖 指標説明", expanded=False):
-                        st.markdown(meta["desc"])
-
-                    # ミニチャート
-                    if comp.get("hist_df") is not None and not comp["hist_df"].empty:
-                        _draw_component_chart(comp, meta["key"], comp_color)
-
-        # 末尾ソースリンク
-        st.caption("📌 スコアはYahoo Financeデータから独自計算。CNN公式値と若干差異があります。")
-        st.markdown(DASHBOARD_LINKS_HTML, unsafe_allow_html=True)
-
-    st.divider()
-
-    # ===================================================
-    # ★ 日経VI（日本版恐怖指数）セクション
-    # ===================================================
-    st.header("🌊 日経VI（ボラティリティ指数）")
-    st.caption("日本版恐怖指数。高いほど市場の不安・変動が大きい。^JNIVが取得できない場合は日経平均の実現ボラティリティで代替表示。")
-
-    with st.spinner("日経VIデータを取得中..."):
-        nk_vi_df = fetch_nikkei_vi_history(years=4)
-
-    if not nk_vi_df.empty:
-        source_label = nk_vi_df.attrs.get("source", "")
-        current_vi = float(nk_vi_df["score"].iloc[-1])
-        prev_vi = float(nk_vi_df["score"].iloc[-2]) if len(nk_vi_df) >= 2 else None
-        vi_change = (current_vi - prev_vi) if prev_vi is not None else None
-
-        col_vi1, col_vi2, col_vi3 = st.columns([1, 1, 2])
-        with col_vi1:
-            st.metric(
-                "日経VI 現在値",
-                f"{current_vi:.2f}",
-                delta=f"{vi_change:+.2f}" if vi_change is not None else None,
-                delta_color="inverse",  # 上昇=危険=赤
-            )
-        with col_vi2:
-            vi_level = "🔴 高（恐怖）" if current_vi > 30 else ("🟡 中（注意）" if current_vi > 20 else "🟢 低（安定）")
-            st.metric("水準", vi_level)
-        with col_vi3:
-            st.markdown("**📊 日経VIの目安**")
-            st.caption("20以下: 安定・楽観的な市場")
-            st.caption("20〜30: やや不安定・注意")
-            st.caption("30以上: 高ボラ・恐怖状態")
-            st.caption("40以上: 極度の恐怖（リーマン級）")
-        if source_label:
-            st.caption(f"データソース: {source_label}")
-
-        with st.expander("📈 日経VI 履歴トレンド", expanded=True):
-            y_max_vi = max(60.0, float(nk_vi_df["score"].max()) * 1.1)
-            draw_trend_chart(
-                nk_vi_df,
-                title="日経VI 推移",
-                ylabel="日経VI（ボラティリティ）",
-                y_min=0, y_max=y_max_vi,
-                add_fg_bands=False,
-                color="#ff6b35",  # オレンジ系
-            )
-    else:
-        st.error("⚠️ 日経VIデータを取得できませんでした")
-
-    st.divider()
-
-    # ===================================================
-    # ★ VIX（米国恐怖指数）履歴チャートセクション
-    # ===================================================
-    st.header("😰 VIX（米国恐怖指数）履歴")
-    st.caption("S&P500オプションの impliedボラティリティから算出。20以上で警戒、30以上で恐怖状態。")
-
-    with st.spinner("VIXデータを取得中..."):
-        vix_hist_df = fetch_long_history("^VIX", years=4)
-
-    if not vix_hist_df.empty:
-        current_vix = float(vix_hist_df["score"].iloc[-1])
-        prev_vix = float(vix_hist_df["score"].iloc[-2]) if len(vix_hist_df) >= 2 else None
-        vix_change = (current_vix - prev_vix) if prev_vix is not None else None
-
-        col_vix1, col_vix2, col_vix3 = st.columns([1, 1, 2])
-        with col_vix1:
-            st.metric(
-                "VIX 現在値",
-                f"{current_vix:.2f}",
-                delta=f"{vix_change:+.2f}" if vix_change is not None else None,
-                delta_color="inverse",
-            )
-        with col_vix2:
-            vix_level = "🔴 恐怖（30+）" if current_vix >= 30 else ("🟡 警戒（20-30）" if current_vix >= 20 else "🟢 安定（20以下）")
-            st.metric("水準", vix_level)
-        with col_vix3:
-            st.markdown("**📊 VIXの目安**")
-            st.caption("15以下: 非常に安定・楽観")
-            st.caption("15〜20: 通常範囲")
-            st.caption("20〜30: 警戒域")
-            st.caption("30以上: 恐怖状態")
-            st.caption("40以上: 極度の恐怖（危機レベル）")
-
-        with st.expander("📈 VIX 履歴トレンド", expanded=True):
-            # ★ tz-naive正規化
-            vix_plot_df = vix_hist_df.copy()
-            vix_plot_df['date'] = pd.to_datetime(vix_plot_df['date'])
-            if vix_plot_df['date'].dt.tz is not None:
-                vix_plot_df['date'] = vix_plot_df['date'].dt.tz_localize(None)
-            vix_plot_df = vix_plot_df.sort_values('date').reset_index(drop=True)
-
-            tab_3y, tab_1y, tab_3m, tab_all = st.tabs(["3年（デフォルト）", "1年", "3ヶ月", "全期間"])
-
-            def _draw_vix(df_slice: pd.DataFrame, date_fmt: str, locator):
-                if df_slice.empty:
-                    st.info("この期間のデータがありません")
-                    return
-                fig, ax = plt.subplots(figsize=(12, 4))
-                ax.plot(df_slice['date'], df_slice['score'],
-                        linewidth=1.8, color="#9c27b0", marker='o', markersize=1.5)
-                # VIX水準バンド（凡例ラベルは英語でmojibake回避）
-                ax.axhspan(0,  15, alpha=0.08, color='green',  label='Calm(<15)')
-                ax.axhspan(15, 20, alpha=0.08, color='yellow', label='Normal(15-20)')
-                ax.axhspan(20, 30, alpha=0.10, color='orange', label='Caution(20-30)')
-                ax.axhspan(30, 100, alpha=0.10, color='red',   label='Fear(30+)')
-                ax.axhline(20, linewidth=1.0, color='orange', linestyle='--', alpha=0.7)
-                ax.axhline(30, linewidth=1.0, color='red',    linestyle='--', alpha=0.7)
-                # 最新値アノテーション
-                last_val = df_slice['score'].iloc[-1]
-                last_dt = df_slice['date'].iloc[-1]
-                ax.annotate(f"{last_val:.1f}", xy=(last_dt, last_val),
-                            xytext=(8, 0), textcoords="offset points",
-                            fontsize=10, fontweight="bold", color="#9c27b0", va="center")
-                ax.set_ylabel("VIX", fontsize=11, fontfamily="DejaVu Sans")
-                y_max_plot = max(45.0, float(df_slice['score'].max()) * 1.1)
-                ax.set_ylim(0, y_max_plot)
-                ax.legend(loc='upper right', fontsize=8, framealpha=0.7)
-                ax.grid(True, alpha=0.3)
-                ax.xaxis.set_major_formatter(mdates.DateFormatter(date_fmt))
-                ax.xaxis.set_major_locator(locator)
-                plt.xticks(rotation=45)
-                plt.tight_layout()
-                st.pyplot(fig, clear_figure=True)
-                st.caption(
-                    f"データ点数: {len(df_slice)}日 | "
-                    f"平均: {df_slice['score'].mean():.1f} | "
-                    f"最高: {df_slice['score'].max():.1f} | "
-                    f"最低: {df_slice['score'].min():.1f}"
-                )
-
-            cutoff_3y = pd.Timestamp.now() - pd.DateOffset(years=3)
-            cutoff_1y = pd.Timestamp.now() - pd.DateOffset(years=1)
-            cutoff_3m = pd.Timestamp.now() - pd.DateOffset(months=3)
-
-            with tab_3m:
-                _draw_vix(vix_plot_df[vix_plot_df['date'] >= cutoff_3m], '%m/%d', mdates.WeekdayLocator(interval=2))
-            with tab_1y:
-                _draw_vix(vix_plot_df[vix_plot_df['date'] >= cutoff_1y], '%Y/%m', mdates.MonthLocator(interval=1))
-            with tab_3y:
-                _draw_vix(vix_plot_df[vix_plot_df['date'] >= cutoff_3y], '%Y/%m', mdates.MonthLocator(interval=3))
-            with tab_all:
-                _draw_vix(vix_plot_df, '%Y/%m', mdates.YearLocator())
-                if not vix_plot_df.empty:
-                    first_date = vix_plot_df['date'].iloc[0].strftime('%Y-%m-%d')
-                    last_date  = vix_plot_df['date'].iloc[-1].strftime('%Y-%m-%d')
-                    st.caption(f"📅 取得期間: {first_date} 〜 {last_date}（計{len(vix_plot_df)}日分）")
-    else:
-        st.error("⚠️ VIXデータを取得できませんでした")
-
-    st.divider()
-
-    # ===================================================
-    # ★ 方向性予測スコア（日本株・米国株）
-    # ===================================================
-    tab_jp_pred, tab_us_pred, tab_dd_pred, tab_report, tab_fc, tab_er = st.tabs(
-        ["🇯🇵 日本株（日経平均）", "🇺🇸 米国株（S&P500/NASDAQ/ダウ）", "⚠️ 下落リスク（20日）", "📚 検証レポート",
-         "🏁 予測の答え合わせ", "📅 決算後レビュー"])
-    with tab_jp_pred:
-        _safe_section(render_nikkei_prediction)
-    with tab_us_pred:
-        _safe_section(render_us_prediction)
-    with tab_dd_pred:
-        _safe_section(render_drawdown_risk_model)
-    with tab_report:
-        _safe_section(render_model_validation_report)
-    with tab_fc:
-        _safe_section(render_ai_forecast_scoreboard)
-        st.divider()
-        _safe_section(render_prediction_scorecard)
-    with tab_er:
-        _safe_section(render_earnings_review)
-    st.divider()
-
-    # ★ マーケットリサーチAI
-    _safe_section(render_market_research_ai)
-    st.divider()
-
-    # ★ 米議員株トレード監視
-    _safe_section(render_congress_tracker)
-    st.divider()
-
-    # ★ 日米業種リードラグシグナル
-    _safe_section(render_leadlag_section)
-    st.divider()
-
-    # ★ 高度市場解析
-    _safe_section(render_advanced_analytics)
-    st.divider()
-
-    # ★ クオンツ・ラボ（VaR/GARCH・モンテカルロ・ペアトレード・ファクター回帰など）
-    _safe_section(render_quant_lab)
-    st.divider()
-
-    # 市場データ表示
-    for title, items in MARKETS.items():
-        st.subheader(f"📈 {title}")
-        _safe_section(render_market_row, items, cols=responsive_cols)
-        st.divider()
-
-    # Market News Board
-    _safe_section(render_market_news_board, translate_mode=translate_mode)
-    st.divider()
-
-    # AIインフラ投資マネーフロー
-    _safe_section(render_ai_infra_moneyflow)
-    st.divider()
-
-    # 銘柄需給・バリュエーション評価
-    _safe_section(render_stock_screener)
-    st.divider()
-
-    # 銘柄チャート & 年別トレンド比較
-    _safe_section(render_ticker_chart_compare)
-    st.divider()
-
-    # RSSニュース（調査報道・経済メディア）
-    st.header("📰 経済ニュース・調査報道")
-    st.caption("東洋経済・文春オンライン・Bloomberg・Reuters等。タブで媒体を切り替えてください。")
-    _safe_section(render_rss_news, translate_mode=translate_mode)
-    # TDnet自動解析
-    st.header("📄 TDnet自動解析（決算・適時開示）")
-
-    if not PDFPLUMBER_AVAILABLE:
-        st.warning("⚠️ pdfplumberがインストールされていません。")
-    if not GENAI_AVAILABLE or not GEMINI_API_KEY:
-        if not GROQ_API_KEY:
-            st.warning("⚠️ GEMINI_API_KEY も GROQ_API_KEY も設定されていません。")
-        else:
-            st.info("ℹ️ Gemini APIキー未設定のためGroqを使用します")
-
-    tdnet_enabled = PDFPLUMBER_AVAILABLE and ((GENAI_AVAILABLE and GEMINI_API_KEY) or GROQ_API_KEY)
-
-    with st.expander("⚙️ TDnet設定", expanded=False):
-        col1, col2, col3 = st.columns(3)
-        with col1:
-            today_jst = datetime.now(JST).date()
-            tdnet_date = st.date_input("対象日", value=today_jst, key="tdnet_date")
-        with col2:
-            tdnet_keyword = st.text_input("フィルタ", value="", placeholder="銘柄コード/会社名", key="tdnet_keyword")
-        with col3:
-            tdnet_max_items = st.slider("表示件数", 5, 50, 20, key="tdnet_max")
-
-    KESSAN_KEYWORDS = [
-        "決算", "業績", "配当", "増益", "減益", "黒字", "赤字",
-        "上方修正", "下方修正", "業績修正", "予想修正", "経常利益",
-        "営業利益", "純利益", "売上", "収益", "financial results",
-        "earnings", "dividend", "forecast", "通期", "四半期",
-        "第1四半期", "第2四半期", "第3四半期", "中間", "年度",
-    ]
-
-    def is_kessan(item: dict) -> bool:
-        text = ((item.get("title") or "") + " " + (item.get("around") or "")).lower()
-        return any(kw.lower() in text for kw in KESSAN_KEYWORDS)
-
-    if tdnet_enabled:
-        yyyymmdd = tdnet_date.strftime("%Y%m%d")
-        try:
-            with st.spinner(f"TDnet一覧を取得中...（{yyyymmdd}）"):
-                tdnet_items = fetch_tdnet_items_for_date(yyyymmdd)
-
-            total_before = len(tdnet_items)
-            tdnet_items = [it for it in tdnet_items if is_kessan(it)]
-            st.caption(f"🔍 決算フィルタ適用: 全{total_before}件 → 決算関連 {len(tdnet_items)}件")
-
-            if tdnet_keyword.strip():
-                kw = tdnet_keyword.strip().lower()
-                tdnet_items = [
-                    it for it in tdnet_items
-                    if (kw in (it.get("title") or "").lower())
-                    or (kw in (it.get("pdf_url") or "").lower())
-                    or (kw in (it.get("around") or "").lower())
-                    or (kw == (it.get("code") or "").lower())
-                ]
-                st.caption(f"🔎 キーワード「{tdnet_keyword}」: {len(tdnet_items)}件")
-
-            tdnet_items = tdnet_items[:tdnet_max_items]
-            st.caption(f"📊 表示: {len(tdnet_items)}件の決算開示資料")
-
-            if "tdnet_summaries" not in st.session_state:
-                st.session_state.tdnet_summaries = {}
-
-            col_batch1, col_batch2 = st.columns([3, 1])
-            with col_batch1:
-                batch_n = st.number_input("まとめて解析する件数", min_value=1,
-                                          max_value=max(1, len(tdnet_items)),
-                                          value=min(5, len(tdnet_items)), key="batch_n")
-            with col_batch2:
-                run_batch = st.button("🚀 まとめて解析", type="primary", disabled=(len(tdnet_items) == 0))
-
-            if run_batch:
-                try:
-                    target_batch = tdnet_items[:int(batch_n)]
-                    progress = st.progress(0)
-                    for i, it in enumerate(target_batch, start=1):
-                        pdf_url = it["pdf_url"]
-                        title = it["title"]
-                        with st.spinner(f"[{i}/{len(target_batch)}] 解析中: {title[:30]}..."):
-                            try:
-                                pdf_bytes = download_pdf_bytes(pdf_url)
-                                pdf_text = extract_text_from_pdf(pdf_bytes)
-                                if not pdf_text:
-                                    summary = "（PDFからテキストを抽出できませんでした）"
-                                    used_api = ""
-                                else:
-                                    summary, used_api = gemini_summarize_tdnet(pdf_text, title)
-                                st.session_state.tdnet_summaries[pdf_url] = (summary, used_api)
-                            except Exception as e:
-                                st.session_state.tdnet_summaries[pdf_url] = (f"（エラー: {str(e)[:100]}）", "")
-                        progress.progress(i / len(target_batch))
-                        time.sleep(0.1)
-                    st.success("✅ まとめて解析が完了しました")
-                except Exception as e:
-                    st.error(f"❌ バッチ解析エラー: {e}")
-
-            st.divider()
-
-            for idx, it in enumerate(tdnet_items, start=1):
-                title = it["title"]
-                pdf_url = it["pdf_url"]
-                code = it.get("code") or "----"
-                time_str = it.get("time") or "--:--"
-
-                with st.container(border=True):
-                    col1, col2, col3, col4 = st.columns([0.5, 5, 1, 1])
-                    col1.markdown(f"**{idx}**")
-                    col2.markdown(f"**{sanitize_html(title)}**  \n`{code}` {time_str}")
-                    with col3:
-                        st.markdown(
-                            f'<a href="{sanitize_html(pdf_url)}" target="_blank" '
-                            f'style="display:inline-block;padding:0.25rem 0.75rem;'
-                            f'background-color:#f0f2f6;border-radius:0.25rem;'
-                            f'text-decoration:none;color:#262730;font-size:0.875rem;">📄 PDF</a>',
-                            unsafe_allow_html=True
-                        )
-                    run_one = col4.button("🔍", key=f"tdnet_{idx}")
-
-                    if pdf_url in st.session_state.tdnet_summaries:
-                        stored = st.session_state.tdnet_summaries[pdf_url]
-                        summary_text, used_api_tdnet = stored if isinstance(stored, tuple) else (stored, "")
-                        st.markdown("**✅ 解析結果:**")
-                        st.write(summary_text)
-                        if used_api_tdnet:
-                            st.caption(f"🤖 使用AI: {used_api_tdnet}")
-
-                    if run_one:
-                        try:
-                            with st.spinner("解析中..."):
-                                pdf_bytes = download_pdf_bytes(pdf_url)
-                                pdf_text = extract_text_from_pdf(pdf_bytes)
-                                if not pdf_text:
-                                    summary = "（PDFからテキストを抽出できませんでした）"
-                                    used_api_tdnet = ""
-                                else:
-                                    summary, used_api_tdnet = gemini_summarize_tdnet(pdf_text, title)
-                                st.session_state.tdnet_summaries[pdf_url] = (summary, used_api_tdnet)
-                                st.success("✅ 解析完了")
-                                st.write(summary)
-                                if used_api_tdnet:
-                                    st.caption(f"🤖 使用AI: {used_api_tdnet}")
-                        except Exception as e:
-                            st.error(f"❌ 解析エラー: {e}")
-
-        except Exception as e:
-            st.error(f"❌ TDnet一覧の取得に失敗: {e}")
+        _page_home()
 
     st.divider()
     st.caption("データソース: Yahoo Finance / Tiingo / CNN / TDnet | 投資判断は自己責任で")
@@ -45744,32 +45865,6 @@ SENDGRID_FROM_EMAIL = "you@example.com"  # SendGridでSingle Sender Verification
     if st.query_params.get("analytics") == "on":
         st.divider()
         _safe_section(render_analytics_dashboard)
-    # ── カレンダー・マクロ指標・弱気相場・モメンタムをプレースホルダーに埋め込む ──
-    # 後続セクションの描画が終わった時点でスレッドの結果を回収する。
-    # キャッシュ済みなら即時返却、初回でも並列フェッチ中に他のセクションが描画済み。
-    _preloaded = {
-        "reactions": _f_reactions.result(),
-        "fmp":       _f_fmp.result(),
-        "bls":       _f_bls.result(),
-        "fred":      _f_fred.result(),
-    }
-    _macro_result = _f_macro.result()
-    _bear_result  = _f_bear.result()
-    _mom_nk_df    = _f_mom_nk.result()
-    _mom_ndx_df   = _f_mom_ndx.result()
-    _mom_sp_df    = _f_mom_sp.result()
-    _mom_mtum_s   = _f_mom_mtum.result()
-    _cal_executor.shutdown(wait=False)
-    with _calendar_placeholder.container():
-        _safe_section(render_economic_events_section, preloaded=_preloaded)
-    with _macro_placeholder.container():
-        _safe_section(render_macro_indicators, macro=_macro_result)
-    with _bear_placeholder.container():
-        _safe_section(render_bear_market_checker, data=_bear_result)
-    with _momentum_placeholder.container():
-        render_momentum_ranking(
-            df_nk=_mom_nk_df, df_ndx=_mom_ndx_df, df_sp=_mom_sp_df, mtum_monthly=_mom_mtum_s,
-        )
 
 
 if __name__ == "__main__":

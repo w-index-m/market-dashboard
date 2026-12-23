@@ -1,0 +1,36 @@
+name: News memo candidates (daily)
+
+on:
+  schedule:
+    - cron: "50 21 * * *"   # 毎日 06:50 JST
+  workflow_dispatch:
+
+# 公開RSSの見出しから、ニュースメモの候補を集めて data/news_candidates.json に保存する（未確認の候補）。
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install -q feedparser
+      - name: Collect
+        run: python scripts/precompute_news_candidates.py
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/news_candidates.json
+          git diff --cached --quiet && { echo "No changes"; exit 0; }
+          git commit -m "Update news candidates"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

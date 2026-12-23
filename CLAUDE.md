@@ -262,3 +262,11 @@ Streamlit Cloud's shared IP is throttled by Yahoo for bulk yfinance calls, so he
 - **🔀 Two-model disagreement**: `compute_two_model_diff` / `render_two_model_diff` (button in the screener's 🤖 AI総合評価 tab), `_ai_forecast_disagreements`. Provider pair from configured keys in `_JUDGE_PROVIDER_ORDER`, or secret `SECOND_OPINION_PROVIDERS="gemini,mistral"`.
 - **🧪 Look-ahead tests / 📓 playbook**: `tests/test_lookahead.py` (CI `test` job; synthetic data, no network) perturbs future prices and checks features up to that point don't change, checks locked-holdout/walk-forward splits, and statically bans `method="nearest"`, `.bfill(`, `center=True`, and `shift(-N)`/`[::-1].rolling` without a `# ラベル`/`# label` comment in backtest/signal functions. Align series with `method="pad"` (markets stamp daily bars at different local midnights). `docs/playbook.md` is appended by `scripts/playbook.py:append_entry()` from ai_forecast_log (on grading), marks-backtest and reversal-stats; add new backtests to both.
 - Docs: `docs/changelog-2026-12-13*.md`, `docs/slides/changelog-2026-12-13*.pptx`, `docs/github-actions*.md` (all workflows, JST times, scripts, outputs, secret names). Decks: `node docs/slides/build_changelog.js ja|en <out>`.
+
+## ページ分割と追加機能（2026-12）
+
+- **ページ分割**: `main()` は `_select_page()`（`?tab=home|ai|pred|fear|tools|news`、`PAGE_TABS`）で選んだページだけを描画する。新しいセクションは `_page_*()` に足す。ページ内アンカーのナビは廃止（残りは売買ページと外部サイトのリンク）。以前の「Page rendering order in main()」の一覧は、この分割より前のもの。
+- **画面の動作確認**: `tests/smoke_ui.py`（全ページを開き、例外表示・「このセクションの表示中にエラー」があれば失敗）。`.github/workflows/ui-smoke.yml` が app.py の push で実行し、画像を artifact に残す。
+- **警戒サイン**: `render_warning_signs`（概要ページ。米10年債・大手の設備投資・FCFマイナス社数・原油）。
+- **集中度**: `render_holdings_concentration`（売買ページ。現金は非公開Sheet `claude_cash`）。
+- **ニュース候補**: `news-candidates.yml` → `scripts/precompute_news_candidates.py` → `data/news_candidates.json`（未確認の見出し。`_render_news_candidates` が表示）。
