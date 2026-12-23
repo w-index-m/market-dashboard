@@ -10147,7 +10147,109 @@
     "usdjpy": "down"
    },
    "scenario": "名目成長楽観で株高継続、5%利回りが抵抗で債券買い戻し・介入警戒で円高進行"
+  },
+  {
+   "id": "2026-12-23-groq",
+   "date": "2026-12-23",
+   "model": "Groq (openai/gpt-oss-20b)",
+   "snapshot": {
+    "sp500": {
+     "value": 7318.07,
+     "chg20_pct": 1.12,
+     "date": "2026-12-22"
+    },
+    "nikkei": {
+     "value": 60341.969,
+     "chg20_pct": 2.89,
+     "date": "2026-12-23"
+    },
+    "tnx": {
+     "value": 5.011,
+     "chg20_pct": 1.89,
+     "date": "2026-12-22"
+    },
+    "usdjpy": {
+     "value": 161.654,
+     "chg20_pct": 1.5,
+     "date": "2026-12-23"
+    }
+   },
+   "calls": {
+    "sp500": "up",
+    "nikkei": "up",
+    "tnx": "up",
+    "usdjpy": "up"
+   },
+   "scenario": "米国金利上昇と企業収益改善が継続し、株価上昇。日経は円高圧力弱まり上昇。米10年利回りは引き続き上昇。ドル円は円安へ転換。"
+  },
+  {
+   "id": "2026-12-23-mistral",
+   "date": "2026-12-23",
+   "model": "Mistral (open-mistral-nemo)",
+   "snapshot": {
+    "sp500": {
+     "value": 7318.07,
+     "chg20_pct": 1.12,
+     "date": "2026-12-22"
+    },
+    "nikkei": {
+     "value": 60341.969,
+     "chg20_pct": 2.89,
+     "date": "2026-12-23"
+    },
+    "tnx": {
+     "value": 5.011,
+     "chg20_pct": 1.89,
+     "date": "2026-12-22"
+    },
+    "usdjpy": {
+     "value": 161.654,
+     "chg20_pct": 1.5,
+     "date": "2026-12-23"
+    }
+   },
+   "calls": {
+    "sp500": "down",
+    "nikkei": "down",
+    "tnx": "up",
+    "usdjpy": "up"
+   },
+   "scenario": "米利上げペースの不透明性とリスクオフ基調（米景気減速、中国不動産危機、地政学リスク）で株式下落。米長期金利上昇、ドル円は米国金利優位と日本金融緩和継続で円安傾向。"
+  },
+  {
+   "id": "2026-12-23-nvidia",
+   "date": "2026-12-23",
+   "model": "NVIDIA (nvidia/nemotron-3-ultra-550b-a55b)",
+   "snapshot": {
+    "sp500": {
+     "value": 7318.07,
+     "chg20_pct": 1.12,
+     "date": "2026-12-22"
+    },
+    "nikkei": {
+     "value": 60341.969,
+     "chg20_pct": 2.89,
+     "date": "2026-12-23"
+    },
+    "tnx": {
+     "value": 5.011,
+     "chg20_pct": 1.89,
+     "date": "2026-12-22"
+    },
+    "usdjpy": {
+     "value": 161.654,
+     "chg20_pct": 1.5,
+     "date": "2026-12-23"
+    }
+   },
+   "calls": {
+    "sp500": "down",
+    "nikkei": "down",
+    "tnx": "up",
+    "usdjpy": "down"
+   },
+   "scenario": "粘着的インフレで長期金利上昇、161円台で介入警戒・キャリー巻き戻しが株安誘発"
   }
  ],
- "updated_at": "2026-12-22T03:29:07Z"
+ "updated_at": "2026-12-23T02:51:03Z"
 }
