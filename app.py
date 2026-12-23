@@ -6120,6 +6120,8 @@ def _locked_holdout_eval(dates, X: np.ndarray, y: np.ndarray, make_model=None,
     gap: ラベルが先N日を見る場合、前半の最後のN件は答えが後半にまたがるので学習から外す。"""
     try:
         _d = pd.DatetimeIndex(pd.to_datetime(list(dates)))
+        if _d.tz is not None:
+            _d = _d.tz_localize(None)   # タイムゾーン付きの日付は、区切りの日付と比較できない
         X, y = np.asarray(X), np.asarray(y).astype(int)
         n = min(len(_d), len(y))
         _d, X, y = _d[:n], X[:n], y[:n]
@@ -15403,7 +15405,7 @@ def generate_rate_inflation_narrative(date_str: str) -> dict:
         _live_lines.append(f"実質金利（10年債−コアCPI）: {_real_yield_core:+.2f}%")
     _live_lines.append(f"r-star（NY連銀推定・中立実質金利の目安）: {_R_STAR_LATEST:.2f}%")
     if _taylor_rate is not None:
-        _live_lines.append(f"簡易テイラールール推定FF金利: {_taylor_rate:.2f}%（実際との差: {_taylor_gap:+.2f}pt）")
+        _live_lines.append(f"簡易テイラールール推定FF金利: {_taylor_rate:.2f}%" + (f"（実際との差: {_taylor_gap:+.2f}pt）" if _taylor_gap is not None else ""))
     if _equity_yield_gap is not None:
         _live_lines.append(f"株式益回り(SPY)−10年債利回り（簡易エクイティ・リスクプレミアム）: {_equity_yield_gap:+.2f}pt")
     if _yield_curve is not None:
@@ -15427,7 +15429,7 @@ def generate_rate_inflation_narrative(date_str: str) -> dict:
     if _credit_3m is not None:
         _live_lines.append(f"ハイイールド債/投資適格債 3ヶ月相対: {_credit_3m:+.2f}%（マイナス=信用スプレッド拡大方向）")
     if _usdjpy is not None:
-        _live_lines.append(f"ドル円: {_usdjpy:.2f}円（1年前{_usdjpy_1y:.2f}円）")
+        _live_lines.append(f"ドル円: {_usdjpy:.2f}円" + (f"（1年前{_usdjpy_1y:.2f}円）" if _usdjpy_1y is not None else ""))
     if _us_jp_spread is not None:
         _live_lines.append(f"日米10年金利差: {_us_jp_spread:.2f}pt（1年前{_us_jp_spread_1y}pt）")
     if _sb_corr_60d is not None:
