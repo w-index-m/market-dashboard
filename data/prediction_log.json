@@ -1207,7 +1207,180 @@
    "source": "dd_vix",
    "prob": 0.127,
    "base_rate": 0.138
+  },
+  {
+   "id": "2026-12-24-mode-growth",
+   "date": "2026-12-24",
+   "kind": "mode",
+   "source": "growth",
+   "tickers": [
+    "BKE",
+    "MCRI",
+    "LPG",
+    "FIZZ",
+    "CENX",
+    "HCI",
+    "USLM",
+    "DAVE",
+    "CARG",
+    "CNS"
+   ],
+   "basket_as_of": "2026-12-23"
+  },
+  {
+   "id": "2026-12-24-mode-momentum",
+   "date": "2026-12-24",
+   "kind": "mode",
+   "source": "momentum",
+   "tickers": [
+    "PANW",
+    "ZS",
+    "CRWD",
+    "ANET",
+    "4502.T",
+    "PLTR",
+    "CSCO",
+    "AMGN",
+    "SHOP",
+    "V"
+   ],
+   "basket_as_of": "2026-12-23"
+  },
+  {
+   "id": "2026-12-24-mode-ai_mix",
+   "date": "2026-12-24",
+   "kind": "mode",
+   "source": "ai_mix",
+   "tickers": [
+    "NVDA",
+    "MSFT",
+    "GOOGL",
+    "AMZN",
+    "META",
+    "AVGO",
+    "TSM",
+    "AMD",
+    "ASML",
+    "PLTR"
+   ],
+   "basket_as_of": "2026-12-23"
+  },
+  {
+   "id": "2026-12-24-mode-optical_mix",
+   "date": "2026-12-24",
+   "kind": "mode",
+   "source": "optical_mix",
+   "tickers": [
+    "LITE",
+    "COHR",
+    "GLW",
+    "VRT",
+    "CIEN",
+    "MRVL",
+    "CSCO",
+    "APH",
+    "5803.T",
+    "AAOI"
+   ],
+   "basket_as_of": "2026-12-23"
+  },
+  {
+   "id": "2026-12-24-mode-dividend_stable",
+   "date": "2026-12-24",
+   "kind": "mode",
+   "source": "dividend_stable",
+   "tickers": [
+    "JNJ",
+    "PG",
+    "KO",
+    "PEP",
+    "MCD",
+    "XOM",
+    "CVX",
+    "VZ",
+    "8058.T",
+    "8306.T"
+   ],
+   "basket_as_of": "2026-12-23"
+  },
+  {
+   "id": "2026-12-24-mode-etf_core",
+   "date": "2026-12-24",
+   "kind": "mode",
+   "source": "etf_core",
+   "tickers": [
+    "VT",
+    "VTI",
+    "VUG",
+    "VIG"
+   ],
+   "basket_as_of": "2026-12-23"
+  },
+  {
+   "id": "2026-12-24-mode-stable_growth",
+   "date": "2026-12-24",
+   "kind": "mode",
+   "source": "stable_growth",
+   "tickers": [
+    "8316.T",
+    "CAH",
+    "8309.T",
+    "MCK",
+    "8630.T",
+    "PH",
+    "WAB",
+    "7186.T",
+    "9434.T",
+    "8001.T"
+   ],
+   "basket_as_of": "2026-12-23"
+  },
+  {
+   "id": "2026-12-24-mode-marks",
+   "date": "2026-12-24",
+   "kind": "mode",
+   "source": "marks",
+   "tickers": [
+    "APH",
+    "6503.T",
+    "DE",
+    "ABBV",
+    "TSM",
+    "6702.T",
+    "MSFT",
+    "VRT",
+    "AVGO",
+    "MRVL"
+   ],
+   "basket_as_of": "2026-12-23"
+  },
+  {
+   "id": "2026-12-24-mode-jp_tenbagger",
+   "date": "2026-12-24",
+   "kind": "mode",
+   "source": "jp_tenbagger",
+   "tickers": [
+    "6138.T",
+    "6227.T",
+    "3267.T",
+    "6176.T",
+    "4335.T",
+    "5985.T",
+    "1770.T",
+    "1435.T",
+    "3173.T",
+    "1847.T"
+   ],
+   "basket_as_of": "2026-12-23"
+  },
+  {
+   "id": "2026-12-24-dd",
+   "date": "2026-12-24",
+   "kind": "dd",
+   "source": "dd_vix",
+   "prob": 0.097,
+   "base_rate": 0.138
   }
  ],
- "updated_at": "2026-12-23T02:51:04Z"
+ "updated_at": "2026-12-24T02:56:22Z"
 }
