@@ -45417,6 +45417,115 @@ def _block_tdnet():
             st.error(f"❌ TDnet一覧の取得に失敗: {e}")
 
 
+_RSI_CARD_TICKERS = ("NVDA", "MU", "AVGO", "AMD", "APH", "VRT", "LITE", "ANT", "TSM", "ANET", "COHR", "MSFT", "GOOGL", "AMZN", "META", "AAPL", "ORCL",
+                     "VOO", "QQQ", "SMH", "5803.T", "5801.T", "5802.T", "6857.T", "8035.T")
+_RSI_SIGNALS = (("押し目（40割れ・200日線の上）", "dip"), ("30割れ", "low"), ("25割れ", "vlow"), ("70超え", "high"), ("80超え", "vhigh"))
+
+
+def _rsi_signal_days(close: pd.Series, gap: int = 20) -> tuple:
+    """RSIの節目に「入った日」を返す（純粋関数）。同じ種類の合図は、前の合図から gap 営業日を超えたものだけ数える。
+    Returns: (RSI, 200日線, {種類: 日付の一覧})"""
+    r, ma = _rsi14(close), close.rolling(200).mean()
+    conds = {"dip": (r < 40) & (close > ma), "low": r < 30, "vlow": r < 25, "high": r > 70, "vhigh": r > 80}
+    days = {}
+    for k, c in conds.items():
+        v, last, hit = c.to_numpy(), -10 ** 6, []
+        for i in range(15, len(v)):      # 計算し始めのRSIは不安定なので、最初の15日は使わない
+            if v[i] and not v[i - 1] and i - last > gap:
+                hit.append(close.index[i])
+                last = i
+        days[k] = hit
+    return r, ma, days
+
+
+def _rsi_outcomes(close: pd.Series, days: dict, h: int = 20) -> dict:
+    """合図の翌営業日の終値で買ったときの、h営業日後の騰落（純粋関数）。base は、いつ買っても同じ条件での成績。"""
+    fwd = ((close.shift(-1 - h) / close.shift(-1) - 1) * 100).dropna()
+
+    def _st(x: pd.Series) -> dict:
+        return {"n": int(len(x)), "med": float(x.median()) if len(x) else None, "win": float((x > 0).mean() * 100) if len(x) else None}
+    return {"base": _st(fwd), **{k: _st(fwd.reindex(d).dropna()) for k, d in days.items()}}
+
+
+@st.cache_data(ttl=TTL_DAILY, show_spinner=False)
+def _fetch_rsi_card_close(ticker: str) -> pd.Series:
+    """10年分の日次終値（分割・配当調整済み）。取れなければ空。"""
+    try:
+        c = yf.Ticker(ticker).history(period="10y", auto_adjust=True)["Close"].dropna()
+        if getattr(c.index, "tz", None) is not None:
+            c.index = c.index.tz_localize(None)
+        c.index = c.index.normalize()
+        return c
+    except Exception as e:
+        logger.warning(f"[rsi_card] {ticker}: {e}")
+        return pd.Series(dtype=float)
+
+
+@st.fragment
+def render_rsi_points():
+    """📍 RSIの節目チャート: 銘柄を選び、RSIの買い・売りの目安に入った日と、その銘柄での過去の成績を見る。"""
+    from plotly.subplots import make_subplots
+    st.markdown('<a id="rsi-points"></a>', unsafe_allow_html=True)
+    st.markdown(t("### 📍 RSIの節目チャート", "### 📍 RSI signal chart"))
+    c1, c2, c3 = st.columns([2, 2, 2])
+    pick = c1.selectbox("銘柄", _RSI_CARD_TICKERS, key="rsi_card_pick")
+    free = c2.text_input("ほかの銘柄（ティッカー）", key="rsi_card_free", placeholder="例: 7203.T").strip().upper()
+    span = c3.radio("チャートの期間", ["6か月", "1年", "3年"], index=1, horizontal=True, key="rsi_card_span")
+    tk = free or pick
+    with st.spinner("株価を取得中..."):
+        close = _fetch_rsi_card_close(tk)
+    if len(close) < 20:
+        st.info(f"{tk} の株価を取得できないか、データが短すぎます。")
+        return
+    r, ma, days = _rsi_signal_days(close)
+    now = float(r.iloc[-1])
+    if now < 30:
+        msg, col = "売られすぎの水準です（買いの目安。ただし、さらに下がることもよくあります）", "#4ade80"
+    elif now < 40 and ma.iloc[-1] == ma.iloc[-1] and close.iloc[-1] > ma.iloc[-1]:
+        msg, col = "200日線の上での押し目です（買いの目安）", "#4ade80"
+    elif now > 70:
+        msg, col = "買われすぎの水準です（これだけでは、売りの合図になりません）", "#fbbf24"
+    else:
+        msg, col = "中間です。合図は出ていません", "#94a3b8"
+    st.markdown(f'<div style="background:#1e293b;border-left:4px solid {col};border-radius:6px;padding:10px 14px;color:#e2e8f0">'
+                f'<b>{html.escape(tk)}</b>　終値 {close.iloc[-1]:,.2f}（{close.index[-1].date()}）　'
+                f'<span style="font-size:20px;font-weight:900;color:{col}">RSI {now:.0f}</span>　{msg}</div>', unsafe_allow_html=True)
+
+    v = close.tail({"6か月": 126, "1年": 252, "3年": 756}[span])
+    fig = make_subplots(rows=2, cols=1, shared_xaxes=True, row_heights=[0.68, 0.32], vertical_spacing=0.04)
+    fig.add_scatter(x=v.index, y=v, name="終値", line=dict(color="#38bdf8", width=2), row=1, col=1)
+    fig.add_scatter(x=v.index, y=ma.reindex(v.index), name="200日線", line=dict(color="#94a3b8", width=1, dash="dot"), row=1, col=1)
+    for key, name, sym, c_ in (("dip", "押し目", "triangle-up", "#a3e635"), ("low", "30割れ", "triangle-up", "#22c55e"), ("high", "70超え", "triangle-down", "#fbbf24")):
+        d = [x for x in days[key] if x >= v.index[0]]
+        if d:
+            fig.add_scatter(x=d, y=close.reindex(d), name=name, mode="markers", marker=dict(symbol=sym, size=13, color=c_, line=dict(color="#0f172a", width=1)), row=1, col=1)
+    fig.add_scatter(x=v.index, y=r.reindex(v.index), name="RSI(14)", line=dict(color="#c084fc", width=2), showlegend=False, row=2, col=1)
+    for lv, c_ in ((70, "#fbbf24"), (30, "#22c55e")):
+        fig.add_hline(y=lv, line_dash="dash", line_color=c_, row=2, col=1)
+    ax = dict(tickfont=dict(color="#e2e8f0"), gridcolor="#1e293b")
+    fig.update_layout(paper_bgcolor="#0f172a", plot_bgcolor="#0f172a", font=dict(color="#e2e8f0"), height=520, margin=dict(l=10, r=10, t=30, b=10),
+                      legend=dict(orientation="h", y=1.08, font=dict(color="#e2e8f0")), hovermode="x unified",
+                      hoverlabel=dict(bgcolor="#1e293b", font=dict(color="#e2e8f0")))
+    fig.update_xaxes(**ax)
+    fig.update_yaxes(**ax)
+    fig.update_yaxes(range=[0, 100], title=dict(text="RSI", font=dict(color="#e2e8f0")), row=2, col=1)
+    st.plotly_chart(fig, width="stretch", key="rsi_card_fig")
+
+    oc = _rsi_outcomes(close, days)
+    if oc["base"]["n"] >= 250:
+        def _fmt(o: dict) -> str:
+            return "—" if o["med"] is None else f"{o['med']:+.1f}%（{o['win']:.0f}%）"
+        lines = [f"| 合図（{tk}、過去{len(close) / 252:.0f}年） | 回数 | 20営業日後の騰落（上がった割合） |", "|---|---|---|",
+                 f"| 基準（いつ買っても） | — | {_fmt(oc['base'])} |"]
+        lines += [f"| {name} | {oc[k]['n']}{'（少ない）' if oc[k]['n'] < 10 else ''} | {_fmt(oc[k])} |" for name, k in _RSI_SIGNALS]
+        st.markdown("\n".join(lines))
+        st.caption("合図の翌営業日の終値で買ったとした中央値です。回数が10回未満の行は、偶然の影響が大きいので参考程度にしてください。")
+    else:
+        st.caption("上場から日が浅く、過去の成績は計算していません。RSIも、まだ当てになりにくい段階です。")
+    st.caption("参考（2012年〜、米国の代表25銘柄、2026-12時点の検証）: 30割れは20日後+3.6%・65%で、基準の+2.2%・60%を少し上回りました。70超えは+1.8%・59%で、売りの合図にはなりませんでした。"
+               "「30で買い・70で売る」を続けると、確かめた10銘柄すべてで、持ち続けに負けました。今も残っている銘柄での検証なので、良く出やすい点に注意してください。売買の指示ではありません。")
+
+
 PAGE_TABS = (
     ("home",  "🏠 概要",             "🏠 Overview"),
     ("ai",    "🤖 AI・半導体",        "🤖 AI & Semis"),
@@ -45503,7 +45612,7 @@ def _page_fear():
 
 def _page_tools():
     """🔬 分析ツール。"""
-    for fn in (render_stock_screener, render_ticker_chart_compare, render_advanced_analytics, render_quant_lab,
+    for fn in (render_rsi_points, render_stock_screener, render_ticker_chart_compare, render_advanced_analytics, render_quant_lab,
                render_market_research_ai, render_congress_tracker):
         _safe_section(fn)
         st.divider()

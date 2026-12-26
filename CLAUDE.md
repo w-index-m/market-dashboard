@@ -270,3 +270,4 @@ Streamlit Cloud's shared IP is throttled by Yahoo for bulk yfinance calls, so he
 - **警戒サイン**: `render_warning_signs`（概要ページ。米10年債・大手の設備投資・FCFマイナス社数・原油）。
 - **集中度**: `render_holdings_concentration`（売買ページ。現金は非公開Sheet `claude_cash`）。
 - **ニュース候補**: `news-candidates.yml` → `scripts/precompute_news_candidates.py` → `data/news_candidates.json`（未確認の見出し。`_render_news_candidates` が表示）。
+- **RSIの節目チャート**: `render_rsi_points`（分析ツールページ）。合図は `_rsi_signal_days`、成績は `_rsi_outcomes`（どちらも純粋関数。翌営業日の終値で買う前提）。参考の数字は2026-12の固定値（`scripts/debug_rsi_points.py`）。
