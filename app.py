@@ -12123,14 +12123,47 @@ _SEMI_BASKET: list[tuple[str, str]] = [
 ]
 
 
+# 生成AI指数: 主な生成AIの開発元。OpenAIは未上場なので、約27%を持つマイクロソフトで代える（2025-10の再編時点の報道。その後の増資で下がっている可能性がある）
+_GENAI_BASKET: list[tuple[str, str]] = [
+    ("GOOGL", "Alphabet（Gemini）"),
+    ("ANT",   "Anthropic（Claude・2026/11/19上場）"),
+    ("MSFT",  "Microsoft（OpenAIの代わり）"),
+]
+# 表とグラフの参考にだけ出し、指数には入れない（生成AI以外の事業の影響が特に大きいため）
+_GENAI_REF: list[tuple[str, str]] = [
+    ("META",   "Meta（Llama）※参考"),
+    ("SPCX",   "SpaceX（xAI・Grok）※参考"),
+    ("9984.T", "ソフトバンクG（OpenAIに出資・JPY）※参考"),
+]
+
+
+def _basket_with_newcomers(close: pd.DataFrame, tickers: list) -> pd.Series:
+    """等加重バスケット（最初=100）。途中で上場した銘柄は、上場日の終値から加え、その日に等加重へ組み直す（純粋関数）。
+    単純平均だと、新しい銘柄が100で加わった日に指数が段差になるため。途中参加が無ければ、単純な等加重平均と同じ結果になる。
+    close は休場日を前日値で埋めてあること。"""
+    c = close[[x for x in tickers if x in close.columns]].dropna(how="all")
+    if c.empty:
+        return pd.Series(dtype=float)
+    starts = sorted({c[x].first_valid_index() for x in c.columns})
+    out, level = [], 100.0
+    for i, a in enumerate(starts):
+        seg = c.loc[a:starts[i + 1]] if i + 1 < len(starts) else c.loc[a:]
+        have = [x for x in c.columns if pd.notna(seg[x].iloc[0])]
+        v = (seg[have] / seg[have].iloc[0]).mean(axis=1) * level
+        level = float(v.iloc[-1])
+        out.append(v if i + 1 == len(starts) else v.iloc[:-1])
+    return pd.concat(out)
+
+
 @st.cache_data(ttl=3600 * 4, show_spinner=False)
 def _fetch_optical_vs_semi(period: str = "1y") -> dict:
-    """光通信バスケットと半導体バスケットの正規化パフォーマンスを返す"""
+    """光通信・半導体・生成AIバスケットの正規化パフォーマンスを返す"""
     import yfinance as yf
 
     optical_tickers = [t for t, _ in _OPTICAL_BASKET]
     semi_tickers    = [t for t, _ in _SEMI_BASKET]
-    all_tickers     = optical_tickers + semi_tickers
+    genai_tickers   = [t for t, _ in _GENAI_BASKET + _GENAI_REF]
+    all_tickers     = optical_tickers + semi_tickers + genai_tickers
 
     try:
         raw = yf.download(all_tickers, period=period, auto_adjust=True, progress=False)
@@ -12163,8 +12196,14 @@ def _fetch_optical_vs_semi(period: str = "1y") -> dict:
     if [t for t in semi_valid if t not in ("SMH", "SOXX")]:
         norm["【個別半導体平均】"] = norm[[t for t in semi_valid if t not in ("SMH", "SOXX")]].mean(axis=1)
 
+    genai_valid = [t for t in genai_tickers if t in norm.columns and norm[t].notna().sum() > 5]
+    genai_core  = [t for t, _ in _GENAI_BASKET if t in genai_valid]
+    if genai_core:
+        norm["【生成AI指数】"] = _basket_with_newcomers(close, genai_core)
+
     # 期間リターン計算
-    label_map  = {t: lbl for t, lbl in _OPTICAL_BASKET + _SEMI_BASKET}
+    label_map  = {t: lbl for t, lbl in _OPTICAL_BASKET + _SEMI_BASKET + _GENAI_BASKET + _GENAI_REF}
+    label_map["【生成AI指数】"] = "生成AI指数（Gemini・Claude・OpenAI代替の等加重）"
     label_map["【光通信バスケット】"] = "光通信バスケット（等加重）"
     label_map["【個別半導体平均】"]   = "個別半導体平均（等加重）"
 
@@ -12178,6 +12217,7 @@ def _fetch_optical_vs_semi(period: str = "1y") -> dict:
         "norm":        norm,
         "opt_valid":   opt_valid,
         "semi_valid":  semi_valid,
+        "genai_valid": genai_valid,
         "rets":        rets,
         "label_map":   label_map,
         "close":       close,
@@ -13071,12 +13111,12 @@ def render_optical_vs_semi():
         '<div style="background:linear-gradient(135deg,#0a192f,#112240,#1d3a6e);'
         'border-radius:12px;padding:14px 20px;margin-bottom:8px;">'
         '<div style="font-size:20px;font-weight:800;color:#f0f4f8;">'
-        + t('📡 光通信・AIインフラ vs 半導体 パフォーマンス比較',
-            '📡 Optical / AI Infra vs Semiconductors') +
+        + t('📡 光通信・AIインフラ vs 半導体 vs 生成AI',
+            '📡 Optical / AI Infra vs Semiconductors vs Generative AI') +
         '</div>'
         '<div style="font-size:12px;color:#94a3b8;margin-top:2px;">'
-        + t('AI データセンター投資の恩恵：光通信（CIEN/COHR/LITE等）と半導体（NVDA/AMD/SMH）の強さを比較します。',
-            'AI datacenter beneficiaries: optical networking (CIEN/COHR/LITE) vs semiconductors (NVDA/AMD/SMH).') +
+        + t('AIの設備を売る側（光通信・半導体）と、その設備を使って生成AIを作る側（Gemini・Claude・OpenAI）の強さを比べます。',
+            'Sellers of AI hardware (optical, semiconductors) vs makers of generative AI (Gemini, Claude, OpenAI proxy).') +
         '</div></div>',
         unsafe_allow_html=True,
     )
@@ -13099,6 +13139,7 @@ def render_optical_vs_semi():
     norm       = data["norm"]
     opt_valid  = data["opt_valid"]
     semi_valid = data["semi_valid"]
+    genai_valid = data.get("genai_valid", [])
     rets       = data["rets"]
     label_map  = data["label_map"]
 
@@ -13109,6 +13150,7 @@ def render_optical_vs_semi():
 
     OPTICAL_COLOR = "#38bdf8"   # 水色：光通信
     SEMI_COLOR    = "#f59e0b"   # 橙色：半導体
+    GENAI_COLOR   = "#c084fc"   # 紫色：生成AI
 
     # 個別光通信銘柄（細い補助線）
     if show_individual:
@@ -13131,6 +13173,13 @@ def render_optical_vs_semi():
                     opacity=0.45,
                     legendgroup="semi",
                     showlegend=True,
+                ))
+
+        for tk in genai_valid:
+            if tk in norm.columns:
+                fig.add_trace(go.Scatter(
+                    x=norm.index, y=norm[tk], name=label_map.get(tk, tk),
+                    line=dict(width=1, dash="dot", color=GENAI_COLOR), opacity=0.55, legendgroup="genai",
                 ))
 
     # SMH / SOXX（半導体ETF — 太い線）
@@ -13157,6 +13206,12 @@ def render_optical_vs_semi():
             name="個別半導体平均（等加重）",
             line=dict(width=3.5, color=SEMI_COLOR),
             legendgroup="semi",
+        ))
+
+    if "【生成AI指数】" in norm.columns:
+        fig.add_trace(go.Scatter(
+            x=norm.index, y=norm["【生成AI指数】"], name="生成AI指数（等加重）",
+            line=dict(width=3.5, color=GENAI_COLOR), legendgroup="genai",
         ))
 
     # 基準線（100）
@@ -13206,8 +13261,10 @@ def render_optical_vs_semi():
     display_order = (
         ["【光通信バスケット】"] + opt_valid +
         ["【個別半導体平均】", "SMH", "SOXX"] +
-        [tk for tk in semi_valid if tk not in ("SMH", "SOXX")]
+        [tk for tk in semi_valid if tk not in ("SMH", "SOXX")] +
+        ["【生成AI指数】"] + genai_valid
     )
+    _genai_cols = {"【生成AI指数】", *genai_valid}
 
     rows_html = ""
     for col in display_order:
@@ -13217,7 +13274,7 @@ def render_optical_vs_semi():
         color = "#22c55e" if r >= 0 else "#ef4444"
         arrow = "▲" if r >= 0 else "▼"
         is_basket = col.startswith("【")
-        bg = "#1e3a5f" if "光通信" in col else ("#3d2a00" if "半導体" in col or col in ("SMH","SOXX") else "#1e293b")
+        bg = "#2e1065" if col in _genai_cols else "#1e3a5f" if "光通信" in col else ("#3d2a00" if "半導体" in col or col in ("SMH","SOXX") else "#1e293b")
         weight = "font-weight:700;" if is_basket else ""
         rows_html += (
             f"<tr style='border-bottom:1px solid #334155;background:{bg};{weight}'>"
@@ -13235,6 +13292,18 @@ def render_optical_vs_semi():
         f"</tr></thead><tbody>{rows_html}</tbody></table>",
         unsafe_allow_html=True,
     )
+
+    if "ANT" in genai_valid:
+        d0 = norm["ANT"].first_valid_index()
+        parts = []
+        for col, name in (("【生成AI指数】", "生成AI"), ("【光通信バスケット】", "光通信"), ("【個別半導体平均】", "半導体")):
+            x = norm[col].loc[d0:].dropna() if col in norm.columns else pd.Series(dtype=float)
+            if len(x) >= 2:
+                parts.append(f"{name} {(float(x.iloc[-1]) / float(x.iloc[0]) - 1) * 100:+.1f}%")
+        if parts and d0 > norm.index[0]:
+            st.caption(f"Anthropicが加わった{d0.date()}（上場初日の終値）からの比較: " + "　／　".join(parts))
+    st.caption("生成AI指数は、Alphabet・Anthropic・Microsoftを同じ金額ずつ持った場合の動きです。Anthropicは上場初日の終値から加えているので、それより前はAlphabetとMicrosoftだけの動きで、"
+               "公開価格から初値までの上昇は含みません。OpenAIは未上場のため、出資しているMicrosoftで代えています。AlphabetもMicrosoftも、生成AI以外の事業のほうが大きい点に注意してください。")
 
     # ── 解説 ────────────────────────────────────────────────────
     st.markdown("---")
@@ -13260,6 +13329,15 @@ def render_optical_vs_semi():
             unsafe_allow_html=True,
         )
 
+    ai_ret = rets.get("【生成AI指数】")
+    hw = [x for x in (opt_ret, rets.get("【個別半導体平均】")) if x is not None]
+    if ai_ret is not None and hw:
+        d_ai = ai_ret - sum(hw) / len(hw)
+        side = ("生成AIを作る側が、設備を売る側より強い" if d_ai > 5 else "設備を売る側（光通信・半導体）が、生成AIを作る側より強い" if d_ai < -5 else "作る側と売る側は、ほぼ互角")
+        st.markdown(
+            f'<div style="background:#1e293b;border-left:4px solid {GENAI_COLOR};padding:12px 16px;border-radius:0 8px 8px 0;font-size:13px;color:#e2e8f0;margin-top:8px">'
+            f'🧠 <b>{side}</b>期間です（光通信と半導体の平均との差 {d_ai:+.1f}pt）。</div>', unsafe_allow_html=True)
+
     st.markdown("---")
     render_lyte_compare()
 
@@ -13282,6 +13360,9 @@ def render_optical_vs_semi():
 | **NVDA** | GPU/AI半導体 | AI学習・推論GPU、データセンター主力 |
 | **AMD** | CPU/GPU | AI GPU（MI300X）・データセンターCPU |
 | **AVGO** | NW/AI半導体 | カスタムAIチップ（XPU）・データセンターNW IC |
+| **GOOGL** | 生成AI | Geminiの開発元。検索・広告・クラウドが事業の中心 |
+| **ANT** | 生成AI | Claudeの開発元。2026年11月19日に上場 |
+| **MSFT** | 生成AI（代替） | OpenAIに出資（約27%、2025年10月の再編時点の報道）。Copilotも提供 |
         """)
         st.caption("💡 光通信は半導体より出遅れて動く傾向（GPU需要→データセンター拡張→光接続需要）があります。")
         st.caption("⚠️ フジクラ（5803.T）はJPY建て。パフォーマンス比較には円安・円高の影響が含まれます。")
