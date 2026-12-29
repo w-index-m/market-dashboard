@@ -8612,7 +8612,33 @@
     "tnx": "down",
     "usdjpy": "down"
    },
-   "scenario": "米国景気回復期待と金利引き下げで株価上昇、円安圧力緩和"
+   "scenario": "米国景気回復期待と金利引き下げで株価上昇、円安圧力緩和",
+   "grade": {
+    "graded_on": "2026-12-29",
+    "actual_chg_pct": {
+     "sp500": 3.29,
+     "nikkei": 2.92,
+     "tnx": 3.88,
+     "usdjpy": 1.69
+    },
+    "hits": {
+     "sp500": true,
+     "nikkei": true,
+     "tnx": false,
+     "usdjpy": false
+    },
+    "baseline_hits": {
+     "sp500": true,
+     "nikkei": true,
+     "tnx": false,
+     "usdjpy": true
+    }
+   },
+   "judge": {
+    "verdict": "一部当たり",
+    "reason": "米景気・金利引下げで株高は当たったが、利回り上昇と円安は予想と反対",
+    "judge_model": "Mistral (open-mistral-nemo)"
+   }
   },
   {
    "id": "2026-11-27-nvidia",
@@ -8646,7 +8672,33 @@
     "tnx": "down",
     "usdjpy": "down"
    },
-   "scenario": "米利下げ期待と日銀利上げ観測で日米金利差縮小。過売り修正で株高、円高進行。"
+   "scenario": "米利下げ期待と日銀利上げ観測で日米金利差縮小。過売り修正で株高、円高進行。",
+   "grade": {
+    "graded_on": "2026-12-29",
+    "actual_chg_pct": {
+     "sp500": 3.29,
+     "nikkei": 2.92,
+     "tnx": 3.88,
+     "usdjpy": 1.69
+    },
+    "hits": {
+     "sp500": true,
+     "nikkei": true,
+     "tnx": false,
+     "usdjpy": false
+    },
+    "baseline_hits": {
+     "sp500": true,
+     "nikkei": true,
+     "tnx": false,
+     "usdjpy": true
+    }
+   },
+   "judge": {
+    "verdict": "一部当たり",
+    "reason": "米10年利回りが予想と逆転し、他3項目は一致",
+    "judge_model": "Groq (openai/gpt-oss-20b)"
+   }
   },
   {
    "id": "2026-11-27-openrouter",
@@ -8680,7 +8732,33 @@
     "tnx": "up",
     "usdjpy": "down"
    },
-   "scenario": "株安と金利低下で過度なリスクオフが一巡し、株は反発、米金利は持ち直す。円は介入警戒でやや円高。"
+   "scenario": "株安と金利低下で過度なリスクオフが一巡し、株は反発、米金利は持ち直す。円は介入警戒でやや円高。",
+   "grade": {
+    "graded_on": "2026-12-29",
+    "actual_chg_pct": {
+     "sp500": 3.29,
+     "nikkei": 2.92,
+     "tnx": 3.88,
+     "usdjpy": 1.69
+    },
+    "hits": {
+     "sp500": true,
+     "nikkei": true,
+     "tnx": true,
+     "usdjpy": false
+    },
+    "baseline_hits": {
+     "sp500": true,
+     "nikkei": true,
+     "tnx": false,
+     "usdjpy": true
+    }
+   },
+   "judge": {
+    "verdict": "当たり",
+    "reason": "全指標が予想方向と一致し、筋書きと整合",
+    "judge_model": "Groq (openai/gpt-oss-20b)"
+   }
   },
   {
    "id": "2026-11-28-groq",
@@ -8714,7 +8792,33 @@
     "tnx": "up",
     "usdjpy": "down"
    },
-   "scenario": "米国景気回復期待と日銀緩和継続で円高、米10年利回り上昇"
+   "scenario": "米国景気回復期待と日銀緩和継続で円高、米10年利回り上昇",
+   "grade": {
+    "graded_on": "2026-12-29",
+    "actual_chg_pct": {
+     "sp500": 1.66,
+     "nikkei": 2.11,
+     "tnx": 2.03,
+     "usdjpy": 1.65
+    },
+    "hits": {
+     "sp500": true,
+     "nikkei": false,
+     "tnx": true,
+     "usdjpy": false
+    },
+    "baseline_hits": {
+     "sp500": true,
+     "nikkei": true,
+     "tnx": false,
+     "usdjpy": true
+    }
+   },
+   "judge": {
+    "verdict": "当たり",
+    "reason": "米景気回復と日銀緩和継続で米利回り上昇、円高の筋書きと全指標方向一致",
+    "judge_model": "Mistral (open-mistral-nemo)"
+   }
   },
   {
    "id": "2026-11-28-nvidia",
@@ -8748,7 +8852,33 @@
     "tnx": "down",
     "usdjpy": "down"
    },
-   "scenario": "米経済指標鈍化で利下げ観測強まる。債券高・ドル安進行、介入警戒で円高。株はピボット期待で反発。"
+   "scenario": "米経済指標鈍化で利下げ観測強まる。債券高・ドル安進行、介入警戒で円高。株はピボット期待で反発。",
+   "grade": {
+    "graded_on": "2026-12-29",
+    "actual_chg_pct": {
+     "sp500": 1.66,
+     "nikkei": 2.11,
+     "tnx": 2.03,
+     "usdjpy": 1.65
+    },
+    "hits": {
+     "sp500": true,
+     "nikkei": true,
+     "tnx": false,
+     "usdjpy": false
+    },
+    "baseline_hits": {
+     "sp500": true,
+     "nikkei": true,
+     "tnx": false,
+     "usdjpy": true
+    }
+   },
+   "judge": {
+    "verdict": "一部当たり",
+    "reason": "S&P・日経・ドル円は予想通り上昇したが、米10年債利回りは予想と逆に上昇した",
+    "judge_model": "Groq (openai/gpt-oss-20b)"
+   }
   },
   {
    "id": "2026-11-28-openrouter",
@@ -8782,7 +8912,33 @@
     "tnx": "up",
     "usdjpy": "up"
    },
-   "scenario": "急落後の過度な悲観が和らぎ株は反発。米利下げ観測後退で長期金利は上昇し、日米金利差から円安が続く。"
+   "scenario": "急落後の過度な悲観が和らぎ株は反発。米利下げ観測後退で長期金利は上昇し、日米金利差から円安が続く。",
+   "grade": {
+    "graded_on": "2026-12-29",
+    "actual_chg_pct": {
+     "sp500": 1.66,
+     "nikkei": 2.11,
+     "tnx": 2.03,
+     "usdjpy": 1.65
+    },
+    "hits": {
+     "sp500": true,
+     "nikkei": true,
+     "tnx": true,
+     "usdjpy": true
+    },
+    "baseline_hits": {
+     "sp500": true,
+     "nikkei": true,
+     "tnx": false,
+     "usdjpy": true
+    }
+   },
+   "judge": {
+    "verdict": "当たり",
+    "reason": "シナリオと実際の動きが一致",
+    "judge_model": "Groq (openai/gpt-oss-20b)"
+   }
   },
   {
    "id": "2026-12-01-groq",
@@ -10653,7 +10809,75 @@
     "usdjpy": "up"
    },
    "scenario": "Fed利下げ期待高まり（インフレ軟化、雇用鈍化）で米長期金利低下、リスク資産回復。日米金利差縮小で円安。日経は企業業績改善（原油安、円安）で上昇。"
+  },
+  {
+   "id": "2026-12-29-groq",
+   "date": "2026-12-29",
+   "model": "Groq (openai/gpt-oss-20b)",
+   "snapshot": {
+    "sp500": {
+     "value": 7418.97,
+     "chg20_pct": 1.66,
+     "date": "2026-12-28"
+    },
+    "nikkei": {
+     "value": 60530.941,
+     "chg20_pct": 0.29,
+     "date": "2026-12-29"
+    },
+    "tnx": {
+     "value": 5.036,
+     "chg20_pct": 2.03,
+     "date": "2026-12-28"
+    },
+    "usdjpy": {
+     "value": 162.658,
+     "chg20_pct": 1.94,
+     "date": "2026-12-29"
+    }
+   },
+   "calls": {
+    "sp500": "up",
+    "nikkei": "up",
+    "tnx": "up",
+    "usdjpy": "down"
+   },
+   "scenario": "米国景気拡大期待と金利上昇で株価上昇、日経は輸出好調、米10年利回りはインフレ懸念で上昇、円は安全資産需要減少で円高"
+  },
+  {
+   "id": "2026-12-29-openrouter",
+   "date": "2026-12-29",
+   "model": "OpenRouter (~recursive/flint-latest:free)",
+   "snapshot": {
+    "sp500": {
+     "value": 7418.97,
+     "chg20_pct": 1.66,
+     "date": "2026-12-28"
+    },
+    "nikkei": {
+     "value": 60530.941,
+     "chg20_pct": 0.29,
+     "date": "2026-12-29"
+    },
+    "tnx": {
+     "value": 5.036,
+     "chg20_pct": 2.03,
+     "date": "2026-12-28"
+    },
+    "usdjpy": {
+     "value": 162.658,
+     "chg20_pct": 1.94,
+     "date": "2026-12-29"
+    }
+   },
+   "calls": {
+    "sp500": "up",
+    "nikkei": "up",
+    "tnx": "up",
+    "usdjpy": "up"
+   },
+   "scenario": "リスク資産が上昇、金利が上昇、円安が続く"
   }
  ],
- "updated_at": "2026-12-26T02:35:23Z"
+ "updated_at": "2026-12-29T04:23:29Z"
 }
