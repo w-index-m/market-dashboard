@@ -1,6 +1,96 @@
 {
- "updated_at": "2026-12-28T01:44:30Z",
+ "updated_at": "2026-12-29T04:01:49Z",
  "items": [
+  {
+   "date": "2026-12-29",
+   "title": "Little known AI memory stock with Micron in its corner surges 17%",
+   "url": "https://www.thestreet.com/investing/stocks/little-known-ai-memory-stock-netlist-with-micron-in-its-corner-surges-17?.tsrc=rss",
+   "source": "Yahoo MU"
+  },
+  {
+   "date": "2026-12-29",
+   "title": "Hong Kong’s MTR Seeks $2.2 Billion in Debut Panda Bond Offering",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-29/hong-kong-s-mtr-seeks-2-2-billion-in-debut-panda-bond-offering",
+   "source": "Bloomberg"
+  },
+  {
+   "date": "2026-12-28",
+   "title": "Opera Limited (OPRA): A 77% Upside Target at 9.8x Earnings, With E-Commerce Slowing",
+   "url": "https://finance.yahoo.com/technology/ai/articles/opera-limited-opra-77-upside-221131523.html?.tsrc=rss",
+   "source": "Yahoo NVDA"
+  },
+  {
+   "date": "2026-12-28",
+   "title": "Update: US Equities Fall on China Chip Export Curbs, Cuba Strike",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/us-equities-fall-china-chip-215645713.html?.tsrc=rss",
+   "source": "Yahoo MU"
+  },
+  {
+   "date": "2026-12-28",
+   "title": "The bull market looks strong, but an earnings shock could send stocks tumbling",
+   "url": "https://finance.yahoo.com/markets/article/the-bull-market-looks-strong-but-an-earnings-shock-could-send-stocks-tumbling-212800122.html?.tsrc=rss",
+   "source": "Yahoo MU"
+  },
+  {
+   "date": "2026-12-28",
+   "title": "Nvidia, AMD and Micron Stocks Leads Chip Sell-Off as U.S. Export Curbs Loom",
+   "url": "https://finance.yahoo.com/technology/articles/nvidia-amd-micron-stocks-leads-181511186.html?.tsrc=rss",
+   "source": "Yahoo AMD"
+  },
+  {
+   "date": "2026-12-28",
+   "title": "Marvell Falls 1% as Trump Lets Chip Export Bill That “Can Cause Lots of Problems” Become Law",
+   "url": "https://www.tikr.com/blog/marvell-falls-1-as-trump-lets-chip-export-bill-that-can-cause-lots-of-problems-become-law?ref=yahoofinance&tlnk=yf-261228-q3q3m8p2&.tsrc=rss",
+   "source": "Yahoo LITE"
+  },
+  {
+   "date": "2026-12-28",
+   "title": "AMZN Stock Alert: What to Know as Claude Forecasts Amazon Layoffs in 2027",
+   "url": "https://www.barchart.com/story/news/9458183/amzn-stock-alert-what-to-know-as-claude-forecasts-amazon-layoffs-in-2027?.tsrc=rss",
+   "source": "Yahoo ANT"
+  },
+  {
+   "date": "2026-12-28",
+   "title": "Better-Than-Expected Earnings Reaffirm Growth Prospects in Microsoft Corp. (MSFT)",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/better-expected-earnings-reaffirm-growth-192754491.html?.tsrc=rss",
+   "source": "Yahoo MSFT"
+  },
+  {
+   "date": "2026-12-28",
+   "title": "CoreWeave Stock: Bankruptcy Risk or the Next Explosive Short Squeeze?",
+   "url": "https://www.barchart.com/story/news/9455309/coreweave-stock-bankruptcy-risk-or-the-next-explosive-short-squeeze?.tsrc=rss",
+   "source": "Yahoo MSFT"
+  },
+  {
+   "date": "2026-12-28",
+   "title": "CRWV, NBIS, ORCL: OpenAI Suppliers Plunge Premarket As AI Lab Reportedly Misses Internal Q4 Target",
+   "url": "https://stocktwits.com/news-articles/markets/equity/crwv-nbis-orcl-open-ai-suppliers-plunge-premarket-as-ai-lab-reportedly-misses-internal-q4-target/cNdMinYRa91?.tsrc=rss",
+   "source": "Yahoo ORCL"
+  },
+  {
+   "date": "2026-12-28",
+   "title": "Will Dividends and Buybacks Keep Microsoft Stock Appealing Amid Capex?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/dividends-buybacks-keep-microsoft-stock-135200129.html?.tsrc=rss",
+   "source": "Yahoo ORCL"
+  },
+  {
+   "date": "2026-12-28",
+   "title": "Trump could hike tariffs on Canadian vehicles and auto parts to 50% on Jan. 1",
+   "url": "https://www.cnbc.com/2026/12/28/trump-canada-auto-tariffs-jan-1.html",
+   "source": "CNBC"
+  },
+  {
+   "date": "2026-12-28",
+   "title": "Trump says he will let export control bill become law without his signature",
+   "url": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
+   "source": "CNBC"
+  },
+  {
+   "date": "2026-12-28",
+   "title": "US Natural Gas Plunges by Most in Nearly a Year on Warm Weather",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-28/us-natural-gas-plunges-by-most-in-10-months-on-warm-forecasts",
+   "source": "Bloomberg"
+  },
   {
    "date": "2026-12-28",
    "title": "3 Chip Stocks Tied To Non China AI Demand After New US Export Curbs",
@@ -270,60 +360,6 @@
    "title": "S&P 500 Today: What Investors Need to Know as Rate Hike Fears Grow",
    "url": "https://247wallst.com/investing/2026/12/23/sp-500-today-what-investors-need-to-know-as-rate-hike-fears-grow/?.tsrc=rss",
    "source": "Yahoo NVDA"
-  },
-  {
-   "date": "2026-12-23",
-   "title": "Three Semis Drive “About 40% of Earnings Growth Next Year,” per Bryn Talkington. Micron, Nvidia and Broadcom Can’t Slip",
-   "url": "https://www.tikr.com/blog/three-semis-drive-about-40-of-earnings-growth-next-year-per-bryn-talkington-micron-nvidia-and-broadcom-cant-slip?ref=yahoofinance&tlnk=yf-261223-pg692282&.tsrc=rss",
-   "source": "Yahoo AVGO"
-  },
-  {
-   "date": "2026-12-23",
-   "title": "Congress Passed a Bill Meant to Tighten Export Controls of Tech. Company Stocks Are Feeling It.",
-   "url": "https://www.ibtimes.com/house-passes-match-act-ai-chip-export-controls-3811209?.tsrc=rss",
-   "source": "Yahoo AMD"
-  },
-  {
-   "date": "2026-12-23",
-   "title": "Forget Nvidia: Anthropic Has More to Lose From S&P’s Credit Rating Cut",
-   "url": "https://www.tikr.com/blog/forget-nvidia-anthropic-has-more-to-lose-from-sps-credit-rating-cut?ref=yahoofinance&tlnk=yf-261223-932wj4m6&.tsrc=rss",
-   "source": "Yahoo ANT"
-  },
-  {
-   "date": "2026-12-23",
-   "title": "Dan Ives Raises His SpaceX Stock Price Target to $250 and Still Expects a Tesla Merger in 2027",
-   "url": "https://247wallst.com/investing/2026/12/23/dan-ives-raises-his-spacex-stock-price-target-to-250-and-still-expects-a-tesla-merger-in-2027/?.tsrc=rss",
-   "source": "Yahoo ANT"
-  },
-  {
-   "date": "2026-12-23",
-   "title": "Will Heavy AI Capex Squeeze Amazon's Free Cash Flow in 2027?",
-   "url": "https://finance.yahoo.com/technology/ai/articles/heavy-ai-capex-squeeze-amazons-132600120.html?.tsrc=rss",
-   "source": "Yahoo MSFT"
-  },
-  {
-   "date": "2026-12-22",
-   "title": "Lumentum Sinks 8% With Marvell as Congress Sends Chip Export Curbs to Trump",
-   "url": "https://www.tikr.com/blog/lumentum-sinks-8-with-marvell-as-congress-sends-chip-export-curbs-to-trump?ref=yahoofinance&tlnk=yf-261222-2778vqjm&.tsrc=rss",
-   "source": "Yahoo LITE"
-  },
-  {
-   "date": "2026-12-22",
-   "title": "COHR Stock Plunges As Chip Export Curbs Rattle AI Infrastructure Trade — LITE, AXTI, AAOI Also Fall",
-   "url": "https://stocktwits.com/news-articles/markets/equity/cohr-stock-plunges-as-chip-export-curbs-rattle-ai-infrastructure-trade-lite-axti-aaoi-also-fall/cNdhNzMRaI3?.tsrc=rss",
-   "source": "Yahoo LITE"
-  },
-  {
-   "date": "2026-12-22",
-   "title": "Bloom Energy Falls 3%, Vertiv Down 7% as Chip Export Curbs Hit AI Infrastructure Stocks",
-   "url": "https://www.tikr.com/blog/bloom-energy-falls-3-vertiv-down-7-as-chip-export-curbs-hit-ai-infrastructure-stocks?ref=yahoofinance&tlnk=yf-261222-wg9529g4&.tsrc=rss",
-   "source": "Yahoo VRT"
-  },
-  {
-   "date": "2026-12-22",
-   "title": "Are More Oracle Layoffs Coming? Some Execs Want to Cut Workforce to Below 100,000",
-   "url": "https://www.barchart.com/story/news/9402940/are-more-oracle-layoffs-coming-some-execs-want-to-cut-workforce-to-below-100-000?.tsrc=rss",
-   "source": "Yahoo ORCL"
   }
  ]
 }
