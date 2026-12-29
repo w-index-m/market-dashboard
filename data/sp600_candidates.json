@@ -1,30 +1,57 @@
 {
- "generated_at": "2026-12-29T00:52:20Z",
+ "generated_at": "2026-12-29T22:36:19Z",
  "universe_source": "SPSM",
  "universe_size": 606,
  "candidates": {
   "MTCH": {
    "name": "MATCH GROUP INC",
-   "price": 43.28,
-   "market_cap": 9847475200,
+   "price": 42.38,
+   "market_cap": 9642699776,
    "gross_margin": 75.9,
    "insider_pct": 0.8,
    "roe": null,
    "debt_ebitda": 3.14
   },
-  "PTGX": {
-   "name": "PROTAGONIST THERAPEUTICS INC",
-   "price": 149.41,
-   "market_cap": 9752007680,
-   "gross_margin": 99.8,
-   "insider_pct": 0.7,
-   "roe": 39.6,
-   "debt_ebitda": 0.03
+  "VSAT": {
+   "name": "VIASAT INC",
+   "price": 60.5,
+   "market_cap": 8420969984,
+   "gross_margin": 32.8,
+   "insider_pct": 4.8,
+   "roe": -1.3,
+   "debt_ebitda": 5.07
+  },
+  "MBGL": {
+   "name": "MOBILITY GLOBAL INC",
+   "price": 25.14,
+   "market_cap": 7418239488,
+   "gross_margin": 72.8,
+   "insider_pct": 0.6,
+   "roe": null,
+   "debt_ebitda": 2.86
+  },
+  "KMX": {
+   "name": "CARMAX INC",
+   "price": 60.91,
+   "market_cap": 8583950848,
+   "gross_margin": 11.6,
+   "insider_pct": 0.5,
+   "roe": 5.0,
+   "debt_ebitda": 15.21
+  },
+  "RHP": {
+   "name": "RYMAN HOSPITALITY PROPERTIES",
+   "price": 131.78,
+   "market_cap": 9091476480,
+   "gross_margin": 35.1,
+   "insider_pct": 2.9,
+   "roe": 18.6,
+   "debt_ebitda": 5.64
   },
   "ALKS": {
    "name": "ALKERMES PLC",
-   "price": 66.84,
-   "market_cap": 11232029696,
+   "price": 66.76,
+   "market_cap": 11218586624,
    "gross_margin": 87.0,
    "insider_pct": 1.4,
    "roe": -0.0,
@@ -32,44 +59,26 @@
   },
   "FSS": {
    "name": "FEDERAL SIGNAL CORP",
-   "price": 122.9,
-   "market_cap": 7498923008,
+   "price": 122.41,
+   "market_cap": 7469025280,
    "gross_margin": 29.1,
    "insider_pct": 2.5,
    "roe": 20.5,
    "debt_ebitda": 0.87
   },
-  "VSAT": {
-   "name": "VIASAT INC",
-   "price": 59.72,
-   "market_cap": 8312401920,
-   "gross_margin": 32.8,
-   "insider_pct": 4.8,
-   "roe": -1.3,
-   "debt_ebitda": 5.07
-  },
-  "RHP": {
-   "name": "RYMAN HOSPITALITY PROPERTIES",
-   "price": 129.74,
-   "market_cap": 8950737920,
-   "gross_margin": 35.1,
-   "insider_pct": 2.9,
-   "roe": 18.6,
-   "debt_ebitda": 5.64
-  },
-  "MBGL": {
-   "name": "MOBILITY GLOBAL INC",
-   "price": 25.5,
-   "market_cap": 7524467200,
-   "gross_margin": 72.8,
-   "insider_pct": 0.6,
-   "roe": null,
-   "debt_ebitda": 2.86
+  "PTGX": {
+   "name": "PROTAGONIST THERAPEUTICS INC",
+   "price": 150.21,
+   "market_cap": 9804223488,
+   "gross_margin": 99.8,
+   "insider_pct": 0.7,
+   "roe": 39.6,
+   "debt_ebitda": 0.03
   },
   "RAL": {
    "name": "RALLIANT CORP",
-   "price": 81.03,
-   "market_cap": 8984628224,
+   "price": 79.98,
+   "market_cap": 8868204544,
    "gross_margin": 51.6,
    "insider_pct": 0.2,
    "roe": -51.8,
@@ -77,44 +86,35 @@
   },
   "EPAM": {
    "name": "EPAM SYSTEMS INC",
-   "price": 157.47,
-   "market_cap": 8034644992,
+   "price": 158.88,
+   "market_cap": 8106587648,
    "gross_margin": 29.9,
    "insider_pct": 3.3,
    "roe": 11.6,
    "debt_ebitda": 0.19
   },
-  "KMX": {
-   "name": "CARMAX INC",
-   "price": 61.01,
-   "market_cap": 8598043648,
-   "gross_margin": 11.6,
-   "insider_pct": 0.5,
-   "roe": 5.0,
-   "debt_ebitda": 15.21
-  },
-  "ESI": {
-   "name": "ELEMENT SOLUTIONS INC",
-   "price": 31.46,
-   "market_cap": 7632289792,
-   "gross_margin": 36.7,
-   "insider_pct": 6.6,
-   "roe": 7.4,
-   "debt_ebitda": 3.54
-  },
   "AWI": {
    "name": "ARMSTRONG WORLD INDUSTRIES",
-   "price": 178.79,
-   "market_cap": 7479482880,
+   "price": 178.39,
+   "market_cap": 7462749184,
    "gross_margin": 39.6,
    "insider_pct": 1.6,
    "roe": 36.0,
    "debt_ebitda": 1.21
   },
+  "ESI": {
+   "name": "ELEMENT SOLUTIONS INC",
+   "price": 31.61,
+   "market_cap": 7668680704,
+   "gross_margin": 36.7,
+   "insider_pct": 6.6,
+   "roe": 7.4,
+   "debt_ebitda": 3.54
+  },
   "TRNO": {
    "name": "TERRENO REALTY CORP",
-   "price": 65.94,
-   "market_cap": 7236716544,
+   "price": 65.13,
+   "market_cap": 7147820544,
    "gross_margin": 75.9,
    "insider_pct": 1.9,
    "roe": 8.2,
@@ -122,26 +122,17 @@
   },
   "MOS": {
    "name": "MOSAIC CO/THE",
-   "price": 22.34,
-   "market_cap": 7101967360,
+   "price": 22.06,
+   "market_cap": 7012954112,
    "gross_margin": 7.6,
    "insider_pct": 0.3,
    "roe": -9.0,
    "debt_ebitda": 5.0
   },
-  "SUPN": {
-   "name": "SUPERNUS INC",
-   "price": 33.6,
-   "market_cap": 6979529216,
-   "gross_margin": 85.7,
-   "insider_pct": 2.1,
-   "roe": null,
-   "debt_ebitda": 0.77
-  },
   "POOL": {
    "name": "POOL CORP",
-   "price": 198.98,
-   "market_cap": 7107983360,
+   "price": 199.37,
+   "market_cap": 7121914880,
    "gross_margin": 29.4,
    "insider_pct": 3.6,
    "roe": 30.4,
@@ -149,8 +140,8 @@
   },
   "SM": {
    "name": "SM ENERGY CO",
-   "price": 29.92,
-   "market_cap": 7031777280,
+   "price": 30.19,
+   "market_cap": 7095232512,
    "gross_margin": 85.4,
    "insider_pct": 0.9,
    "roe": 15.0,
@@ -158,8 +149,8 @@
   },
   "JXN": {
    "name": "JACKSON FINANCIAL INC A",
-   "price": 113.94,
-   "market_cap": 7526782464,
+   "price": 113.18,
+   "market_cap": 7476577792,
    "gross_margin": 49.2,
    "insider_pct": 1.8,
    "roe": 9.5,
@@ -167,17 +158,26 @@
   },
   "LW": {
    "name": "LAMB WESTON HOLDINGS INC",
-   "price": 50.73,
-   "market_cap": 6989602304,
+   "price": 50.49,
+   "market_cap": 6956535296,
    "gross_margin": 20.2,
    "insider_pct": 2.7,
    "roe": 14.2,
    "debt_ebitda": 3.7
   },
+  "SUPN": {
+   "name": "SUPERNUS INC",
+   "price": 33.9,
+   "market_cap": 7041847296,
+   "gross_margin": 85.7,
+   "insider_pct": 2.1,
+   "roe": null,
+   "debt_ebitda": 0.77
+  },
   "LNC": {
    "name": "LINCOLN NATIONAL CORP",
-   "price": 39.95,
-   "market_cap": 7607401984,
+   "price": 39.76,
+   "market_cap": 7571220992,
    "gross_margin": 25.8,
    "insider_pct": 0.3,
    "roe": 33.3,
@@ -185,8 +185,8 @@
   },
   "ZWS": {
    "name": "ZURN ELKAY WATER SOLUTIONS C",
-   "price": 46.48,
-   "market_cap": 7673521664,
+   "price": 45.99,
+   "market_cap": 7592626176,
    "gross_margin": 47.7,
    "insider_pct": 11.7,
    "roe": 17.6,
@@ -194,53 +194,35 @@
   },
   "JBTM": {
    "name": "JBT MAREL CORP",
-   "price": 130.89,
-   "market_cap": 6685583872,
+   "price": 130.34,
+   "market_cap": 6657490944,
    "gross_margin": 35.5,
    "insider_pct": 0.7,
    "roe": 4.5,
    "debt_ebitda": 2.64
   },
-  "MHK": {
-   "name": "MOHAWK INDUSTRIES INC",
-   "price": 136.54,
-   "market_cap": 7937542656,
-   "gross_margin": 25.8,
-   "insider_pct": 18.8,
-   "roe": 6.2,
-   "debt_ebitda": 1.47
-  },
-  "MAC": {
-   "name": "MACERICH CO/THE",
-   "price": 22.99,
-   "market_cap": 6783369728,
-   "gross_margin": 53.8,
-   "insider_pct": 0.4,
-   "roe": -3.7,
-   "debt_ebitda": 9.91
-  },
-  "TTD": {
-   "name": "TRADE DESK INC/THE  CLASS A",
-   "price": 15.24,
-   "market_cap": 7206810112,
-   "gross_margin": 75.7,
-   "insider_pct": 2.6,
-   "roe": 12.4,
-   "debt_ebitda": 0.86
-  },
   "TFX": {
    "name": "TELEFLEX INC",
-   "price": 163.02,
-   "market_cap": 6465579008,
+   "price": 161.18,
+   "market_cap": 6392601600,
    "gross_margin": 58.5,
    "insider_pct": 0.7,
    "roe": 2.4,
    "debt_ebitda": 3.64
   },
+  "TTD": {
+   "name": "TRADE DESK INC/THE  CLASS A",
+   "price": 14.79,
+   "market_cap": 6994010624,
+   "gross_margin": 75.7,
+   "insider_pct": 2.6,
+   "roe": 12.4,
+   "debt_ebitda": 0.86
+  },
   "CAG": {
    "name": "CONAGRA BRANDS INC",
-   "price": 13.75,
-   "market_cap": 6564408320,
+   "price": 13.77,
+   "market_cap": 6573956608,
    "gross_margin": 23.8,
    "insider_pct": 0.7,
    "roe": -24.9,
@@ -248,26 +230,71 @@
   },
   "EMN": {
    "name": "EASTMAN CHEMICAL CO",
-   "price": 56.32,
-   "market_cap": 6438875648,
+   "price": 56.79,
+   "market_cap": 6492609024,
    "gross_margin": 20.3,
    "insider_pct": 0.9,
    "roe": 10.3,
    "debt_ebitda": 3.64
   },
+  "MAC": {
+   "name": "MACERICH CO/THE",
+   "price": 23.0,
+   "market_cap": 6786320384,
+   "gross_margin": 53.8,
+   "insider_pct": 0.4,
+   "roe": -3.7,
+   "debt_ebitda": 9.91
+  },
   "EPRT": {
    "name": "ESSENTIAL PROPERTIES REALTY",
-   "price": 29.07,
-   "market_cap": 6420054528,
+   "price": 28.92,
+   "market_cap": 6386927616,
    "gross_margin": 98.4,
    "insider_pct": 0.6,
    "roe": 6.2,
    "debt_ebitda": 5.11
   },
+  "ARE": {
+   "name": "ALEXANDRIA REAL ESTATE EQUIT",
+   "price": 40.24,
+   "market_cap": 7008224256,
+   "gross_margin": 67.7,
+   "insider_pct": 1.3,
+   "roe": -6.2,
+   "debt_ebitda": 7.8
+  },
+  "MHK": {
+   "name": "MOHAWK INDUSTRIES INC",
+   "price": 136.01,
+   "market_cap": 7906732032,
+   "gross_margin": 25.8,
+   "insider_pct": 18.8,
+   "roe": 6.2,
+   "debt_ebitda": 1.47
+  },
+  "BOX": {
+   "name": "BOX INC   CLASS A",
+   "price": 45.63,
+   "market_cap": 6306682368,
+   "gross_margin": 79.4,
+   "insider_pct": 3.3,
+   "roe": 75.1,
+   "debt_ebitda": 4.74
+  },
+  "CZR": {
+   "name": "CAESARS ENTERTAINMENT INC",
+   "price": 29.87,
+   "market_cap": 6087718400,
+   "gross_margin": 49.7,
+   "insider_pct": 0.8,
+   "roe": -12.6,
+   "debt_ebitda": 7.51
+  },
   "LYFT": {
    "name": "LYFT INC A",
-   "price": 15.99,
-   "market_cap": 6042561024,
+   "price": 15.65,
+   "market_cap": 5914076160,
    "gross_margin": 40.0,
    "insider_pct": 1.3,
    "roe": 158.1,
@@ -275,494 +302,548 @@
   },
   "VSXY": {
    "name": "VICTORIA S SECRET + CO",
-   "price": 76.41,
-   "market_cap": 6102703616,
+   "price": 79.28,
+   "market_cap": 6331923968,
    "gross_margin": 38.2,
    "insider_pct": 10.4,
    "roe": 51.4,
    "debt_ebitda": 3.9
   },
-  "BOX": {
-   "name": "BOX INC   CLASS A",
-   "price": 45.08,
-   "market_cap": 6230665216,
-   "gross_margin": 79.4,
-   "insider_pct": 3.3,
-   "roe": 75.1,
-   "debt_ebitda": 4.74
-  },
-  "ARE": {
-   "name": "ALEXANDRIA REAL ESTATE EQUIT",
-   "price": 40.66,
-   "market_cap": 7081371648,
-   "gross_margin": 67.7,
-   "insider_pct": 1.3,
-   "roe": -6.2,
-   "debt_ebitda": 7.8
-  },
-  "OUT": {
-   "name": "OUTFRONT MEDIA INC",
-   "price": 34.24,
-   "market_cap": 6031967744,
-   "gross_margin": 51.9,
-   "insider_pct": 1.1,
-   "roe": 36.5,
-   "debt_ebitda": 8.31
-  },
-  "CWST": {
-   "name": "CASELLA WASTE SYSTEMS INC A",
-   "price": 98.03,
-   "market_cap": 6239035392,
-   "gross_margin": 32.9,
-   "insider_pct": 0.5,
-   "roe": -0.7,
-   "debt_ebitda": 3.41
-  },
-  "CZR": {
-   "name": "CAESARS ENTERTAINMENT INC",
-   "price": 29.82,
-   "market_cap": 6077527552,
-   "gross_margin": 49.7,
-   "insider_pct": 0.8,
-   "roe": -12.6,
-   "debt_ebitda": 7.51
-  },
-  "FTDR": {
-   "name": "FRONTDOOR INC",
-   "price": 87.74,
-   "market_cap": 5930213888,
-   "gross_margin": 55.0,
-   "insider_pct": 0.7,
-   "roe": 90.3,
-   "debt_ebitda": 2.23
-  },
-  "GVA": {
-   "name": "GRANITE CONSTRUCTION INC",
-   "price": 136.2,
-   "market_cap": 6010545664,
-   "gross_margin": 16.1,
-   "insider_pct": 0.9,
-   "roe": -21.7,
-   "debt_ebitda": 3.12
-  },
-  "ETSY": {
-   "name": "ETSY INC",
-   "price": 73.68,
-   "market_cap": 6351649792,
-   "gross_margin": 71.4,
-   "insider_pct": 1.4,
-   "roe": null,
-   "debt_ebitda": 6.06
-  },
-  "PI": {
-   "name": "IMPINJ INC",
-   "price": 201.83,
-   "market_cap": 6228388864,
-   "gross_margin": 53.5,
-   "insider_pct": 2.6,
-   "roe": -3.8,
-   "debt_ebitda": 16.58
-  },
   "TENB": {
    "name": "TENABLE HOLDINGS INC",
-   "price": 57.96,
-   "market_cap": 6057261568,
+   "price": 59.51,
+   "market_cap": 6219248640,
    "gross_margin": 78.1,
    "insider_pct": 1.5,
    "roe": 9.9,
    "debt_ebitda": 14.99
   },
-  "MATX": {
-   "name": "MATSON INC",
-   "price": 197.43,
-   "market_cap": 5851089408,
-   "gross_margin": 24.6,
-   "insider_pct": 1.7,
-   "roe": 19.2,
-   "debt_ebitda": 0.91
+  "GVA": {
+   "name": "GRANITE CONSTRUCTION INC",
+   "price": 135.03,
+   "market_cap": 5958913024,
+   "gross_margin": 16.1,
+   "insider_pct": 0.9,
+   "roe": -21.7,
+   "debt_ebitda": 3.12
   },
-  "ESE": {
-   "name": "ESCO TECHNOLOGIES INC",
-   "price": 224.64,
-   "market_cap": 6973377024,
-   "gross_margin": 41.6,
-   "insider_pct": 17.0,
-   "roe": 9.1,
-   "debt_ebitda": 0.25
+  "OUT": {
+   "name": "OUTFRONT MEDIA INC",
+   "price": 34.38,
+   "market_cap": 6056631296,
+   "gross_margin": 51.9,
+   "insider_pct": 1.1,
+   "roe": 36.5,
+   "debt_ebitda": 8.31
   },
-  "GTES": {
-   "name": "GATES INDUSTRIAL CORP LTD",
-   "price": 23.28,
-   "market_cap": 5846478848,
-   "gross_margin": 41.2,
-   "insider_pct": 2.1,
-   "roe": 10.3,
-   "debt_ebitda": 3.07
+  "FTDR": {
+   "name": "FRONTDOOR INC",
+   "price": 87.47,
+   "market_cap": 5911965184,
+   "gross_margin": 55.0,
+   "insider_pct": 0.7,
+   "roe": 90.3,
+   "debt_ebitda": 2.23
+  },
+  "CWST": {
+   "name": "CASELLA WASTE SYSTEMS INC A",
+   "price": 98.19,
+   "market_cap": 6249218560,
+   "gross_margin": 32.9,
+   "insider_pct": 0.5,
+   "roe": -0.7,
+   "debt_ebitda": 3.41
+  },
+  "PI": {
+   "name": "IMPINJ INC",
+   "price": 199.99,
+   "market_cap": 6171607552,
+   "gross_margin": 53.5,
+   "insider_pct": 2.6,
+   "roe": -3.8,
+   "debt_ebitda": 16.58
   },
   "VSNT": {
    "name": "VERSANT MEDIA GROUP INC",
-   "price": 43.37,
-   "market_cap": 5928361984,
+   "price": 41.99,
+   "market_cap": 5739726336,
    "gross_margin": 56.0,
    "insider_pct": 0.2,
    "roe": 7.9,
    "debt_ebitda": 1.53
   },
-  "MSGK": {
-   "name": "MSG KNICKERBOCKERS CORP",
-   "price": 332.54,
-   "market_cap": 8020538368,
-   "gross_margin": 33.9,
-   "insider_pct": 3.6,
+  "ETSY": {
+   "name": "ETSY INC",
+   "price": 74.8,
+   "market_cap": 6448200704,
+   "gross_margin": 71.4,
+   "insider_pct": 1.4,
    "roe": null,
-   "debt_ebitda": 32.63
+   "debt_ebitda": 6.06
   },
-  "TAP": {
-   "name": "MOLSON COORS BEVERAGE CO   B",
-   "price": 36.71,
-   "market_cap": 6804330496,
-   "gross_margin": 35.9,
-   "insider_pct": 12.9,
-   "roe": 8.0,
-   "debt_ebitda": 2.85
+  "ESE": {
+   "name": "ESCO TECHNOLOGIES INC",
+   "price": 219.48,
+   "market_cap": 6813197824,
+   "gross_margin": 41.6,
+   "insider_pct": 17.0,
+   "roe": 9.1,
+   "debt_ebitda": 0.25
   },
-  "NPO": {
-   "name": "ENPRO INC",
-   "price": 264.81,
-   "market_cap": 5606724608,
-   "gross_margin": 43.6,
-   "insider_pct": 0.7,
-   "roe": 4.0,
-   "debt_ebitda": 1.66
+  "MATX": {
+   "name": "MATSON INC",
+   "price": 200.11,
+   "market_cap": 5930514944,
+   "gross_margin": 24.6,
+   "insider_pct": 1.7,
+   "roe": 19.2,
+   "debt_ebitda": 0.91
   },
   "LGND": {
    "name": "LIGAND PHARMACEUTICALS",
-   "price": 288.98,
-   "market_cap": 5780463104,
+   "price": 287.11,
+   "market_cap": 5743056896,
    "gross_margin": 86.1,
    "insider_pct": 2.3,
    "roe": 5.4,
    "debt_ebitda": 16.15
   },
-  "RELY": {
-   "name": "REMITLY GLOBAL INC",
-   "price": 27.06,
-   "market_cap": 5791180288,
-   "gross_margin": 62.5,
-   "insider_pct": 5.2,
-   "roe": 35.9,
-   "debt_ebitda": 0.14
+  "TAP": {
+   "name": "MOLSON COORS BEVERAGE CO   B",
+   "price": 36.87,
+   "market_cap": 6833987072,
+   "gross_margin": 35.9,
+   "insider_pct": 12.9,
+   "roe": 8.0,
+   "debt_ebitda": 2.85
+  },
+  "GTES": {
+   "name": "GATES INDUSTRIAL CORP LTD",
+   "price": 23.12,
+   "market_cap": 5806296576,
+   "gross_margin": 41.2,
+   "insider_pct": 2.1,
+   "roe": 10.3,
+   "debt_ebitda": 3.07
+  },
+  "MSGK": {
+   "name": "MSG KNICKERBOCKERS CORP",
+   "price": 333.78,
+   "market_cap": 8050445824,
+   "gross_margin": 33.9,
+   "insider_pct": 3.6,
+   "roe": null,
+   "debt_ebitda": 32.63
   },
   "VSEC": {
    "name": "VSE CORP",
-   "price": 199.78,
-   "market_cap": 5608095744,
+   "price": 195.76,
+   "market_cap": 5495248896,
    "gross_margin": 16.6,
    "insider_pct": 1.7,
    "roe": 6.4,
    "debt_ebitda": 3.7
   },
-  "LFST": {
-   "name": "LIFESTANCE HEALTH GROUP INC",
-   "price": 14.52,
-   "market_cap": 5505110528,
-   "gross_margin": 34.4,
-   "insider_pct": 2.8,
-   "roe": 4.8,
-   "debt_ebitda": 2.9
-  },
-  "VCTR": {
-   "name": "VICTORY CAPITAL HOLDING   A",
-   "price": 107.26,
-   "market_cap": 6835515392,
-   "gross_margin": 57.8,
-   "insider_pct": 12.1,
-   "roe": 18.9,
-   "debt_ebitda": 1.21
-  },
-  "CON": {
-   "name": "CONCENTRA GROUP HOLDINGS PAR",
-   "price": 46.1,
-   "market_cap": 5795587584,
-   "gross_margin": 29.9,
-   "insider_pct": 8.6,
-   "roe": 47.2,
-   "debt_ebitda": 4.43
-  },
-  "ADT": {
-   "name": "ADT INC",
-   "price": 9.97,
-   "market_cap": 7292608000,
-   "gross_margin": 80.0,
-   "insider_pct": 1.8,
-   "roe": 17.1,
-   "debt_ebitda": 2.94
+  "NPO": {
+   "name": "ENPRO INC",
+   "price": 263.6,
+   "market_cap": 5581106176,
+   "gross_margin": 43.6,
+   "insider_pct": 0.7,
+   "roe": 4.0,
+   "debt_ebitda": 1.66
   },
   "NE": {
    "name": "NOBLE CORP PLC",
-   "price": 42.39,
-   "market_cap": 6768064000,
+   "price": 42.52,
+   "market_cap": 6788819968,
    "gross_margin": 34.1,
    "insider_pct": 21.2,
    "roe": 1.2,
    "debt_ebitda": 2.14
   },
-  "RNG": {
-   "name": "RINGCENTRAL INC CLASS A",
-   "price": 70.64,
-   "market_cap": 5956146176,
-   "gross_margin": 72.2,
-   "insider_pct": 0.9,
-   "roe": null,
-   "debt_ebitda": 2.35
+  "CON": {
+   "name": "CONCENTRA GROUP HOLDINGS PAR",
+   "price": 45.89,
+   "market_cap": 5769186816,
+   "gross_margin": 29.9,
+   "insider_pct": 8.6,
+   "roe": 47.2,
+   "debt_ebitda": 4.43
   },
-  "AGX": {
-   "name": "ARGAN INC",
-   "price": 361.95,
-   "market_cap": 5006029824,
-   "gross_margin": 20.7,
-   "insider_pct": 4.2,
-   "roe": 44.4,
-   "debt_ebitda": 0.03
-  },
-  "MGY": {
-   "name": "MAGNOLIA OIL + GAS CORP   A",
-   "price": 22.52,
-   "market_cap": 6121713152,
-   "gross_margin": 83.7,
-   "insider_pct": 4.0,
-   "roe": 13.9,
-   "debt_ebitda": 1.69
-  },
-  "SXT": {
-   "name": "SENSIENT TECHNOLOGIES CORP",
-   "price": 123.46,
-   "market_cap": 5254671872,
-   "gross_margin": 35.3,
-   "insider_pct": 1.3,
-   "roe": 13.7,
-   "debt_ebitda": 2.45
-  },
-  "PECO": {
-   "name": "PHILLIPS EDISON + COMPANY IN",
-   "price": 40.29,
-   "market_cap": 5697006080,
-   "gross_margin": 71.1,
-   "insider_pct": 0.6,
-   "roe": 7.6,
-   "debt_ebitda": 5.35
-  },
-  "BCPC": {
-   "name": "BALCHEM CORP",
-   "price": 160.37,
-   "market_cap": 5096129536,
-   "gross_margin": 36.5,
-   "insider_pct": 0.6,
-   "roe": 13.0,
-   "debt_ebitda": 0.51
-  },
-  "MMSI": {
-   "name": "MERIT MEDICAL SYSTEMS INC",
-   "price": 85.88,
-   "market_cap": 5145503744,
-   "gross_margin": 49.0,
-   "insider_pct": 2.4,
-   "roe": 9.8,
-   "debt_ebitda": 2.36
-  },
-  "PTCT": {
-   "name": "PTC THERAPEUTICS INC",
-   "price": 60.74,
-   "market_cap": 5074480128,
-   "gross_margin": 55.2,
-   "insider_pct": 7.3,
-   "roe": null,
-   "debt_ebitda": 9.5
-  },
-  "BLDR": {
-   "name": "BUILDERS FIRSTSOURCE INC",
-   "price": 46.75,
-   "market_cap": 5030595584,
-   "gross_margin": 28.5,
-   "insider_pct": 2.7,
-   "roe": 1.0,
-   "debt_ebitda": 5.91
+  "RELY": {
+   "name": "REMITLY GLOBAL INC",
+   "price": 26.81,
+   "market_cap": 5737676800,
+   "gross_margin": 62.5,
+   "insider_pct": 5.2,
+   "roe": 35.9,
+   "debt_ebitda": 0.14
   },
   "YOU": {
    "name": "CLEAR SECURE INC  CLASS A",
-   "price": 58.12,
-   "market_cap": 8768877568,
+   "price": 59.76,
+   "market_cap": 9016312832,
    "gross_margin": 67.5,
    "insider_pct": 6.9,
    "roe": 169.0,
    "debt_ebitda": 0.36
   },
-  "MYRG": {
-   "name": "MYR GROUP INC/DELAWARE",
-   "price": 323.3,
-   "market_cap": 5033783296,
-   "gross_margin": 13.0,
-   "insider_pct": 1.9,
-   "roe": 26.9,
-   "debt_ebitda": 0.83
+  "ADT": {
+   "name": "ADT INC",
+   "price": 9.99,
+   "market_cap": 7307236864,
+   "gross_margin": 80.0,
+   "insider_pct": 1.8,
+   "roe": 17.1,
+   "debt_ebitda": 2.94
+  },
+  "VCTR": {
+   "name": "VICTORY CAPITAL HOLDING   A",
+   "price": 107.49,
+   "market_cap": 6850172928,
+   "gross_margin": 57.8,
+   "insider_pct": 12.1,
+   "roe": 18.9,
+   "debt_ebitda": 1.21
+  },
+  "MGY": {
+   "name": "MAGNOLIA OIL + GAS CORP   A",
+   "price": 22.81,
+   "market_cap": 6200544768,
+   "gross_margin": 83.7,
+   "insider_pct": 4.0,
+   "roe": 13.9,
+   "debt_ebitda": 1.69
+  },
+  "LFST": {
+   "name": "LIFESTANCE HEALTH GROUP INC",
+   "price": 14.7,
+   "market_cap": 5573355520,
+   "gross_margin": 34.4,
+   "insider_pct": 2.8,
+   "roe": 4.8,
+   "debt_ebitda": 2.9
+  },
+  "RNG": {
+   "name": "RINGCENTRAL INC CLASS A",
+   "price": 72.03,
+   "market_cap": 6073346560,
+   "gross_margin": 72.2,
+   "insider_pct": 0.9,
+   "roe": null,
+   "debt_ebitda": 2.35
+  },
+  "SXT": {
+   "name": "SENSIENT TECHNOLOGIES CORP",
+   "price": 122.48,
+   "market_cap": 5212961792,
+   "gross_margin": 35.3,
+   "insider_pct": 1.3,
+   "roe": 13.7,
+   "debt_ebitda": 2.45
   },
   "PLXS": {
    "name": "PLEXUS CORP",
-   "price": 193.3,
-   "market_cap": 5112644608,
+   "price": 192.36,
+   "market_cap": 5087781888,
    "gross_margin": 10.1,
    "insider_pct": 1.5,
    "roe": 13.4,
    "debt_ebitda": 0.86
   },
-  "SKY": {
-   "name": "CHAMPION HOMES INC",
-   "price": 94.03,
-   "market_cap": 5055253504,
-   "gross_margin": 25.4,
-   "insider_pct": 0.8,
-   "roe": 12.3,
-   "debt_ebitda": 0.4
+  "PECO": {
+   "name": "PHILLIPS EDISON + COMPANY IN",
+   "price": 40.24,
+   "market_cap": 5689936384,
+   "gross_margin": 71.1,
+   "insider_pct": 0.6,
+   "roe": 7.6,
+   "debt_ebitda": 5.35
+  },
+  "MMSI": {
+   "name": "MERIT MEDICAL SYSTEMS INC",
+   "price": 85.12,
+   "market_cap": 5099968512,
+   "gross_margin": 49.0,
+   "insider_pct": 2.4,
+   "roe": 9.8,
+   "debt_ebitda": 2.36
+  },
+  "AGX": {
+   "name": "ARGAN INC",
+   "price": 362.41,
+   "market_cap": 5012391936,
+   "gross_margin": 20.7,
+   "insider_pct": 4.2,
+   "roe": 44.4,
+   "debt_ebitda": 0.03
   },
   "NSIT": {
    "name": "INSIGHT ENTERPRISES INC",
-   "price": 175.91,
-   "market_cap": 5068047872,
+   "price": 177.03,
+   "market_cap": 5100315648,
    "gross_margin": 22.0,
    "insider_pct": 1.3,
    "roe": 11.5,
    "debt_ebitda": 2.67
   },
-  "AROC": {
-   "name": "ARCHROCK INC",
-   "price": 28.49,
-   "market_cap": 4995836928,
-   "gross_margin": 67.5,
-   "insider_pct": 2.7,
-   "roe": 22.6,
-   "debt_ebitda": 2.73
+  "BCPC": {
+   "name": "BALCHEM CORP",
+   "price": 158.925,
+   "market_cap": 5050211328,
+   "gross_margin": 36.5,
+   "insider_pct": 0.6,
+   "roe": 13.0,
+   "debt_ebitda": 0.51
+  },
+  "SKY": {
+   "name": "CHAMPION HOMES INC",
+   "price": 92.87,
+   "market_cap": 4992889856,
+   "gross_margin": 25.4,
+   "insider_pct": 0.8,
+   "roe": 12.3,
+   "debt_ebitda": 0.4
+  },
+  "PTCT": {
+   "name": "PTC THERAPEUTICS INC",
+   "price": 60.2,
+   "market_cap": 5029366272,
+   "gross_margin": 55.2,
+   "insider_pct": 7.3,
+   "roe": null,
+   "debt_ebitda": 9.5
   },
   "CVCO": {
    "name": "CAVCO INDUSTRIES INC",
-   "price": 661.43,
-   "market_cap": 5046982656,
+   "price": 656.43,
+   "market_cap": 5008830464,
    "gross_margin": 21.5,
    "insider_pct": 1.6,
    "roe": 16.6,
    "debt_ebitda": 0.16
   },
-  "LUMN": {
-   "name": "LUMEN TECHNOLOGIES INC",
-   "price": 5.04,
-   "market_cap": 5196454912,
-   "gross_margin": 48.4,
-   "insider_pct": 10.0,
-   "roe": null,
-   "debt_ebitda": 6.14
+  "MYRG": {
+   "name": "MYR GROUP INC/DELAWARE",
+   "price": 322.74,
+   "market_cap": 5025064448,
+   "gross_margin": 13.0,
+   "insider_pct": 1.9,
+   "roe": 26.9,
+   "debt_ebitda": 0.83
   },
-  "MRCY": {
-   "name": "MERCURY SYSTEMS INC",
-   "price": 86.2,
-   "market_cap": 5251493376,
-   "gross_margin": 30.4,
-   "insider_pct": 1.2,
-   "roe": -0.3,
-   "debt_ebitda": 4.12
+  "BLDR": {
+   "name": "BUILDERS FIRSTSOURCE INC",
+   "price": 46.79,
+   "market_cap": 5034899968,
+   "gross_margin": 28.5,
+   "insider_pct": 2.7,
+   "roe": 1.0,
+   "debt_ebitda": 5.91
+  },
+  "AROC": {
+   "name": "ARCHROCK INC",
+   "price": 28.43,
+   "market_cap": 4985315840,
+   "gross_margin": 67.5,
+   "insider_pct": 2.7,
+   "roe": 22.6,
+   "debt_ebitda": 2.73
   },
   "RXO": {
    "name": "RXO INC",
-   "price": 29.8,
-   "market_cap": 4916683264,
+   "price": 29.71,
+   "market_cap": 4901834240,
    "gross_margin": 14.5,
    "insider_pct": 0.8,
    "roe": -5.7,
    "debt_ebitda": 6.27
   },
-  "LQDA": {
-   "name": "LIQUIDIA CORP",
-   "price": 63.06,
-   "market_cap": 5682112000,
-   "gross_margin": 92.7,
-   "insider_pct": 9.2,
-   "roe": null,
-   "debt_ebitda": 0.57
-  },
-  "MIR": {
-   "name": "MIRION TECHNOLOGIES INC",
-   "price": 20.12,
-   "market_cap": 5055183872,
-   "gross_margin": 48.2,
-   "insider_pct": 3.4,
-   "roe": 1.6,
-   "debt_ebitda": 5.3
-  },
-  "RITM": {
-   "name": "RITHM CAPITAL CORP",
-   "price": 8.64,
-   "market_cap": 4824636928,
-   "gross_margin": 93.9,
-   "insider_pct": 0.5,
-   "roe": 5.7,
-   "debt_ebitda": null
+  "MRCY": {
+   "name": "MERCURY SYSTEMS INC",
+   "price": 86.39,
+   "market_cap": 5263068672,
+   "gross_margin": 30.4,
+   "insider_pct": 1.2,
+   "roe": -0.3,
+   "debt_ebitda": 4.12
   },
   "LKQ": {
    "name": "LKQ CORP",
-   "price": 19.12,
-   "market_cap": 4825851392,
+   "price": 19.17,
+   "market_cap": 4838471168,
    "gross_margin": 38.1,
    "insider_pct": 0.6,
    "roe": 4.0,
    "debt_ebitda": 3.9
   },
-  "IBP": {
-   "name": "INSTALLED BUILDING PRODUCTS",
-   "price": 199.36,
-   "market_cap": 5585074688,
-   "gross_margin": 33.1,
-   "insider_pct": 13.2,
-   "roe": 34.3,
-   "debt_ebitda": 2.53
-  },
-  "SITE": {
-   "name": "SITEONE LANDSCAPE SUPPLY INC",
-   "price": 110.58,
-   "market_cap": 4769529344,
-   "gross_margin": 35.3,
-   "insider_pct": 1.9,
-   "roe": 10.0,
-   "debt_ebitda": 2.77
-  },
-  "HASI": {
-   "name": "HA SUSTAINABLE INFRASTRUCTUR",
-   "price": 37.79,
-   "market_cap": 4835043840,
-   "gross_margin": 100.0,
-   "insider_pct": 2.2,
-   "roe": 5.4,
+  "RITM": {
+   "name": "RITHM CAPITAL CORP",
+   "price": 8.62,
+   "market_cap": 4813468672,
+   "gross_margin": 93.9,
+   "insider_pct": 0.5,
+   "roe": 5.7,
    "debt_ebitda": null
   },
-  "MGNI": {
-   "name": "MAGNITE INC",
-   "price": 33.19,
-   "market_cap": 4764738560,
-   "gross_margin": 66.6,
-   "insider_pct": 1.1,
-   "roe": 20.4,
-   "debt_ebitda": 2.23
+  "MIR": {
+   "name": "MIRION TECHNOLOGIES INC",
+   "price": 20.2,
+   "market_cap": 5075283968,
+   "gross_margin": 48.2,
+   "insider_pct": 3.4,
+   "roe": 1.6,
+   "debt_ebitda": 5.3
+  },
+  "INSW": {
+   "name": "INTERNATIONAL SEAWAYS INC",
+   "price": 118.14,
+   "market_cap": 6043492864,
+   "gross_margin": 74.5,
+   "insider_pct": 14.1,
+   "roe": 49.0,
+   "debt_ebitda": 0.68
   },
   "POWL": {
    "name": "POWELL INDUSTRIES INC",
-   "price": 166.14,
-   "market_cap": 6057210368,
+   "price": 161.62,
+   "market_cap": 5892418048,
    "gross_margin": 31.3,
    "insider_pct": 20.5,
    "roe": 29.9,
    "debt_ebitda": 0.01
   },
+  "LUMN": {
+   "name": "LUMEN TECHNOLOGIES INC",
+   "price": 5.12,
+   "market_cap": 5278938624,
+   "gross_margin": 48.4,
+   "insider_pct": 10.0,
+   "roe": null,
+   "debt_ebitda": 6.14
+  },
+  "HASI": {
+   "name": "HA SUSTAINABLE INFRASTRUCTUR",
+   "price": 37.4,
+   "market_cap": 4785145344,
+   "gross_margin": 100.0,
+   "insider_pct": 2.2,
+   "roe": 5.4,
+   "debt_ebitda": null
+  },
+  "SITE": {
+   "name": "SITEONE LANDSCAPE SUPPLY INC",
+   "price": 111.42,
+   "market_cap": 4805760000,
+   "gross_margin": 35.3,
+   "insider_pct": 1.9,
+   "roe": 10.0,
+   "debt_ebitda": 2.77
+  },
+  "MGNI": {
+   "name": "MAGNITE INC",
+   "price": 33.24,
+   "market_cap": 4771917312,
+   "gross_margin": 66.6,
+   "insider_pct": 1.1,
+   "roe": 20.4,
+   "debt_ebitda": 2.23
+  },
+  "IBP": {
+   "name": "INSTALLED BUILDING PRODUCTS",
+   "price": 199.99,
+   "market_cap": 5602724352,
+   "gross_margin": 33.1,
+   "insider_pct": 13.2,
+   "roe": 34.3,
+   "debt_ebitda": 2.53
+  },
+  "ECG": {
+   "name": "EVERUS CONSTRUCTION GROUP",
+   "price": 92.39,
+   "market_cap": 4717817856,
+   "gross_margin": 13.6,
+   "insider_pct": 0.3,
+   "roe": 40.3,
+   "debt_ebitda": 1.65
+  },
+  "KGS": {
+   "name": "KODIAK GAS SERVICES INC",
+   "price": 47.2,
+   "market_cap": 4785016832,
+   "gross_margin": 64.0,
+   "insider_pct": 0.6,
+   "roe": 9.6,
+   "debt_ebitda": 3.62
+  },
+  "SEI": {
+   "name": "SOLARIS ENERGY INFRASTRUCTUR",
+   "price": 73.05,
+   "market_cap": 7294845952,
+   "gross_margin": 49.8,
+   "insider_pct": 8.7,
+   "roe": 7.6,
+   "debt_ebitda": 8.34
+  },
+  "LQDA": {
+   "name": "LIQUIDIA CORP",
+   "price": 62.29,
+   "market_cap": 5612730368,
+   "gross_margin": 92.7,
+   "insider_pct": 9.2,
+   "roe": null,
+   "debt_ebitda": 0.57
+  },
+  "CSW": {
+   "name": "CSW INDUSTRIALS INC",
+   "price": 281.2,
+   "market_cap": 4581350912,
+   "gross_margin": 42.3,
+   "insider_pct": 4.0,
+   "roe": 11.2,
+   "debt_ebitda": 2.71
+  },
+  "TPC": {
+   "name": "TUTOR PERINI CORP",
+   "price": 104.04,
+   "market_cap": 5469291008,
+   "gross_margin": 11.8,
+   "insider_pct": 7.1,
+   "roe": 14.9,
+   "debt_ebitda": 1.1
+  },
+  "HRI": {
+   "name": "HERC HOLDINGS INC",
+   "price": 150.37,
+   "market_cap": 5031890944,
+   "gross_margin": 32.7,
+   "insider_pct": 2.2,
+   "roe": 6.3,
+   "debt_ebitda": 9.89
+  },
+  "HCC": {
+   "name": "WARRIOR MET COAL INC",
+   "price": 88.72,
+   "market_cap": 4684601344,
+   "gross_margin": 30.4,
+   "insider_pct": 1.8,
+   "roe": 10.4,
+   "debt_ebitda": 0.47
+  },
+  "CHEF": {
+   "name": "CHEFS  WAREHOUSE INC/THE",
+   "price": 118.66,
+   "market_cap": 5157307392,
+   "gross_margin": 24.7,
+   "insider_pct": 9.5,
+   "roe": 16.2,
+   "debt_ebitda": 3.45
+  },
   "KRMN": {
    "name": "KARMAN HOLDINGS INC",
-   "price": 37.32,
-   "market_cap": 4946158080,
+   "price": 37.03,
+   "market_cap": 4907723264,
    "gross_margin": 42.1,
    "insider_pct": 6.9,
    "roe": 12.4,
@@ -770,323 +851,269 @@
   },
   "RDN": {
    "name": "RADIAN GROUP INC",
-   "price": 37.62,
-   "market_cap": 4756576768,
+   "price": 37.22,
+   "market_cap": 4706002432,
    "gross_margin": 62.5,
    "insider_pct": 1.7,
    "roe": 12.4,
    "debt_ebitda": 1.37
   },
-  "KGS": {
-   "name": "KODIAK GAS SERVICES INC",
-   "price": 46.7,
-   "market_cap": 4734327808,
-   "gross_margin": 64.0,
-   "insider_pct": 0.6,
-   "roe": 9.6,
-   "debt_ebitda": 3.62
-  },
-  "HRI": {
-   "name": "HERC HOLDINGS INC",
-   "price": 152.27,
-   "market_cap": 5095471616,
-   "gross_margin": 32.7,
-   "insider_pct": 2.2,
-   "roe": 6.3,
-   "debt_ebitda": 9.89
-  },
-  "ECG": {
-   "name": "EVERUS CONSTRUCTION GROUP",
-   "price": 92.99,
-   "market_cap": 4748455936,
-   "gross_margin": 13.6,
-   "insider_pct": 0.3,
-   "roe": 40.3,
-   "debt_ebitda": 1.65
-  },
-  "INSW": {
-   "name": "INTERNATIONAL SEAWAYS INC",
-   "price": 111.36,
-   "market_cap": 5696659456,
-   "gross_margin": 74.5,
-   "insider_pct": 14.1,
-   "roe": 49.0,
-   "debt_ebitda": 0.68
-  },
-  "CSW": {
-   "name": "CSW INDUSTRIALS INC",
-   "price": 288.35,
-   "market_cap": 4697839616,
-   "gross_margin": 42.3,
-   "insider_pct": 4.0,
-   "roe": 11.2,
-   "debt_ebitda": 2.71
-  },
-  "PRM": {
-   "name": "PERIMETER GROUP INC",
-   "price": 30.65,
-   "market_cap": 5021142016,
-   "gross_margin": 54.5,
-   "insider_pct": 8.9,
-   "roe": 4.6,
-   "debt_ebitda": 5.83
-  },
-  "CHEF": {
-   "name": "CHEFS  WAREHOUSE INC/THE",
-   "price": 118.03,
-   "market_cap": 5129925632,
-   "gross_margin": 24.7,
-   "insider_pct": 9.5,
-   "roe": 16.2,
-   "debt_ebitda": 3.45
-  },
-  "SEI": {
-   "name": "SOLARIS ENERGY INFRASTRUCTUR",
-   "price": 71.64,
-   "market_cap": 7154041344,
-   "gross_margin": 49.8,
-   "insider_pct": 8.7,
-   "roe": 7.6,
-   "debt_ebitda": 8.34
-  },
-  "HCC": {
-   "name": "WARRIOR MET COAL INC",
-   "price": 88.45,
-   "market_cap": 4670344704,
-   "gross_margin": 30.4,
-   "insider_pct": 1.8,
-   "roe": 10.4,
-   "debt_ebitda": 0.47
-  },
-  "TPC": {
-   "name": "TUTOR PERINI CORP",
-   "price": 103.71,
-   "market_cap": 5451942912,
-   "gross_margin": 11.8,
-   "insider_pct": 7.1,
-   "roe": 14.9,
-   "debt_ebitda": 1.1
-  },
-  "AUB": {
-   "name": "ATLANTIC UNION BANKSHARES CO",
-   "price": 32.89,
-   "market_cap": 4603190272,
-   "gross_margin": 0.0,
-   "insider_pct": 0.9,
-   "roe": 10.7,
-   "debt_ebitda": null
-  },
   "PLMR": {
    "name": "PALOMAR HOLDINGS INC",
-   "price": 177.35,
-   "market_cap": 4663409152,
+   "price": 177.96,
+   "market_cap": 4679449088,
    "gross_margin": 26.2,
    "insider_pct": 2.7,
    "roe": 23.3,
    "debt_ebitda": 0.99
   },
-  "AX": {
-   "name": "AXOS FINANCIAL INC",
-   "price": 80.81,
-   "market_cap": 4583625216,
-   "gross_margin": 0.0,
-   "insider_pct": 4.3,
-   "roe": 16.7,
-   "debt_ebitda": null
-  },
   "KBR": {
    "name": "KBR INC",
-   "price": 36.64,
-   "market_cap": 4620633088,
+   "price": 36.7,
+   "market_cap": 4628199936,
    "gross_margin": 14.7,
    "insider_pct": 1.2,
    "roe": 27.4,
    "debt_ebitda": 4.0
   },
-  "BMI": {
-   "name": "BADGER METER INC",
-   "price": 159.4,
-   "market_cap": 4620503552,
-   "gross_margin": 41.6,
-   "insider_pct": 0.6,
-   "roe": 18.7,
-   "debt_ebitda": 0.11
-  },
   "COLD": {
    "name": "AMERICOLD REALTY TRUST INC",
-   "price": 16.15,
-   "market_cap": 4633408512,
+   "price": 16.11,
+   "market_cap": 4621933056,
    "gross_margin": 31.7,
    "insider_pct": 0.1,
    "roe": 7.8,
    "debt_ebitda": 6.23
   },
+  "PRM": {
+   "name": "PERIMETER GROUP INC",
+   "price": 29.62,
+   "market_cap": 4852405248,
+   "gross_margin": 54.5,
+   "insider_pct": 8.9,
+   "roe": 4.6,
+   "debt_ebitda": 5.83
+  },
   "CE": {
    "name": "CELANESE CORP",
-   "price": 44.97,
-   "market_cap": 4935581184,
+   "price": 44.61,
+   "market_cap": 4896070144,
    "gross_margin": 21.4,
    "insider_pct": 0.4,
    "roe": 6.4,
    "debt_ebitda": 7.07
   },
-  "ACIW": {
-   "name": "ACI WORLDWIDE INC",
-   "price": 43.68,
-   "market_cap": 4376497152,
-   "gross_margin": 47.0,
-   "insider_pct": 1.3,
-   "roe": 11.2,
-   "debt_ebitda": 2.79
+  "AUB": {
+   "name": "ATLANTIC UNION BANKSHARES CO",
+   "price": 32.67,
+   "market_cap": 4572399616,
+   "gross_margin": 0.0,
+   "insider_pct": 0.9,
+   "roe": 10.7,
+   "debt_ebitda": null
   },
-  "AIR": {
-   "name": "AAR CORP",
-   "price": 108.81,
-   "market_cap": 4373532160,
-   "gross_margin": 19.1,
-   "insider_pct": 2.2,
-   "roe": 12.9,
-   "debt_ebitda": 2.71
+  "BMI": {
+   "name": "BADGER METER INC",
+   "price": 158.72,
+   "market_cap": 4600792576,
+   "gross_margin": 41.6,
+   "insider_pct": 0.6,
+   "roe": 18.7,
+   "debt_ebitda": 0.11
+  },
+  "AX": {
+   "name": "AXOS FINANCIAL INC",
+   "price": 80.42,
+   "market_cap": 4561504256,
+   "gross_margin": 0.0,
+   "insider_pct": 4.3,
+   "roe": 16.7,
+   "debt_ebitda": null
   },
   "RDNT": {
    "name": "RADNET INC",
-   "price": 62.16,
-   "market_cap": 4896647680,
+   "price": 61.67,
+   "market_cap": 4858047488,
    "gross_margin": 17.0,
    "insider_pct": 9.9,
    "roe": 1.8,
    "debt_ebitda": 7.49
   },
-  "VIRT": {
-   "name": "VIRTU FINANCIAL INC CLASS A",
-   "price": 52.09,
-   "market_cap": 11290302464,
-   "gross_margin": 66.3,
-   "insider_pct": 5.4,
-   "roe": 57.0,
-   "debt_ebitda": null
-  },
-  "ABCB": {
-   "name": "AMERIS BANCORP",
-   "price": 69.58,
-   "market_cap": 4669408768,
-   "gross_margin": 0.0,
-   "insider_pct": 5.4,
-   "roe": 9.5,
-   "debt_ebitda": null
-  },
   "ITRI": {
    "name": "ITRON INC",
-   "price": 100.33,
-   "market_cap": 4400516608,
+   "price": 100.3,
+   "market_cap": 4399201280,
    "gross_margin": 40.7,
    "insider_pct": 1.7,
    "roe": 16.4,
    "debt_ebitda": 4.27
   },
+  "VIRT": {
+   "name": "VIRTU FINANCIAL INC CLASS A",
+   "price": 51.53,
+   "market_cap": 11168924672,
+   "gross_margin": 66.3,
+   "insider_pct": 5.4,
+   "roe": 57.0,
+   "debt_ebitda": null
+  },
+  "ACIW": {
+   "name": "ACI WORLDWIDE INC",
+   "price": 44.08,
+   "market_cap": 4416575488,
+   "gross_margin": 47.0,
+   "insider_pct": 1.3,
+   "roe": 11.2,
+   "debt_ebitda": 2.79
+  },
+  "ABCB": {
+   "name": "AMERIS BANCORP",
+   "price": 69.21,
+   "market_cap": 4644578304,
+   "gross_margin": 0.0,
+   "insider_pct": 5.4,
+   "roe": 9.5,
+   "debt_ebitda": null
+  },
   "EXTR": {
    "name": "EXTREME NETWORKS INC",
-   "price": 33.26,
-   "market_cap": 4363408896,
+   "price": 34.62,
+   "market_cap": 4541828608,
    "gross_margin": 61.9,
    "insider_pct": 3.0,
    "roe": 67.1,
    "debt_ebitda": 2.24
   },
-  "ATMU": {
-   "name": "ATMUS FILTRATION TECHNOLOGIE",
-   "price": 52.65,
-   "market_cap": 4275418880,
-   "gross_margin": 29.0,
-   "insider_pct": 0.5,
-   "roe": 52.5,
-   "debt_ebitda": 2.84
-  },
-  "GEO": {
-   "name": "GEO GROUP INC/THE",
-   "price": 33.13,
-   "market_cap": 4360557056,
-   "gross_margin": 26.5,
-   "insider_pct": 5.2,
-   "roe": 10.8,
-   "debt_ebitda": 3.21
-  },
-  "CDNA": {
-   "name": "CAREDX INC",
-   "price": 81.28,
-   "market_cap": 4270677504,
-   "gross_margin": 71.0,
-   "insider_pct": 3.0,
-   "roe": 33.0,
-   "debt_ebitda": 1.13
-  },
   "MTRN": {
    "name": "MATERION CORP",
-   "price": 209.0,
-   "market_cap": 4359847936,
+   "price": 210.88,
+   "market_cap": 4399065600,
    "gross_margin": 15.9,
    "insider_pct": 1.7,
    "roe": 10.5,
    "debt_ebitda": 2.12
   },
+  "GEO": {
+   "name": "GEO GROUP INC/THE",
+   "price": 33.92,
+   "market_cap": 4464536064,
+   "gross_margin": 26.5,
+   "insider_pct": 5.2,
+   "roe": 10.8,
+   "debt_ebitda": 3.21
+  },
   "CAKE": {
    "name": "CHEESECAKE FACTORY INC/THE",
-   "price": 93.67,
-   "market_cap": 4669956096,
+   "price": 95.02,
+   "market_cap": 4737261056,
    "gross_margin": 41.1,
    "insider_pct": 7.4,
    "roe": 41.6,
    "debt_ebitda": 5.64
   },
-  "ICUI": {
-   "name": "ICU MEDICAL INC",
-   "price": 169.53,
-   "market_cap": 4239962112,
-   "gross_margin": 38.9,
-   "insider_pct": 1.8,
-   "roe": 2.8,
-   "debt_ebitda": 3.49
+  "AIR": {
+   "name": "AAR CORP",
+   "price": 108.18,
+   "market_cap": 4348209664,
+   "gross_margin": 19.1,
+   "insider_pct": 2.2,
+   "roe": 12.9,
+   "debt_ebitda": 2.71
   },
-  "ENVA": {
-   "name": "ENOVA INTERNATIONAL INC",
-   "price": 174.34,
-   "market_cap": 4264369920,
-   "gross_margin": 83.7,
-   "insider_pct": 4.4,
-   "roe": 26.8,
-   "debt_ebitda": null
+  "ATMU": {
+   "name": "ATMUS FILTRATION TECHNOLOGIE",
+   "price": 52.63,
+   "market_cap": 4273794816,
+   "gross_margin": 29.0,
+   "insider_pct": 0.5,
+   "roe": 52.5,
+   "debt_ebitda": 2.84
+  },
+  "CDNA": {
+   "name": "CAREDX INC",
+   "price": 82.92,
+   "market_cap": 4356847616,
+   "gross_margin": 71.0,
+   "insider_pct": 3.0,
+   "roe": 33.0,
+   "debt_ebitda": 1.13
   },
   "SKT": {
    "name": "TANGER INC",
-   "price": 37.34,
-   "market_cap": 4463559168,
+   "price": 37.47,
+   "market_cap": 4479099392,
    "gross_margin": 73.2,
    "insider_pct": 2.4,
    "roe": 18.6,
    "debt_ebitda": 5.09
   },
-  "PSMT": {
-   "name": "PRICESMART INC",
-   "price": 158.34,
-   "market_cap": 4886107136,
-   "gross_margin": 17.7,
-   "insider_pct": 7.5,
-   "roe": 12.3,
-   "debt_ebitda": 0.99
+  "ENVA": {
+   "name": "ENOVA INTERNATIONAL INC",
+   "price": 169.88,
+   "market_cap": 4155278080,
+   "gross_margin": 83.7,
+   "insider_pct": 4.4,
+   "roe": 26.8,
+   "debt_ebitda": null
+  },
+  "ICUI": {
+   "name": "ICU MEDICAL INC",
+   "price": 168.26,
+   "market_cap": 4208199168,
+   "gross_margin": 38.9,
+   "insider_pct": 1.8,
+   "roe": 2.8,
+   "debt_ebitda": 3.49
   },
   "PTEN": {
    "name": "PATTERSON UTI ENERGY INC",
-   "price": 11.18,
-   "market_cap": 4241902080,
+   "price": 11.22,
+   "market_cap": 4257078784,
    "gross_margin": 24.1,
    "insider_pct": 1.9,
    "roe": -0.8,
    "debt_ebitda": 1.4
   },
+  "FELE": {
+   "name": "FRANKLIN ELECTRIC CO INC",
+   "price": 100.99,
+   "market_cap": 4460773888,
+   "gross_margin": 35.4,
+   "insider_pct": 7.3,
+   "roe": 14.5,
+   "debt_ebitda": 1.75
+  },
+  "CPB": {
+   "name": "THE CAMPBELL S COMPANY",
+   "price": 21.18,
+   "market_cap": 6332218880,
+   "gross_margin": 27.4,
+   "insider_pct": 40.1,
+   "roe": 7.8,
+   "debt_ebitda": 4.94
+  },
+  "APLE": {
+   "name": "APPLE HOSPITALITY REIT INC",
+   "price": 18.95,
+   "market_cap": 4474144768,
+   "gross_margin": 43.4,
+   "insider_pct": 7.1,
+   "roe": 5.8,
+   "debt_ebitda": 3.4
+  },
+  "GTX": {
+   "name": "GARRETT MOTION INC",
+   "price": 22.08,
+   "market_cap": 4076092672,
+   "gross_margin": 21.1,
+   "insider_pct": 1.1,
+   "roe": null,
+   "debt_ebitda": 2.11
+  },
   "LAUR": {
    "name": "LAUREATE EDUCATION INC",
-   "price": 32.71,
-   "market_cap": 4440247808,
+   "price": 32.64,
+   "market_cap": 4430745600,
    "gross_margin": 37.7,
    "insider_pct": 9.0,
    "roe": 34.1,
@@ -1094,120 +1121,93 @@
   },
   "AMRX": {
    "name": "AMNEAL PHARMACEUTICALS INC",
-   "price": 22.18,
-   "market_cap": 7727794688,
+   "price": 22.36,
+   "market_cap": 7790509056,
    "gross_margin": 40.0,
    "insider_pct": 52.1,
    "roe": 70.0,
    "debt_ebitda": 4.52
   },
-  "FELE": {
-   "name": "FRANKLIN ELECTRIC CO INC",
-   "price": 101.94,
-   "market_cap": 4502735872,
-   "gross_margin": 35.4,
-   "insider_pct": 7.3,
-   "roe": 14.5,
-   "debt_ebitda": 1.75
-  },
-  "CNK": {
-   "name": "CINEMARK HOLDINGS INC",
-   "price": 39.23,
-   "market_cap": 4546361344,
-   "gross_margin": 49.7,
-   "insider_pct": 11.1,
-   "roe": 57.9,
-   "debt_ebitda": 3.97
-  },
-  "APLE": {
-   "name": "APPLE HOSPITALITY REIT INC",
-   "price": 18.83,
-   "market_cap": 4445812224,
-   "gross_margin": 43.4,
-   "insider_pct": 7.1,
-   "roe": 5.8,
-   "debt_ebitda": 3.4
-  },
   "OPLN": {
    "name": "OPENLANE INC",
-   "price": 36.44,
-   "market_cap": 4424334336,
+   "price": 36.53,
+   "market_cap": 4435261952,
    "gross_margin": 45.6,
    "insider_pct": 8.0,
    "roe": 10.9,
    "debt_ebitda": 5.8
   },
-  "GTX": {
-   "name": "GARRETT MOTION INC",
-   "price": 22.13,
-   "market_cap": 4085322752,
-   "gross_margin": 21.1,
-   "insider_pct": 1.1,
-   "roe": null,
-   "debt_ebitda": 2.11
-  },
   "WHD": {
    "name": "CACTUS INC   A",
-   "price": 57.42,
-   "market_cap": 4637573120,
+   "price": 57.12,
+   "market_cap": 4613343232,
    "gross_margin": 33.5,
    "insider_pct": 1.0,
    "roe": 14.2,
    "debt_ebitda": 0.13
   },
-  "CWEN": {
-   "name": "CLEARWAY ENERGY INC C",
-   "price": 33.06,
-   "market_cap": 4006044416,
-   "gross_margin": 64.1,
-   "insider_pct": 0.7,
-   "roe": -2.0,
-   "debt_ebitda": 8.42
+  "PSMT": {
+   "name": "PRICESMART INC",
+   "price": 160.22,
+   "market_cap": 4944120832,
+   "gross_margin": 17.7,
+   "insider_pct": 7.5,
+   "roe": 12.3,
+   "debt_ebitda": 0.99
   },
   "RUSHA": {
    "name": "RUSH ENTERPRISES INC CL A",
-   "price": 43.86,
-   "market_cap": 5095708672,
+   "price": 43.46,
+   "market_cap": 5049235968,
    "gross_margin": 19.4,
    "insider_pct": 1.4,
    "roe": 12.0,
    "debt_ebitda": 2.31
   },
+  "CNK": {
+   "name": "CINEMARK HOLDINGS INC",
+   "price": 39.03,
+   "market_cap": 4523183616,
+   "gross_margin": 49.7,
+   "insider_pct": 11.1,
+   "roe": 57.9,
+   "debt_ebitda": 3.97
+  },
+  "CWEN": {
+   "name": "CLEARWAY ENERGY INC C",
+   "price": 33.12,
+   "market_cap": 4013314560,
+   "gross_margin": 64.1,
+   "insider_pct": 0.7,
+   "roe": -2.0,
+   "debt_ebitda": 8.42
+  },
+  "BOOT": {
+   "name": "BOOT BARN HOLDINGS INC",
+   "price": 129.5,
+   "market_cap": 3872630528,
+   "gross_margin": 37.9,
+   "insider_pct": 0.5,
+   "roe": 19.6,
+   "debt_ebitda": 2.12
+  },
   "SNEX": {
    "name": "STONEX GROUP INC",
-   "price": 36.86,
-   "market_cap": 4480888320,
+   "price": 36.69,
+   "market_cap": 4460221952,
    "gross_margin": 1.7,
    "insider_pct": 9.5,
    "roe": 19.8,
    "debt_ebitda": null
   },
-  "CPB": {
-   "name": "THE CAMPBELL S COMPANY",
-   "price": 21.275,
-   "market_cap": 6360621056,
-   "gross_margin": 27.4,
-   "insider_pct": 40.1,
-   "roe": 7.8,
-   "debt_ebitda": 4.94
-  },
-  "MXL": {
-   "name": "MAXLINEAR INC",
-   "price": 46.41,
-   "market_cap": 4223310336,
-   "gross_margin": 58.0,
-   "insider_pct": 5.9,
-   "roe": -5.9,
-   "debt_ebitda": 4.9
-  },
-  "CNR": {
-   "name": "CORE NATURAL RESOURCES INC",
-   "price": 80.13,
-   "market_cap": 3902038784,
-   "gross_margin": 17.3,
-   "insider_pct": 2.6,
-   "roe": 2.1,
-   "debt_ebitda": 0.76
+  "PRIM": {
+   "name": "PRIMORIS SERVICES CORP",
+   "price": 75.27,
+   "market_cap": 3953835264,
+   "gross_margin": 8.5,
+   "insider_pct": 1.2,
+   "roe": 6.1,
+   "debt_ebitda": 4.33
   },
   "MDU": {
    "name": "MDU RESOURCES GROUP INC",
@@ -1218,190 +1218,145 @@
    "roe": 6.7,
    "debt_ebitda": 4.85
   },
-  "PRIM": {
-   "name": "PRIMORIS SERVICES CORP",
-   "price": 75.35,
-   "market_cap": 3958037760,
-   "gross_margin": 8.5,
-   "insider_pct": 1.2,
-   "roe": 6.1,
-   "debt_ebitda": 4.33
-  },
-  "ARQT": {
-   "name": "ARCUTIS BIOTHERAPEUTICS INC",
-   "price": 33.27,
-   "market_cap": 4207159040,
-   "gross_margin": 91.2,
-   "insider_pct": 1.7,
-   "roe": 14.9,
-   "debt_ebitda": 3.31
-  },
-  "BGC": {
-   "name": "BGC GROUP INC A",
-   "price": 10.76,
-   "market_cap": 5063373312,
-   "gross_margin": 91.8,
-   "insider_pct": 0.7,
-   "roe": 19.4,
-   "debt_ebitda": null
-  },
   "URBN": {
    "name": "URBAN OUTFITTERS INC",
-   "price": 68.47,
-   "market_cap": 5865211904,
+   "price": 67.78,
+   "market_cap": 5806105600,
    "gross_margin": 36.1,
    "insider_pct": 33.7,
    "roe": 20.6,
    "debt_ebitda": 1.57
   },
-  "EBC": {
-   "name": "EASTERN BANKSHARES INC",
-   "price": 18.52,
-   "market_cap": 4158761728,
-   "gross_margin": 0.0,
-   "insider_pct": 1.3,
-   "roe": 9.5,
-   "debt_ebitda": null
+  "CNR": {
+   "name": "CORE NATURAL RESOURCES INC",
+   "price": 81.14,
+   "market_cap": 3951222272,
+   "gross_margin": 17.3,
+   "insider_pct": 2.6,
+   "roe": 2.1,
+   "debt_ebitda": 0.76
   },
   "KNTK": {
    "name": "KINETIK HOLDINGS INC",
-   "price": 59.22,
-   "market_cap": 10199537664,
+   "price": 59.69,
+   "market_cap": 10280485888,
    "gross_margin": 41.3,
    "insider_pct": 11.5,
    "roe": 21.4,
    "debt_ebitda": 5.85
   },
-  "CVSA": {
-   "name": "COVISTA INC",
-   "price": 113.86,
-   "market_cap": 3786441728,
-   "gross_margin": 57.4,
-   "insider_pct": 2.8,
-   "roe": 19.3,
-   "debt_ebitda": 1.65
-  },
-  "FULT": {
-   "name": "FULTON FINANCIAL CORP",
-   "price": 20.16,
-   "market_cap": 3815769600,
+  "EBC": {
+   "name": "EASTERN BANKSHARES INC",
+   "price": 18.35,
+   "market_cap": 4120587520,
    "gross_margin": 0.0,
-   "insider_pct": 0.9,
-   "roe": 11.6,
+   "insider_pct": 1.3,
+   "roe": 9.5,
    "debt_ebitda": null
   },
-  "AMTM": {
-   "name": "AMENTUM HOLDINGS INC",
-   "price": 24.78,
-   "market_cap": 6066780672,
-   "gross_margin": 10.5,
-   "insider_pct": 1.1,
-   "roe": 7.1,
-   "debt_ebitda": 3.82
+  "MXL": {
+   "name": "MAXLINEAR INC",
+   "price": 45.1,
+   "market_cap": 4104100096,
+   "gross_margin": 58.0,
+   "insider_pct": 5.9,
+   "roe": -5.9,
+   "debt_ebitda": 4.9
   },
-  "BOOT": {
-   "name": "BOOT BARN HOLDINGS INC",
-   "price": 133.79,
-   "market_cap": 4000920320,
-   "gross_margin": 37.9,
-   "insider_pct": 0.5,
-   "roe": 19.6,
-   "debt_ebitda": 2.12
+  "BGC": {
+   "name": "BGC GROUP INC A",
+   "price": 10.69,
+   "market_cap": 5030432768,
+   "gross_margin": 91.8,
+   "insider_pct": 0.7,
+   "roe": 19.4,
+   "debt_ebitda": null
+  },
+  "ARQT": {
+   "name": "ARCUTIS BIOTHERAPEUTICS INC",
+   "price": 33.02,
+   "market_cap": 4175545088,
+   "gross_margin": 91.2,
+   "insider_pct": 1.7,
+   "roe": 14.9,
+   "debt_ebitda": 3.31
   },
   "SPHR": {
    "name": "SPHERE ENTERTAINMENT CO",
-   "price": 138.77,
-   "market_cap": 5035061760,
+   "price": 138.9,
+   "market_cap": 5039778304,
    "gross_margin": 54.6,
    "insider_pct": 6.9,
    "roe": -5.8,
    "debt_ebitda": 3.58
   },
-  "QTWO": {
-   "name": "Q2 HOLDINGS INC",
-   "price": 61.2,
-   "market_cap": 3781030656,
-   "gross_margin": 58.4,
-   "insider_pct": 0.9,
-   "roe": 17.2,
-   "debt_ebitda": 0.28
+  "AMTM": {
+   "name": "AMENTUM HOLDINGS INC",
+   "price": 24.22,
+   "market_cap": 5929678336,
+   "gross_margin": 10.5,
+   "insider_pct": 1.1,
+   "roe": 7.1,
+   "debt_ebitda": 3.82
   },
-  "FIGR": {
-   "name": "FIGURE TECHNOLOGY SOLUT CL A",
-   "price": 26.14,
-   "market_cap": 5895573504,
-   "gross_margin": 100.0,
-   "insider_pct": 12.6,
-   "roe": 17.6,
+  "FULT": {
+   "name": "FULTON FINANCIAL CORP",
+   "price": 20.08,
+   "market_cap": 3800627712,
+   "gross_margin": 0.0,
+   "insider_pct": 0.9,
+   "roe": 11.6,
    "debt_ebitda": null
   },
-  "KFY": {
-   "name": "KORN FERRY",
-   "price": 68.77,
-   "market_cap": 3754506240,
-   "gross_margin": 24.2,
-   "insider_pct": 1.0,
-   "roe": 12.0,
-   "debt_ebitda": 3.05
+  "CVSA": {
+   "name": "COVISTA INC",
+   "price": 116.43,
+   "market_cap": 3871907584,
+   "gross_margin": 57.4,
+   "insider_pct": 2.8,
+   "roe": 19.3,
+   "debt_ebitda": 1.65
   },
   "AZZ": {
    "name": "AZZ INC",
-   "price": 126.53,
-   "market_cap": 3786129408,
+   "price": 125.43,
+   "market_cap": 3753214208,
    "gross_margin": 24.1,
    "insider_pct": 1.7,
    "roe": 12.3,
    "debt_ebitda": 1.45
   },
-  "NATL": {
-   "name": "NCR ATLEOS CORP",
-   "price": 50.0,
-   "market_cap": 3696994048,
-   "gross_margin": 25.7,
-   "insider_pct": 1.6,
-   "roe": 60.2,
-   "debt_ebitda": 2.87
-  },
-  "ABG": {
-   "name": "ASBURY AUTOMOTIVE GROUP",
-   "price": 207.78,
-   "market_cap": 3730601472,
-   "gross_margin": 17.1,
+  "QTWO": {
+   "name": "Q2 HOLDINGS INC",
+   "price": 59.88,
+   "market_cap": 3699479040,
+   "gross_margin": 58.4,
    "insider_pct": 0.9,
-   "roe": 11.8,
-   "debt_ebitda": 5.62
+   "roe": 17.2,
+   "debt_ebitda": 0.28
   },
   "SLG": {
    "name": "SL GREEN REALTY CORP",
-   "price": 52.97,
-   "market_cap": 4069072896,
+   "price": 52.47,
+   "market_cap": 4030663680,
    "gross_margin": 46.8,
    "insider_pct": 6.0,
    "roe": -2.3,
    "debt_ebitda": 15.67
   },
-  "LAZ": {
-   "name": "LAZARD INC",
-   "price": 34.55,
-   "market_cap": 3707702016,
-   "gross_margin": 89.4,
-   "insider_pct": 0.8,
-   "roe": 19.8,
-   "debt_ebitda": null
-  },
-  "PIPR": {
-   "name": "PIPER SANDLER COS",
-   "price": 54.59,
-   "market_cap": 3836803584,
-   "gross_margin": 91.4,
-   "insider_pct": 3.8,
-   "roe": 21.3,
-   "debt_ebitda": null
+  "KFY": {
+   "name": "KORN FERRY",
+   "price": 68.69,
+   "market_cap": 3750138880,
+   "gross_margin": 24.2,
+   "insider_pct": 1.0,
+   "roe": 12.0,
+   "debt_ebitda": 3.05
   },
   "DIOD": {
    "name": "DIODES INC",
-   "price": 82.23,
-   "market_cap": 3757936128,
+   "price": 81.0,
+   "market_cap": 3701724672,
    "gross_margin": 33.3,
    "insider_pct": 2.6,
    "roe": 6.2,
@@ -1409,35 +1364,98 @@
   },
   "SIG": {
    "name": "SIGNET JEWELERS LTD",
-   "price": 97.96,
-   "market_cap": 3636262656,
+   "price": 93.63,
+   "market_cap": 3475533568,
    "gross_margin": 39.3,
    "insider_pct": 1.4,
    "roe": 22.3,
    "debt_ebitda": 1.92
   },
-  "UCB": {
-   "name": "UNITED COMMUNITY BANKS/GA",
-   "price": 30.45,
-   "market_cap": 3641620992,
-   "gross_margin": 0.0,
-   "insider_pct": 0.4,
-   "roe": 4.1,
+  "LAZ": {
+   "name": "LAZARD INC",
+   "price": 34.51,
+   "market_cap": 3703409152,
+   "gross_margin": 89.4,
+   "insider_pct": 0.8,
+   "roe": 19.8,
    "debt_ebitda": null
+  },
+  "NATL": {
+   "name": "NCR ATLEOS CORP",
+   "price": 50.96,
+   "market_cap": 3767976192,
+   "gross_margin": 25.7,
+   "insider_pct": 1.6,
+   "roe": 60.2,
+   "debt_ebitda": 2.87
+  },
+  "VSH": {
+   "name": "VISHAY INTERTECHNOLOGY INC",
+   "price": 25.96,
+   "market_cap": 3981860864,
+   "gross_margin": 21.7,
+   "insider_pct": 0.6,
+   "roe": 3.8,
+   "debt_ebitda": 2.28
+  },
+  "ABG": {
+   "name": "ASBURY AUTOMOTIVE GROUP",
+   "price": 206.81,
+   "market_cap": 3713185280,
+   "gross_margin": 17.1,
+   "insider_pct": 0.9,
+   "roe": 11.8,
+   "debt_ebitda": 5.62
   },
   "HNI": {
    "name": "HNI CORP",
-   "price": 50.94,
-   "market_cap": 3681602816,
+   "price": 50.91,
+   "market_cap": 3679434752,
    "gross_margin": 42.1,
    "insider_pct": 2.1,
    "roe": 3.9,
    "debt_ebitda": 2.93
   },
+  "FIGR": {
+   "name": "FIGURE TECHNOLOGY SOLUT CL A",
+   "price": 25.02,
+   "market_cap": 5642970624,
+   "gross_margin": 100.0,
+   "insider_pct": 12.6,
+   "roe": 17.6,
+   "debt_ebitda": null
+  },
+  "UCB": {
+   "name": "UNITED COMMUNITY BANKS/GA",
+   "price": 30.3,
+   "market_cap": 3623681792,
+   "gross_margin": 0.0,
+   "insider_pct": 0.4,
+   "roe": 4.1,
+   "debt_ebitda": null
+  },
+  "MTH": {
+   "name": "MERITAGE HOMES CORP",
+   "price": 56.42,
+   "market_cap": 3634758144,
+   "gross_margin": 17.9,
+   "insider_pct": 2.6,
+   "roe": 5.8,
+   "debt_ebitda": 4.86
+  },
+  "PIPR": {
+   "name": "PIPER SANDLER COS",
+   "price": 54.0,
+   "market_cap": 3795335936,
+   "gross_margin": 91.4,
+   "insider_pct": 3.8,
+   "roe": 21.3,
+   "debt_ebitda": null
+  },
   "SFBS": {
    "name": "SERVISFIRST BANCSHARES INC",
-   "price": 35.75,
-   "market_cap": 3908885248,
+   "price": 35.73,
+   "market_cap": 3906698496,
    "gross_margin": 0.0,
    "insider_pct": 6.5,
    "roe": 17.9,
@@ -1445,188 +1463,161 @@
   },
   "GFF": {
    "name": "GRIFFON CORP",
-   "price": 94.79,
-   "market_cap": 4263418368,
+   "price": 94.89,
+   "market_cap": 4267916032,
    "gross_margin": 46.4,
    "insider_pct": 18.2,
    "roe": 123.8,
    "debt_ebitda": 2.46
   },
-  "VSH": {
-   "name": "VISHAY INTERTECHNOLOGY INC",
-   "price": 26.17,
-   "market_cap": 4014071808,
-   "gross_margin": 21.7,
-   "insider_pct": 0.6,
-   "roe": 3.8,
-   "debt_ebitda": 2.28
-  },
-  "MTH": {
-   "name": "MERITAGE HOMES CORP",
-   "price": 56.58,
-   "market_cap": 3645066240,
-   "gross_margin": 17.9,
-   "insider_pct": 2.6,
-   "roe": 5.8,
-   "debt_ebitda": 4.86
-  },
-  "HP": {
-   "name": "HELMERICH + PAYNE",
-   "price": 35.99,
-   "market_cap": 3597822464,
-   "gross_margin": 32.2,
-   "insider_pct": 3.9,
-   "roe": -22.3,
-   "debt_ebitda": 2.23
-  },
-  "MRP": {
-   "name": "MILLROSE PROPERTIES",
-   "price": 23.17,
-   "market_cap": 3847330304,
-   "gross_margin": 85.3,
-   "insider_pct": 1.1,
-   "roe": 8.6,
-   "debt_ebitda": null
-  },
-  "MIAX": {
-   "name": "MIAMI INTERNATIONAL HOLDINGS",
-   "price": 38.83,
-   "market_cap": 3885208320,
-   "gross_margin": 34.9,
-   "insider_pct": 9.7,
-   "roe": 28.9,
-   "debt_ebitda": 0.13
-  },
-  "CATY": {
-   "name": "CATHAY GENERAL BANCORP",
-   "price": 54.41,
-   "market_cap": 3575839488,
-   "gross_margin": 0.0,
-   "insider_pct": 4.7,
-   "roe": 12.2,
-   "debt_ebitda": null
-  },
-  "DORM": {
-   "name": "DORMAN PRODUCTS INC",
-   "price": 132.42,
-   "market_cap": 3905599744,
-   "gross_margin": 41.1,
-   "insider_pct": 12.8,
-   "roe": 13.3,
-   "debt_ebitda": 1.33
-  },
-  "BNL": {
-   "name": "BROADSTONE NET LEASE INC",
-   "price": 18.57,
-   "market_cap": 3719202304,
-   "gross_margin": 94.7,
-   "insider_pct": 1.1,
-   "roe": 5.0,
-   "debt_ebitda": 7.03
-  },
   "KTB": {
    "name": "KONTOOR BRANDS INC",
-   "price": 71.48,
-   "market_cap": 3903665408,
+   "price": 70.98,
+   "market_cap": 3876359424,
    "gross_margin": 48.4,
    "insider_pct": 2.1,
    "roe": 41.6,
    "debt_ebitda": 2.29
   },
-  "ROAD": {
-   "name": "CONSTRUCTION PARTNERS INC A",
-   "price": 73.48,
-   "market_cap": 4220964352,
-   "gross_margin": 15.2,
-   "insider_pct": 1.3,
-   "roe": 13.9,
-   "debt_ebitda": 4.13
-  },
-  "ATEN": {
-   "name": "A10 NETWORKS INC",
-   "price": 46.3,
-   "market_cap": 3702755328,
-   "gross_margin": 79.0,
-   "insider_pct": 1.4,
-   "roe": 21.8,
-   "debt_ebitda": 3.07
-  },
-  "AWR": {
-   "name": "AMERICAN STATES WATER CO",
-   "price": 88.02,
-   "market_cap": 3489124864,
-   "gross_margin": 57.7,
-   "insider_pct": 0.8,
-   "roe": 13.4,
-   "debt_ebitda": 3.21
-  },
   "ASO": {
    "name": "ACADEMY SPORTS + OUTDOORS IN",
-   "price": 58.99,
-   "market_cap": 3580584448,
+   "price": 58.35,
+   "market_cap": 3541737472,
    "gross_margin": 35.7,
    "insider_pct": 1.5,
    "roe": 18.4,
    "debt_ebitda": 2.92
   },
-  "STEP": {
-   "name": "STEPSTONE GROUP INC CLASS A",
-   "price": 41.99,
-   "market_cap": 5402818048,
-   "gross_margin": -16.3,
-   "insider_pct": 5.5,
-   "roe": -18.7,
+  "HP": {
+   "name": "HELMERICH + PAYNE",
+   "price": 36.11,
+   "market_cap": 3609818624,
+   "gross_margin": 32.2,
+   "insider_pct": 3.9,
+   "roe": -22.3,
+   "debt_ebitda": 2.23
+  },
+  "DORM": {
+   "name": "DORMAN PRODUCTS INC",
+   "price": 132.35,
+   "market_cap": 3903535360,
+   "gross_margin": 41.1,
+   "insider_pct": 12.8,
+   "roe": 13.3,
+   "debt_ebitda": 1.33
+  },
+  "CATY": {
+   "name": "CATHAY GENERAL BANCORP",
+   "price": 54.18,
+   "market_cap": 3560723968,
+   "gross_margin": 0.0,
+   "insider_pct": 4.7,
+   "roe": 12.2,
    "debt_ebitda": null
+  },
+  "MRP": {
+   "name": "MILLROSE PROPERTIES",
+   "price": 22.65,
+   "market_cap": 3760985344,
+   "gross_margin": 85.3,
+   "insider_pct": 1.1,
+   "roe": 8.6,
+   "debt_ebitda": null
+  },
+  "BNL": {
+   "name": "BROADSTONE NET LEASE INC",
+   "price": 18.33,
+   "market_cap": 3671134976,
+   "gross_margin": 94.7,
+   "insider_pct": 1.1,
+   "roe": 5.0,
+   "debt_ebitda": 7.03
   },
   "MWA": {
    "name": "MUELLER WATER PRODUCTS INC A",
-   "price": 22.72,
-   "market_cap": 3533596672,
+   "price": 22.46,
+   "market_cap": 3493159424,
    "gross_margin": 38.1,
    "insider_pct": 1.1,
    "roe": 20.8,
    "debt_ebitda": 1.31
   },
+  "ATEN": {
+   "name": "A10 NETWORKS INC",
+   "price": 47.29,
+   "market_cap": 3781928960,
+   "gross_margin": 79.0,
+   "insider_pct": 1.4,
+   "roe": 21.8,
+   "debt_ebitda": 3.07
+  },
+  "MIAX": {
+   "name": "MIAMI INTERNATIONAL HOLDINGS",
+   "price": 39.84,
+   "market_cap": 3986265600,
+   "gross_margin": 34.9,
+   "insider_pct": 9.7,
+   "roe": 28.9,
+   "debt_ebitda": 0.13
+  },
+  "ROAD": {
+   "name": "CONSTRUCTION PARTNERS INC A",
+   "price": 72.33,
+   "market_cap": 4154904064,
+   "gross_margin": 15.2,
+   "insider_pct": 1.3,
+   "roe": 13.9,
+   "debt_ebitda": 4.13
+  },
+  "AWR": {
+   "name": "AMERICAN STATES WATER CO",
+   "price": 87.61,
+   "market_cap": 3472872704,
+   "gross_margin": 57.7,
+   "insider_pct": 0.8,
+   "roe": 13.4,
+   "debt_ebitda": 3.21
+  },
   "WSFS": {
    "name": "WSFS FINANCIAL CORP",
-   "price": 68.81,
-   "market_cap": 3475436800,
+   "price": 68.45,
+   "market_cap": 3457254144,
    "gross_margin": 0.0,
    "insider_pct": 1.0,
    "roe": 12.5,
    "debt_ebitda": null
   },
+  "STEP": {
+   "name": "STEPSTONE GROUP INC CLASS A",
+   "price": 41.44,
+   "market_cap": 5332049920,
+   "gross_margin": -16.3,
+   "insider_pct": 5.5,
+   "roe": -18.7,
+   "debt_ebitda": null
+  },
   "RHI": {
    "name": "ROBERT HALF INC",
-   "price": 34.44,
-   "market_cap": 3524945152,
+   "price": 34.63,
+   "market_cap": 3544391936,
    "gross_margin": 37.3,
    "insider_pct": 3.6,
    "roe": 9.8,
    "debt_ebitda": 2.0
   },
-  "TMDX": {
-   "name": "TRANSMEDICS GROUP INC",
-   "price": 98.05,
-   "market_cap": 3405657344,
-   "gross_margin": 58.6,
-   "insider_pct": 3.7,
-   "roe": 31.9,
-   "debt_ebitda": 6.66
-  },
-  "VGNT": {
-   "name": "VERSIGENT PLC",
-   "price": 47.96,
-   "market_cap": 3397709568,
-   "gross_margin": 11.7,
-   "insider_pct": 0.7,
-   "roe": null,
-   "debt_ebitda": 3.21
+  "BRC": {
+   "name": "BRADY CORPORATION   CL A",
+   "price": 79.11,
+   "market_cap": 3699677952,
+   "gross_margin": 50.9,
+   "insider_pct": 3.6,
+   "roe": 16.1,
+   "debt_ebitda": 3.9
   },
   "VAC": {
    "name": "MARRIOTT VACATIONS WORLD",
-   "price": 125.59,
-   "market_cap": 4322677248,
+   "price": 127.65,
+   "market_cap": 4393580544,
    "gross_margin": 54.1,
    "insider_pct": 20.0,
    "roe": -10.9,
@@ -1634,8 +1625,8 @@
   },
   "CRGY": {
    "name": "CRESCENT ENERGY INC A",
-   "price": 10.13,
-   "market_cap": 4917670400,
+   "price": 10.36,
+   "market_cap": 5029324800,
    "gross_margin": 65.0,
    "insider_pct": 4.0,
    "roe": 1.7,
@@ -1643,89 +1634,80 @@
   },
   "DK": {
    "name": "DELEK US HOLDINGS INC",
-   "price": 56.34,
-   "market_cap": 3415001344,
+   "price": 58.31,
+   "market_cap": 3534411264,
    "gross_margin": 18.1,
    "insider_pct": 2.5,
    "roe": 117.5,
    "debt_ebitda": 1.61
   },
+  "VGNT": {
+   "name": "VERSIGENT PLC",
+   "price": 48.23,
+   "market_cap": 3416837632,
+   "gross_margin": 11.7,
+   "insider_pct": 0.7,
+   "roe": null,
+   "debt_ebitda": 3.21
+  },
   "CRC": {
    "name": "CALIFORNIA RESOURCES CORP",
-   "price": 41.85,
-   "market_cap": 3694341376,
+   "price": 41.22,
+   "market_cap": 3638727936,
    "gross_margin": 57.6,
    "insider_pct": 4.9,
    "roe": -15.5,
    "debt_ebitda": 30.09
   },
-  "LRN": {
-   "name": "STRIDE INC",
-   "price": 81.09,
-   "market_cap": 3409741312,
-   "gross_margin": 37.5,
-   "insider_pct": 6.7,
-   "roe": 20.9,
-   "debt_ebitda": 1.17
-  },
-  "WAY": {
-   "name": "WAYSTAR HOLDING CORP",
-   "price": 27.85,
-   "market_cap": 5358108160,
-   "gross_margin": 69.4,
-   "insider_pct": 2.6,
-   "roe": 3.7,
-   "debt_ebitda": 3.35
-  },
-  "BRC": {
-   "name": "BRADY CORPORATION   CL A",
-   "price": 79.87,
-   "market_cap": 3735220480,
-   "gross_margin": 50.9,
-   "insider_pct": 3.6,
-   "roe": 16.1,
-   "debt_ebitda": 3.9
+  "TMDX": {
+   "name": "TRANSMEDICS GROUP INC",
+   "price": 97.11,
+   "market_cap": 3373007616,
+   "gross_margin": 58.6,
+   "insider_pct": 3.7,
+   "roe": 31.9,
+   "debt_ebitda": 6.66
   },
   "ACHC": {
    "name": "ACADIA HEALTHCARE CO INC",
-   "price": 36.58,
-   "market_cap": 3400721664,
+   "price": 36.91,
+   "market_cap": 3431400448,
    "gross_margin": 41.0,
    "insider_pct": 1.5,
    "roe": -40.5,
    "debt_ebitda": 4.72
   },
+  "WAY": {
+   "name": "WAYSTAR HOLDING CORP",
+   "price": 27.99,
+   "market_cap": 5385042432,
+   "gross_margin": 69.4,
+   "insider_pct": 2.6,
+   "roe": 3.7,
+   "debt_ebitda": 3.35
+  },
   "PRVA": {
    "name": "PRIVIA HEALTH GROUP INC",
-   "price": 26.28,
-   "market_cap": 3357750784,
+   "price": 26.18,
+   "market_cap": 3344973824,
    "gross_margin": 9.9,
    "insider_pct": 6.2,
    "roe": 4.7,
    "debt_ebitda": 0.13
   },
-  "LIF": {
-   "name": "LIFE360 INC",
-   "price": 39.88,
-   "market_cap": 3260402176,
-   "gross_margin": 77.3,
-   "insider_pct": 3.4,
-   "roe": 31.3,
-   "debt_ebitda": 10.6
-  },
-  "BFH": {
-   "name": "BREAD FINANCIAL HOLDINGS INC",
-   "price": 87.31,
-   "market_cap": 3314395648,
-   "gross_margin": 0.0,
-   "insider_pct": 1.3,
-   "roe": 15.9,
-   "debt_ebitda": null
+  "LRN": {
+   "name": "STRIDE INC",
+   "price": 81.07,
+   "market_cap": 3408900352,
+   "gross_margin": 37.5,
+   "insider_pct": 6.7,
+   "roe": 20.9,
+   "debt_ebitda": 1.17
   },
   "MC": {
    "name": "MOELIS + CO   CLASS A",
-   "price": 45.16,
-   "market_cap": 3335138560,
+   "price": 44.55,
+   "market_cap": 3290088960,
    "gross_margin": 92.4,
    "insider_pct": 1.1,
    "roe": 40.7,
@@ -1733,8 +1715,8 @@
   },
   "CURB": {
    "name": "CURBLINE PROPERTIES CORP",
-   "price": 29.89,
-   "market_cap": 3629369088,
+   "price": 29.53,
+   "market_cap": 3585656576,
    "gross_margin": 75.3,
    "insider_pct": 6.3,
    "roe": 1.3,
@@ -1742,125 +1724,170 @@
   },
   "OII": {
    "name": "OCEANEERING INTL INC",
-   "price": 33.47,
-   "market_cap": 3331257344,
+   "price": 33.89,
+   "market_cap": 3373059584,
    "gross_margin": 19.9,
    "insider_pct": 1.3,
    "roe": 30.8,
    "debt_ebitda": 1.94
   },
-  "PJT": {
-   "name": "PJT PARTNERS INC   A",
-   "price": 129.76,
-   "market_cap": 5114011648,
-   "gross_margin": 94.9,
-   "insider_pct": 7.2,
-   "roe": 32.8,
-   "debt_ebitda": null
-  },
-  "CPK": {
-   "name": "CHESAPEAKE UTILITIES CORP",
-   "price": 134.03,
-   "market_cap": 3276891904,
-   "gross_margin": 40.0,
-   "insider_pct": 1.3,
-   "roe": 9.5,
-   "debt_ebitda": 4.62
-  },
-  "TDW": {
-   "name": "TIDEWATER INC",
-   "price": 72.32,
-   "market_cap": 3591734784,
-   "gross_margin": 47.8,
-   "insider_pct": 1.8,
-   "roe": 20.8,
-   "debt_ebitda": 2.1
-  },
-  "CVBF": {
-   "name": "CVB FINANCIAL CORP",
-   "price": 19.485,
-   "market_cap": 3400667904,
-   "gross_margin": 0.0,
-   "insider_pct": 5.2,
-   "roe": 8.6,
-   "debt_ebitda": null
-  },
-  "UNFI": {
-   "name": "UNITED NATURAL FOODS INC",
-   "price": 54.25,
-   "market_cap": 3257925376,
-   "gross_margin": 13.5,
-   "insider_pct": 1.4,
-   "roe": 9.0,
-   "debt_ebitda": 4.68
-  },
-  "INDB": {
-   "name": "INDEPENDENT BANK CORP/MA",
-   "price": 69.71,
-   "market_cap": 3230544896,
-   "gross_margin": 0.0,
-   "insider_pct": 1.7,
-   "roe": 9.3,
-   "debt_ebitda": null
-  },
-  "KAI": {
-   "name": "KADANT INC",
-   "price": 275.19,
-   "market_cap": 3249927168,
-   "gross_margin": 44.8,
-   "insider_pct": 0.7,
-   "roe": 11.7,
-   "debt_ebitda": 1.79
-  },
   "PARR": {
    "name": "PAR PACIFIC HOLDINGS INC",
-   "price": 65.58,
-   "market_cap": 3284047104,
+   "price": 67.82,
+   "market_cap": 3396219392,
    "gross_margin": 22.2,
    "insider_pct": 2.6,
    "roe": 49.9,
    "debt_ebitda": 0.62
   },
+  "TDW": {
+   "name": "TIDEWATER INC",
+   "price": 72.72,
+   "market_cap": 3611600640,
+   "gross_margin": 47.8,
+   "insider_pct": 1.8,
+   "roe": 20.8,
+   "debt_ebitda": 2.1
+  },
+  "BFH": {
+   "name": "BREAD FINANCIAL HOLDINGS INC",
+   "price": 85.12,
+   "market_cap": 3231260928,
+   "gross_margin": 0.0,
+   "insider_pct": 1.3,
+   "roe": 15.9,
+   "debt_ebitda": null
+  },
+  "PJT": {
+   "name": "PJT PARTNERS INC   A",
+   "price": 128.55,
+   "market_cap": 5066324480,
+   "gross_margin": 94.9,
+   "insider_pct": 7.2,
+   "roe": 32.8,
+   "debt_ebitda": null
+  },
+  "CWK": {
+   "name": "CUSHMAN + WAKEFIELD LTD",
+   "price": 13.82,
+   "market_cap": 3244321024,
+   "gross_margin": 18.1,
+   "insider_pct": 0.8,
+   "roe": 3.4,
+   "debt_ebitda": 4.94
+  },
+  "LIF": {
+   "name": "LIFE360 INC",
+   "price": 39.2,
+   "market_cap": 3204808704,
+   "gross_margin": 77.3,
+   "insider_pct": 3.4,
+   "roe": 31.3,
+   "debt_ebitda": 10.6
+  },
+  "CPK": {
+   "name": "CHESAPEAKE UTILITIES CORP",
+   "price": 133.5,
+   "market_cap": 3263933952,
+   "gross_margin": 40.0,
+   "insider_pct": 1.3,
+   "roe": 9.5,
+   "debt_ebitda": 4.62
+  },
   "NHI": {
    "name": "NATL HEALTH INVESTORS INC",
-   "price": 66.07,
-   "market_cap": 3244726272,
+   "price": 64.63,
+   "market_cap": 3174007040,
    "gross_margin": 71.2,
    "insider_pct": 2.4,
    "roe": 38.6,
    "debt_ebitda": 3.58
   },
-  "VCEL": {
-   "name": "VERICEL CORP",
-   "price": 62.43,
-   "market_cap": 3185788416,
-   "gross_margin": 74.5,
-   "insider_pct": 1.2,
-   "roe": 9.4,
-   "debt_ebitda": 2.25
+  "KAI": {
+   "name": "KADANT INC",
+   "price": 269.82,
+   "market_cap": 3186508800,
+   "gross_margin": 44.8,
+   "insider_pct": 0.7,
+   "roe": 11.7,
+   "debt_ebitda": 1.79
+  },
+  "INDB": {
+   "name": "INDEPENDENT BANK CORP/MA",
+   "price": 69.49,
+   "market_cap": 3220349440,
+   "gross_margin": 0.0,
+   "insider_pct": 1.7,
+   "roe": 9.3,
+   "debt_ebitda": null
+  },
+  "CVBF": {
+   "name": "CVB FINANCIAL CORP",
+   "price": 19.39,
+   "market_cap": 3384087552,
+   "gross_margin": 0.0,
+   "insider_pct": 5.2,
+   "roe": 8.6,
+   "debt_ebitda": null
+  },
+  "WSC": {
+   "name": "WILLSCOT HOLDINGS CORP",
+   "price": 17.43,
+   "market_cap": 3166770944,
+   "gross_margin": 52.5,
+   "insider_pct": 2.6,
+   "roe": -6.0,
+   "debt_ebitda": 6.31
+  },
+  "UNFI": {
+   "name": "UNITED NATURAL FOODS INC",
+   "price": 54.05,
+   "market_cap": 3245914624,
+   "gross_margin": 13.5,
+   "insider_pct": 1.4,
+   "roe": 9.0,
+   "debt_ebitda": 4.68
   },
   "HIW": {
    "name": "HIGHWOODS PROPERTIES INC",
-   "price": 29.17,
-   "market_cap": 3276741120,
+   "price": 28.9,
+   "market_cap": 3246411264,
    "gross_margin": 67.3,
    "insider_pct": 1.3,
    "roe": 7.6,
    "debt_ebitda": 7.16
   },
+  "VCEL": {
+   "name": "VERICEL CORP",
+   "price": 61.85,
+   "market_cap": 3156190976,
+   "gross_margin": 74.5,
+   "insider_pct": 1.2,
+   "roe": 9.4,
+   "debt_ebitda": 2.25
+  },
   "FBP": {
    "name": "FIRST BANCORP PUERTO RICO",
-   "price": 21.42,
-   "market_cap": 3199564800,
+   "price": 21.38,
+   "market_cap": 3193589760,
    "gross_margin": 0.0,
    "insider_pct": 1.8,
    "roe": 19.4,
    "debt_ebitda": null
   },
+  "WK": {
+   "name": "WORKIVA INC",
+   "price": 63.25,
+   "market_cap": 3447288576,
+   "gross_margin": 80.6,
+   "insider_pct": 4.2,
+   "roe": null,
+   "debt_ebitda": 11.43
+  },
   "ALRM": {
    "name": "ALARM.COM HOLDINGS INC",
-   "price": 64.68,
-   "market_cap": 3172497920,
+   "price": 64.54,
+   "market_cap": 3165630976,
    "gross_margin": 64.7,
    "insider_pct": 5.6,
    "roe": 12.8,
@@ -1868,53 +1895,17 @@
   },
   "HAYW": {
    "name": "HAYWARD HOLDINGS INC",
-   "price": 15.06,
-   "market_cap": 3138355456,
+   "price": 15.26,
+   "market_cap": 3180033280,
    "gross_margin": 48.0,
    "insider_pct": 2.3,
    "roe": 10.9,
    "debt_ebitda": 3.26
   },
-  "WK": {
-   "name": "WORKIVA INC",
-   "price": 61.87,
-   "market_cap": 3372075008,
-   "gross_margin": 80.6,
-   "insider_pct": 4.2,
-   "roe": null,
-   "debt_ebitda": 11.43
-  },
-  "WSC": {
-   "name": "WILLSCOT HOLDINGS CORP",
-   "price": 17.79,
-   "market_cap": 3232177664,
-   "gross_margin": 52.5,
-   "insider_pct": 2.6,
-   "roe": -6.0,
-   "debt_ebitda": 6.31
-  },
-  "CWK": {
-   "name": "CUSHMAN + WAKEFIELD LTD",
-   "price": 13.9,
-   "market_cap": 3263101440,
-   "gross_margin": 18.1,
-   "insider_pct": 0.8,
-   "roe": 3.4,
-   "debt_ebitda": 4.94
-  },
-  "ABM": {
-   "name": "ABM INDUSTRIES INC",
-   "price": 53.78,
-   "market_cap": 3154579200,
-   "gross_margin": 13.4,
-   "insider_pct": 1.6,
-   "roe": 10.9,
-   "debt_ebitda": 3.73
-  },
   "GPI": {
    "name": "GROUP 1 AUTOMOTIVE INC",
-   "price": 262.92,
-   "market_cap": 3141186304,
+   "price": 261.44,
+   "market_cap": 3123504128,
    "gross_margin": 15.9,
    "insider_pct": 2.4,
    "roe": 12.4,
@@ -1922,26 +1913,26 @@
   },
   "SKYW": {
    "name": "SKYWEST INC",
-   "price": 81.18,
-   "market_cap": 3087612672,
+   "price": 79.8,
+   "market_cap": 3035125760,
    "gross_margin": 30.4,
    "insider_pct": 1.4,
    "roe": 15.1,
    "debt_ebitda": 2.6
   },
-  "WDFC": {
-   "name": "WD 40 CO",
-   "price": 228.93,
-   "market_cap": 3065940992,
-   "gross_margin": 55.3,
-   "insider_pct": 1.0,
-   "roe": 30.4,
-   "debt_ebitda": 0.84
+  "ABM": {
+   "name": "ABM INDUSTRIES INC",
+   "price": 53.89,
+   "market_cap": 3161031424,
+   "gross_margin": 13.4,
+   "insider_pct": 1.6,
+   "roe": 10.9,
+   "debt_ebitda": 3.73
   },
   "OTTR": {
    "name": "OTTER TAIL CORP",
-   "price": 73.31,
-   "market_cap": 3077962752,
+   "price": 72.67,
+   "market_cap": 3051091968,
    "gross_margin": 40.5,
    "insider_pct": 2.1,
    "roe": 9.4,
@@ -1949,35 +1940,44 @@
   },
   "AVA": {
    "name": "AVISTA CORP",
-   "price": 36.63,
-   "market_cap": 3068000256,
+   "price": 36.61,
+   "market_cap": 3066324992,
    "gross_margin": 66.2,
    "insider_pct": 0.9,
    "roe": 9.0,
    "debt_ebitda": 5.34
   },
-  "ATRC": {
-   "name": "ATRICURE INC",
-   "price": 58.6,
-   "market_cap": 2984045824,
-   "gross_margin": 76.7,
-   "insider_pct": 3.7,
-   "roe": 2.9,
-   "debt_ebitda": 2.54
+  "WDFC": {
+   "name": "WD 40 CO",
+   "price": 223.29,
+   "market_cap": 2990407424,
+   "gross_margin": 55.3,
+   "insider_pct": 1.0,
+   "roe": 30.4,
+   "debt_ebitda": 0.84
   },
-  "OSW": {
-   "name": "ONESPAWORLD HOLDINGS LTD",
-   "price": 29.61,
-   "market_cap": 2964106496,
-   "gross_margin": 13.7,
-   "insider_pct": 3.3,
-   "roe": 15.1,
-   "debt_ebitda": 0.62
+  "MGRC": {
+   "name": "MCGRATH RENTCORP",
+   "price": 123.995,
+   "market_cap": 3021057024,
+   "gross_margin": 48.8,
+   "insider_pct": 1.0,
+   "roe": 12.9,
+   "debt_ebitda": 2.34
+  },
+  "FRPT": {
+   "name": "FRESHPET INC",
+   "price": 61.615,
+   "market_cap": 2978385920,
+   "gross_margin": 42.6,
+   "insider_pct": 1.9,
+   "roe": 10.9,
+   "debt_ebitda": 2.43
   },
   "CWT": {
    "name": "WATERMARK UTILITIES",
-   "price": 48.35,
-   "market_cap": 3040100608,
+   "price": 48.15,
+   "market_cap": 3027525632,
    "gross_margin": 53.8,
    "insider_pct": 0.6,
    "roe": 7.6,
@@ -1985,125 +1985,134 @@
   },
   "WSBC": {
    "name": "WESBANCO INC",
-   "price": 31.44,
-   "market_cap": 3017772544,
+   "price": 31.17,
+   "market_cap": 2991856384,
    "gross_margin": 0.0,
    "insider_pct": 2.1,
    "roe": 8.8,
    "debt_ebitda": null
   },
-  "FRPT": {
-   "name": "FRESHPET INC",
-   "price": 62.94,
-   "market_cap": 3042434560,
-   "gross_margin": 42.6,
-   "insider_pct": 1.9,
-   "roe": 10.9,
-   "debt_ebitda": 2.43
-  },
-  "MGRC": {
-   "name": "MCGRATH RENTCORP",
-   "price": 124.99,
-   "market_cap": 3045299200,
-   "gross_margin": 48.8,
-   "insider_pct": 1.0,
-   "roe": 12.9,
-   "debt_ebitda": 2.34
-  },
   "ADMA": {
    "name": "ADMA BIOLOGICS INC",
-   "price": 13.45,
-   "market_cap": 2983941376,
+   "price": 13.54,
+   "market_cap": 3003908352,
    "gross_margin": 68.5,
    "insider_pct": 1.9,
    "roe": 41.9,
    "debt_ebitda": 0.84
   },
-  "TDC": {
-   "name": "TERADATA CORP",
-   "price": 32.57,
-   "market_cap": 2976898048,
-   "gross_margin": 60.9,
-   "insider_pct": 1.0,
-   "roe": 109.6,
-   "debt_ebitda": 0.28
-  },
   "RNST": {
    "name": "RENASANT CORP",
-   "price": 33.48,
-   "market_cap": 3007324672,
+   "price": 33.27,
+   "market_cap": 2988461568,
    "gross_margin": 0.0,
    "insider_pct": 1.8,
    "roe": 8.7,
    "debt_ebitda": null
   },
-  "KLIC": {
-   "name": "KULICKE + SOFFA INDUSTRIES",
-   "price": 56.79,
-   "market_cap": 3003208448,
-   "gross_margin": 48.4,
-   "insider_pct": 3.6,
-   "roe": 20.2,
-   "debt_ebitda": 0.17
+  "ATRC": {
+   "name": "ATRICURE INC",
+   "price": 59.82,
+   "market_cap": 3046171136,
+   "gross_margin": 76.7,
+   "insider_pct": 3.7,
+   "roe": 2.9,
+   "debt_ebitda": 2.54
   },
   "ACLS": {
    "name": "AXCELIS TECHNOLOGIES INC",
-   "price": 96.85,
-   "market_cap": 2991087872,
+   "price": 95.13,
+   "market_cap": 2937967872,
    "gross_margin": 42.8,
    "insider_pct": 0.7,
    "roe": 9.8,
    "debt_ebitda": 0.69
   },
+  "TDC": {
+   "name": "TERADATA CORP",
+   "price": 32.72,
+   "market_cap": 2990608128,
+   "gross_margin": 60.9,
+   "insider_pct": 1.0,
+   "roe": 109.6,
+   "debt_ebitda": 0.28
+  },
+  "KLIC": {
+   "name": "KULICKE + SOFFA INDUSTRIES",
+   "price": 55.47,
+   "market_cap": 2933403136,
+   "gross_margin": 48.4,
+   "insider_pct": 3.6,
+   "roe": 20.2,
+   "debt_ebitda": 0.17
+  },
+  "OSW": {
+   "name": "ONESPAWORLD HOLDINGS LTD",
+   "price": 29.82,
+   "market_cap": 2985128448,
+   "gross_margin": 13.7,
+   "insider_pct": 3.3,
+   "roe": 15.1,
+   "debt_ebitda": 0.62
+  },
   "AVPT": {
    "name": "AVEPOINT INC",
-   "price": 18.97,
-   "market_cap": 3985154560,
+   "price": 19.42,
+   "market_cap": 4079689216,
    "gross_margin": 72.9,
    "insider_pct": 19.2,
    "roe": 16.9,
    "debt_ebitda": 0.56
   },
-  "MHO": {
-   "name": "M/I HOMES INC",
-   "price": 114.85,
-   "market_cap": 2874836992,
-   "gross_margin": 20.1,
-   "insider_pct": 2.2,
-   "roe": 8.7,
-   "debt_ebitda": 2.48
-  },
-  "TDS": {
-   "name": "TELEPHONE AND DATA SYSTEMS",
-   "price": 33.93,
-   "market_cap": 3706479360,
-   "gross_margin": 59.1,
-   "insider_pct": 8.8,
-   "roe": 12.2,
-   "debt_ebitda": 3.98
-  },
-  "KN": {
-   "name": "KNOWLES CORP",
-   "price": 34.16,
-   "market_cap": 2894068992,
-   "gross_margin": 45.0,
-   "insider_pct": 1.8,
-   "roe": 9.9,
-   "debt_ebitda": 0.96
-  },
   "AEO": {
    "name": "AMERICAN EAGLE OUTFITTERS",
-   "price": 19.38,
-   "market_cap": 3249501952,
+   "price": 19.48,
+   "market_cap": 3266269184,
    "gross_margin": 37.5,
    "insider_pct": 8.9,
    "roe": 18.4,
    "debt_ebitda": 3.33
   },
+  "KN": {
+   "name": "KNOWLES CORP",
+   "price": 34.08,
+   "market_cap": 2887291648,
+   "gross_margin": 45.0,
+   "insider_pct": 1.8,
+   "roe": 9.9,
+   "debt_ebitda": 0.96
+  },
+  "DRH": {
+   "name": "DIAMONDROCK HOSPITALITY CO",
+   "price": 14.29,
+   "market_cap": 2934310144,
+   "gross_margin": 29.9,
+   "insider_pct": 1.3,
+   "roe": 10.6,
+   "debt_ebitda": 3.91
+  },
+  "MHO": {
+   "name": "M/I HOMES INC",
+   "price": 114.98,
+   "market_cap": 2878091264,
+   "gross_margin": 20.1,
+   "insider_pct": 2.2,
+   "roe": 8.7,
+   "debt_ebitda": 2.48
+  },
+  "HWKN": {
+   "name": "HAWKINS INC",
+   "price": 134.485,
+   "market_cap": 2796220416,
+   "gross_margin": 22.4,
+   "insider_pct": 4.3,
+   "roe": 16.0,
+   "debt_ebitda": 1.39
+  },
   "ENPH": {
    "name": "ENPHASE ENERGY INC",
-   "price": 22.45,
-   "market_cap": 2970455808,
+   "price": 22.12,
+   "market_cap": 2926791936,
    "gross_margin": 24.1,
    "insider_pct": 3.1,
    "roe": 8.1,
@@ -2111,80 +2120,62 @@
   },
   "MGEE": {
    "name": "MGE ENERGY INC",
-   "price": 75.75,
-   "market_cap": 2865131264,
+   "price": 75.64,
+   "market_cap": 2860970752,
    "gross_margin": 41.4,
    "insider_pct": 0.3,
    "roe": 11.6,
    "debt_ebitda": 3.15
   },
-  "DRH": {
-   "name": "DIAMONDROCK HOSPITALITY CO",
-   "price": 14.13,
-   "market_cap": 2901455872,
-   "gross_margin": 29.9,
-   "insider_pct": 1.3,
-   "roe": 10.6,
-   "debt_ebitda": 3.91
-  },
-  "HWKN": {
-   "name": "HAWKINS INC",
-   "price": 138.35,
-   "market_cap": 2876581888,
-   "gross_margin": 22.4,
-   "insider_pct": 4.3,
-   "roe": 16.0,
-   "debt_ebitda": 1.39
-  },
-  "NIC": {
-   "name": "NICOLET BANKSHARES INC",
-   "price": 144.5,
-   "market_cap": 3004018688,
-   "gross_margin": 0.0,
-   "insider_pct": 8.7,
-   "roe": 10.2,
-   "debt_ebitda": null
-  },
   "NMIH": {
    "name": "NMI HOLDINGS INC",
-   "price": 38.28,
-   "market_cap": 2854093568,
+   "price": 37.87,
+   "market_cap": 2823524608,
    "gross_margin": 75.0,
    "insider_pct": 1.4,
    "roe": 15.1,
    "debt_ebitda": 0.79
   },
+  "TDS": {
+   "name": "TELEPHONE AND DATA SYSTEMS",
+   "price": 34.14,
+   "market_cap": 3729419520,
+   "gross_margin": 59.1,
+   "insider_pct": 8.8,
+   "roe": 12.2,
+   "debt_ebitda": 3.98
+  },
   "LOAR": {
    "name": "LOAR HOLDINGS INC",
-   "price": 79.45,
-   "market_cap": 7443707904,
+   "price": 78.76,
+   "market_cap": 7379061760,
    "gross_margin": 53.6,
    "insider_pct": 19.3,
    "roe": 5.0,
    "debt_ebitda": 4.07
   },
+  "NIC": {
+   "name": "NICOLET BANKSHARES INC",
+   "price": 143.18,
+   "market_cap": 2976576768,
+   "gross_margin": 0.0,
+   "insider_pct": 8.7,
+   "roe": 10.2,
+   "debt_ebitda": null
+  },
   "PGNY": {
    "name": "PROGYNY INC",
-   "price": 38.32,
-   "market_cap": 2822166016,
+   "price": 38.57,
+   "market_cap": 2840577792,
    "gross_margin": 24.9,
    "insider_pct": 1.9,
    "roe": 18.7,
    "debt_ebitda": 0.18
   },
-  "CBU": {
-   "name": "COMMUNITY FINANCIAL SYSTEM I",
-   "price": 53.52,
-   "market_cap": 2803338752,
-   "gross_margin": 0.0,
-   "insider_pct": 0.8,
-   "roe": 11.8,
-   "debt_ebitda": null
-  },
   "UNF": {
    "name": "UNIFIRST CORP/MA",
-   "price": 193.25,
-   "market_cap": 3495430912,
+   "price": 194.88,
+   "market_cap": 3524913920,
    "gross_margin": 36.6,
    "insider_pct": 0.8,
    "roe": 5.0,
@@ -2192,80 +2183,53 @@
   },
   "ARCB": {
    "name": "ARCBEST CORP",
-   "price": 127.71,
-   "market_cap": 2816601856,
+   "price": 128.15,
+   "market_cap": 2826305792,
    "gross_margin": 8.7,
    "insider_pct": 1.4,
    "roe": 2.2,
    "debt_ebitda": 1.32
   },
+  "CBU": {
+   "name": "COMMUNITY FINANCIAL SYSTEM I",
+   "price": 53.37,
+   "market_cap": 2795481856,
+   "gross_margin": 0.0,
+   "insider_pct": 0.8,
+   "roe": 11.8,
+   "debt_ebitda": null
+  },
   "FFBC": {
    "name": "FIRST FINANCIAL BANCORP",
-   "price": 26.59,
-   "market_cap": 2796872960,
+   "price": 26.46,
+   "market_cap": 2783198720,
    "gross_margin": 0.0,
    "insider_pct": 1.2,
    "roe": 10.7,
    "debt_ebitda": null
   },
-  "CALM": {
-   "name": "CAL MAINE FOODS INC",
-   "price": 63.09,
-   "market_cap": 2946972416,
-   "gross_margin": 14.3,
-   "insider_pct": 9.9,
-   "roe": 2.4,
-   "debt_ebitda": 0.0
-  },
   "AKR": {
    "name": "ACADIA REALTY TRUST",
-   "price": 20.07,
-   "market_cap": 2942417664,
+   "price": 20.09,
+   "market_cap": 2945349888,
    "gross_margin": 70.9,
    "insider_pct": 0.5,
    "roe": 6.0,
    "debt_ebitda": 7.8
   },
-  "VCYT": {
-   "name": "VERACYTE INC",
-   "price": 33.93,
-   "market_cap": 2737997568,
-   "gross_margin": 74.2,
-   "insider_pct": 0.5,
-   "roe": 9.4,
-   "debt_ebitda": 0.37
-  },
-  "REZI": {
-   "name": "RESIDEO TECHNOLOGIES INC",
-   "price": 20.5,
-   "market_cap": 3119438336,
-   "gross_margin": 29.5,
-   "insider_pct": 1.6,
-   "roe": 20.3,
-   "debt_ebitda": 2.55
-  },
-  "COCO": {
-   "name": "VITA COCO CO INC/THE",
-   "price": 55.29,
-   "market_cap": 3155060992,
-   "gross_margin": 38.9,
-   "insider_pct": 8.7,
-   "roe": 32.0,
-   "debt_ebitda": 0.1
-  },
-  "OSIS": {
-   "name": "OSI SYSTEMS INC",
-   "price": 186.51,
-   "market_cap": 2933458176,
-   "gross_margin": 32.9,
-   "insider_pct": 4.6,
-   "roe": 18.4,
-   "debt_ebitda": 3.95
+  "CALM": {
+   "name": "CAL MAINE FOODS INC",
+   "price": 64.37,
+   "market_cap": 3006762240,
+   "gross_margin": 14.3,
+   "insider_pct": 9.9,
+   "roe": 2.4,
+   "debt_ebitda": 0.0
   },
   "CXW": {
    "name": "CORECIVIC INC",
-   "price": 32.01,
-   "market_cap": 2768803328,
+   "price": 32.45,
+   "market_cap": 2806862848,
    "gross_margin": 22.2,
    "insider_pct": 2.4,
    "roe": 77.1,
@@ -2273,71 +2237,116 @@
   },
   "AGO": {
    "name": "ASSURED GUARANTY LTD",
-   "price": 66.41,
-   "market_cap": 2920720128,
+   "price": 65.47,
+   "market_cap": 2879378688,
    "gross_margin": 89.6,
    "insider_pct": 6.9,
    "roe": 6.1,
    "debt_ebitda": null
   },
-  "SPSC": {
-   "name": "SPS COMMERCE INC",
-   "price": 75.84,
-   "market_cap": 2687839744,
-   "gross_margin": 70.2,
-   "insider_pct": 1.4,
-   "roe": 8.8,
-   "debt_ebitda": 0.03
-  },
-  "PLUS": {
-   "name": "EPLUS INC",
-   "price": 105.83,
-   "market_cap": 2749314048,
-   "gross_margin": 25.2,
-   "insider_pct": 2.2,
-   "roe": 11.6,
-   "debt_ebitda": 0.78
+  "REZI": {
+   "name": "RESIDEO TECHNOLOGIES INC",
+   "price": 20.16,
+   "market_cap": 3067701248,
+   "gross_margin": 29.5,
+   "insider_pct": 1.6,
+   "roe": 20.3,
+   "debt_ebitda": 2.55
   },
   "AGYS": {
    "name": "AGILYSYS INC",
-   "price": 106.37,
-   "market_cap": 3001315072,
+   "price": 106.88,
+   "market_cap": 3015705088,
    "gross_margin": 63.8,
    "insider_pct": 3.6,
    "roe": 13.6,
    "debt_ebitda": 0.31
   },
-  "MSGR": {
-   "name": "MSG RANGERS CORP",
-   "price": 310.24,
-   "market_cap": 3038724608,
-   "gross_margin": 29.2,
-   "insider_pct": 15.0,
-   "roe": null,
-   "debt_ebitda": null
+  "OSIS": {
+   "name": "OSI SYSTEMS INC",
+   "price": 185.39,
+   "market_cap": 2915842816,
+   "gross_margin": 32.9,
+   "insider_pct": 4.6,
+   "roe": 18.4,
+   "debt_ebitda": 3.95
+  },
+  "VCYT": {
+   "name": "VERACYTE INC",
+   "price": 33.53,
+   "market_cap": 2705719296,
+   "gross_margin": 74.2,
+   "insider_pct": 0.5,
+   "roe": 9.4,
+   "debt_ebitda": 0.37
+  },
+  "PLUS": {
+   "name": "EPLUS INC",
+   "price": 107.89,
+   "market_cap": 2802829824,
+   "gross_margin": 25.2,
+   "insider_pct": 2.2,
+   "roe": 11.6,
+   "debt_ebitda": 0.78
+  },
+  "COCO": {
+   "name": "VITA COCO CO INC/THE",
+   "price": 55.73,
+   "market_cap": 3180168960,
+   "gross_margin": 38.9,
+   "insider_pct": 8.7,
+   "roe": 32.0,
+   "debt_ebitda": 0.1
   },
   "SPNT": {
    "name": "SIRIUSPOINT LTD",
-   "price": 26.61,
-   "market_cap": 3061003264,
+   "price": 26.71,
+   "market_cap": 3072506368,
    "gross_margin": 23.4,
    "insider_pct": 11.8,
    "roe": 22.6,
    "debt_ebitda": 1.54
   },
+  "SPSC": {
+   "name": "SPS COMMERCE INC",
+   "price": 76.19,
+   "market_cap": 2700244480,
+   "gross_margin": 70.2,
+   "insider_pct": 1.4,
+   "roe": 8.8,
+   "debt_ebitda": 0.03
+  },
+  "NTCT": {
+   "name": "NETSCOUT SYSTEMS INC",
+   "price": 40.59,
+   "market_cap": 2884633344,
+   "gross_margin": 79.7,
+   "insider_pct": 4.9,
+   "roe": 8.1,
+   "debt_ebitda": 0.19
+  },
   "HURN": {
    "name": "HURON CONSULTING GROUP INC",
-   "price": 180.76,
-   "market_cap": 2852528384,
+   "price": 180.9,
+   "market_cap": 2854737664,
    "gross_margin": 32.6,
    "insider_pct": 2.6,
    "roe": 25.5,
    "debt_ebitda": 3.31
   },
+  "MSGR": {
+   "name": "MSG RANGERS CORP",
+   "price": 307.14,
+   "market_cap": 3008361216,
+   "gross_margin": 29.2,
+   "insider_pct": 15.0,
+   "roe": null,
+   "debt_ebitda": null
+  },
   "SBCF": {
    "name": "SEACOAST BANKING CORP/FL",
-   "price": 27.71,
-   "market_cap": 2673518336,
+   "price": 27.52,
+   "market_cap": 2655186944,
    "gross_margin": 0.0,
    "insider_pct": 1.3,
    "roe": 7.0,
@@ -2345,71 +2354,71 @@
   },
   "SXI": {
    "name": "STANDEX INTERNATIONAL CORP",
-   "price": 218.62,
-   "market_cap": 2646113024,
+   "price": 216.45,
+   "market_cap": 2619847936,
    "gross_margin": 42.4,
    "insider_pct": 1.8,
    "roe": 18.1,
    "debt_ebitda": 2.85
   },
-  "NTCT": {
-   "name": "NETSCOUT SYSTEMS INC",
-   "price": 39.79,
-   "market_cap": 2827779328,
-   "gross_margin": 79.7,
-   "insider_pct": 4.9,
-   "roe": 8.1,
-   "debt_ebitda": 0.19
-  },
-  "SHAK": {
-   "name": "SHAKE SHACK INC   CLASS A",
-   "price": 63.47,
-   "market_cap": 2719495424,
-   "gross_margin": 40.5,
-   "insider_pct": 4.4,
-   "roe": 8.4,
-   "debt_ebitda": 5.37
-  },
-  "BKU": {
-   "name": "BANKUNITED INC",
-   "price": 37.74,
-   "market_cap": 2616545792,
-   "gross_margin": 0.0,
-   "insider_pct": 1.0,
-   "roe": 9.4,
-   "debt_ebitda": null
-  },
-  "FHB": {
-   "name": "FIRST HAWAIIAN INC",
-   "price": 21.39,
-   "market_cap": 2602764032,
-   "gross_margin": 0.0,
-   "insider_pct": 0.7,
-   "roe": 9.9,
-   "debt_ebitda": null
-  },
   "GNW": {
    "name": "GENWORTH FINANCIAL INC",
-   "price": 7.17,
-   "market_cap": 2625724928,
+   "price": 7.14,
+   "market_cap": 2614738432,
    "gross_margin": 4.5,
    "insider_pct": 1.9,
    "roe": 1.7,
    "debt_ebitda": 11.89
   },
+  "BKU": {
+   "name": "BANKUNITED INC",
+   "price": 37.7,
+   "market_cap": 2613772544,
+   "gross_margin": 0.0,
+   "insider_pct": 1.0,
+   "roe": 9.4,
+   "debt_ebitda": null
+  },
   "CALY": {
    "name": "CALLAWAY GOLF COMPANY",
-   "price": 17.14,
-   "market_cap": 3002517504,
+   "price": 17.17,
+   "market_cap": 3007772928,
    "gross_margin": 45.5,
    "insider_pct": 13.6,
    "roe": 5.7,
    "debt_ebitda": 1.05
   },
+  "FHB": {
+   "name": "FIRST HAWAIIAN INC",
+   "price": 21.16,
+   "market_cap": 2574777344,
+   "gross_margin": 0.0,
+   "insider_pct": 0.7,
+   "roe": 9.9,
+   "debt_ebitda": null
+  },
+  "SFNC": {
+   "name": "SIMMONS FIRST NATL CORP CL A",
+   "price": 17.76,
+   "market_cap": 2561193472,
+   "gross_margin": 0.0,
+   "insider_pct": 1.2,
+   "roe": 7.8,
+   "debt_ebitda": null
+  },
+  "PHIN": {
+   "name": "PHINIA INC",
+   "price": 72.04,
+   "market_cap": 2590535424,
+   "gross_margin": 22.1,
+   "insider_pct": 1.9,
+   "roe": 12.1,
+   "debt_ebitda": 2.27
+  },
   "CRVL": {
    "name": "CORVEL CORP",
-   "price": 84.18,
-   "market_cap": 4238093568,
+   "price": 85.34,
+   "market_cap": 4296494592,
    "gross_margin": 25.5,
    "insider_pct": 39.0,
    "roe": 30.6,
@@ -2417,300 +2426,174 @@
   },
   "PPLI": {
    "name": "PEOPLE INC",
-   "price": 40.81,
-   "market_cap": 3062552576,
+   "price": 40.26,
+   "market_cap": 3021277952,
    "gross_margin": 66.8,
    "insider_pct": 3.4,
    "roe": -3.8,
    "debt_ebitda": 7.34
   },
-  "PHIN": {
-   "name": "PHINIA INC",
-   "price": 71.79,
-   "market_cap": 2581545472,
-   "gross_margin": 22.1,
-   "insider_pct": 1.9,
-   "roe": 12.1,
-   "debt_ebitda": 2.27
-  },
-  "SFNC": {
-   "name": "SIMMONS FIRST NATL CORP CL A",
-   "price": 17.94,
-   "market_cap": 2587151616,
-   "gross_margin": 0.0,
-   "insider_pct": 1.2,
-   "roe": 7.8,
-   "debt_ebitda": null
-  },
-  "LTC": {
-   "name": "LTC PROPERTIES INC",
-   "price": 45.13,
-   "market_cap": 2535930112,
-   "gross_margin": 56.9,
-   "insider_pct": 2.0,
-   "roe": 37.0,
-   "debt_ebitda": 6.64
-  },
-  "UE": {
-   "name": "URBAN EDGE PROPERTIES",
-   "price": 20.29,
-   "market_cap": 2793561344,
-   "gross_margin": 64.6,
-   "insider_pct": 0.1,
-   "roe": 7.8,
-   "debt_ebitda": 6.45
-  },
-  "PATK": {
-   "name": "PATRICK INDUSTRIES INC",
-   "price": 79.9,
-   "market_cap": 2566249216,
-   "gross_margin": 23.3,
-   "insider_pct": 4.1,
-   "roe": 11.5,
-   "debt_ebitda": 3.68
-  },
-  "SEZL": {
-   "name": "SEZZLE INC",
-   "price": 140.77,
-   "market_cap": 4755689472,
-   "gross_margin": 76.5,
-   "insider_pct": 44.1,
-   "roe": 84.3,
-   "debt_ebitda": 0.29
-  },
-  "XNCR": {
-   "name": "XENCOR INC",
-   "price": 35.86,
-   "market_cap": 2690923264,
-   "gross_margin": -42.5,
-   "insider_pct": 1.2,
-   "roe": -19.9,
-   "debt_ebitda": null
-  },
-  "FCPT": {
-   "name": "FOUR CORNERS PROPERTY TRUST",
-   "price": 23.13,
-   "market_cap": 2541315328,
-   "gross_margin": 85.8,
-   "insider_pct": 1.3,
-   "roe": 7.5,
-   "debt_ebitda": 6.47
-  },
   "POWI": {
    "name": "POWER INTEGRATIONS INC",
-   "price": 46.08,
-   "market_cap": 2575044608,
+   "price": 46.33,
+   "market_cap": 2589015040,
    "gross_margin": 54.0,
    "insider_pct": 1.7,
    "roe": 6.5,
    "debt_ebitda": 0.0
   },
-  "CARG": {
-   "name": "CARGURUS INC",
-   "price": 32.74,
-   "market_cap": 2926824704,
-   "gross_margin": 92.1,
-   "insider_pct": 2.7,
-   "roe": 55.4,
-   "debt_ebitda": 0.65
-  },
-  "UFPT": {
-   "name": "UFP TECHNOLOGIES INC",
-   "price": 329.88,
-   "market_cap": 2555575808,
-   "gross_margin": 28.9,
-   "insider_pct": 3.8,
-   "roe": 17.2,
-   "debt_ebitda": 0.97
-  },
-  "FIBK": {
-   "name": "FIRST INTERSTATE BANCSYS A",
-   "price": 31.27,
-   "market_cap": 2895009024,
-   "gross_margin": 0.0,
-   "insider_pct": 13.4,
-   "roe": 9.5,
-   "debt_ebitda": null
-  },
-  "PFS": {
-   "name": "PROVIDENT FINANCIAL SERVICES",
-   "price": 19.3,
-   "market_cap": 2517090816,
-   "gross_margin": 0.0,
-   "insider_pct": 2.8,
-   "roe": 11.0,
-   "debt_ebitda": null
+  "PATK": {
+   "name": "PATRICK INDUSTRIES INC",
+   "price": 80.77,
+   "market_cap": 2594192128,
+   "gross_margin": 23.3,
+   "insider_pct": 4.1,
+   "roe": 11.5,
+   "debt_ebitda": 3.68
   },
   "KSS": {
    "name": "KOHLS CORP",
-   "price": 22.62,
-   "market_cap": 2510029568,
+   "price": 22.89,
+   "market_cap": 2539989760,
    "gross_margin": 40.3,
    "insider_pct": 4.3,
    "roe": 12.4,
    "debt_ebitda": 5.4
   },
-  "FUL": {
-   "name": "H.B. FULLER CO.",
-   "price": 46.25,
-   "market_cap": 2489596928,
-   "gross_margin": 32.7,
-   "insider_pct": 0.3,
-   "roe": 9.6,
-   "debt_ebitda": 3.58
+  "SHAK": {
+   "name": "SHAKE SHACK INC   CLASS A",
+   "price": 63.94,
+   "market_cap": 2739633408,
+   "gross_margin": 40.5,
+   "insider_pct": 4.4,
+   "roe": 8.4,
+   "debt_ebitda": 5.37
+  },
+  "UFPT": {
+   "name": "UFP TECHNOLOGIES INC",
+   "price": 323.38,
+   "market_cap": 2505220352,
+   "gross_margin": 28.9,
+   "insider_pct": 3.8,
+   "roe": 17.2,
+   "debt_ebitda": 0.97
+  },
+  "UE": {
+   "name": "URBAN EDGE PROPERTIES",
+   "price": 20.3,
+   "market_cap": 2794938112,
+   "gross_margin": 64.6,
+   "insider_pct": 0.1,
+   "roe": 7.8,
+   "debt_ebitda": 6.45
+  },
+  "FCPT": {
+   "name": "FOUR CORNERS PROPERTY TRUST",
+   "price": 22.93,
+   "market_cap": 2519341312,
+   "gross_margin": 85.8,
+   "insider_pct": 1.3,
+   "roe": 7.5,
+   "debt_ebitda": 6.47
+  },
+  "LTC": {
+   "name": "LTC PROPERTIES INC",
+   "price": 44.9,
+   "market_cap": 2523005952,
+   "gross_margin": 56.9,
+   "insider_pct": 2.0,
+   "roe": 37.0,
+   "debt_ebitda": 6.64
+  },
+  "PRK": {
+   "name": "PARK NATIONAL CORP",
+   "price": 155.68,
+   "market_cap": 2813188608,
+   "gross_margin": 0.0,
+   "insider_pct": 2.2,
+   "roe": 13.1,
+   "debt_ebitda": null
+  },
+  "PFS": {
+   "name": "PROVIDENT FINANCIAL SERVICES",
+   "price": 19.26,
+   "market_cap": 2511874048,
+   "gross_margin": 0.0,
+   "insider_pct": 2.8,
+   "roe": 11.0,
+   "debt_ebitda": null
   },
   "PTON": {
    "name": "PELOTON INTERACTIVE INC A",
-   "price": 5.8,
-   "market_cap": 2585932544,
+   "price": 5.68,
+   "market_cap": 2532430336,
    "gross_margin": 54.8,
    "insider_pct": 0.9,
    "roe": null,
    "debt_ebitda": 5.47
   },
-  "DNOW": {
-   "name": "DNOW INC",
-   "price": 13.51,
-   "market_cap": 2435492608,
-   "gross_margin": 19.8,
-   "insider_pct": 1.7,
-   "roe": -11.3,
-   "debt_ebitda": 3.16
+  "FUL": {
+   "name": "H.B. FULLER CO.",
+   "price": 46.71,
+   "market_cap": 2514358272,
+   "gross_margin": 32.7,
+   "insider_pct": 0.3,
+   "roe": 9.6,
+   "debt_ebitda": 3.58
   },
-  "PENG": {
-   "name": "PENGUIN SOLUTIONS INC",
-   "price": 39.13,
-   "market_cap": 2371929088,
-   "gross_margin": 27.6,
+  "XNCR": {
+   "name": "XENCOR INC",
+   "price": 35.4,
+   "market_cap": 2656404992,
+   "gross_margin": -42.5,
    "insider_pct": 1.2,
-   "roe": 27.6,
-   "debt_ebitda": 3.73
+   "roe": -19.9,
+   "debt_ebitda": null
+  },
+  "FIBK": {
+   "name": "FIRST INTERSTATE BANCSYS A",
+   "price": 31.13,
+   "market_cap": 2882047488,
+   "gross_margin": 0.0,
+   "insider_pct": 13.4,
+   "roe": 9.5,
+   "debt_ebitda": null
+  },
+  "CARG": {
+   "name": "CARGURUS INC",
+   "price": 32.86,
+   "market_cap": 2937552128,
+   "gross_margin": 92.1,
+   "insider_pct": 2.7,
+   "roe": 55.4,
+   "debt_ebitda": 0.65
   },
   "NTST": {
    "name": "NETSTREIT CORP",
-   "price": 19.49,
-   "market_cap": 2456434176,
+   "price": 19.34,
+   "market_cap": 2437529088,
    "gross_margin": 90.8,
    "insider_pct": 0.5,
    "roe": 1.3,
    "debt_ebitda": 6.25
   },
-  "ACAD": {
-   "name": "ACADIA PHARMACEUTICALS INC",
-   "price": 18.47,
-   "market_cap": 3192151040,
-   "gross_margin": 63.9,
-   "insider_pct": 0.3,
-   "roe": 31.4,
-   "debt_ebitda": 0.53
+  "DNOW": {
+   "name": "DNOW INC",
+   "price": 13.54,
+   "market_cap": 2440900864,
+   "gross_margin": 19.8,
+   "insider_pct": 1.7,
+   "roe": -11.3,
+   "debt_ebitda": 3.16
   },
-  "DAVE": {
-   "name": "DAVE INC",
-   "price": 222.27,
-   "market_cap": 2843514880,
-   "gross_margin": 70.1,
-   "insider_pct": 10.4,
-   "roe": 68.8,
-   "debt_ebitda": 1.14
-  },
-  "IVT": {
-   "name": "INVENTRUST PROPERTIES CORP",
-   "price": 30.8,
-   "market_cap": 2401735680,
-   "gross_margin": 72.6,
-   "insider_pct": 0.9,
-   "roe": 1.6,
-   "debt_ebitda": 5.39
-  },
-  "JOE": {
-   "name": "ST JOE CO/THE",
-   "price": 63.09,
-   "market_cap": 3566152960,
-   "gross_margin": 46.1,
-   "insider_pct": 0.4,
-   "roe": 15.6,
-   "debt_ebitda": 2.47
-  },
-  "RRR": {
-   "name": "RED ROCK RESORTS INC CLASS A",
-   "price": 49.1,
-   "market_cap": 5032446976,
-   "gross_margin": 63.9,
-   "insider_pct": 9.6,
-   "roe": 73.7,
-   "debt_ebitda": 5.42
-  },
-  "AAMI": {
-   "name": "ACADIAN ASSET MANAGEMENT INC",
-   "price": 81.51,
-   "market_cap": 2877529600,
-   "gross_margin": 42.2,
-   "insider_pct": 0.5,
-   "roe": 82.5,
-   "debt_ebitda": 1.29
-  },
-  "CACC": {
-   "name": "CREDIT ACCEPTANCE CORP",
-   "price": 462.25,
-   "market_cap": 4686043136,
-   "gross_margin": 93.6,
-   "insider_pct": 37.6,
-   "roe": 22.7,
-   "debt_ebitda": null
-  },
-  "VVX": {
-   "name": "V2X INC",
-   "price": 75.59,
-   "market_cap": 2369870848,
-   "gross_margin": 8.5,
-   "insider_pct": 1.0,
-   "roe": 8.8,
-   "debt_ebitda": 3.45
-  },
-  "NEO": {
-   "name": "NEOGENOMICS INC",
-   "price": 18.15,
-   "market_cap": 2348418816,
-   "gross_margin": 44.8,
-   "insider_pct": 2.1,
-   "roe": -3.9,
-   "debt_ebitda": 19.73
-  },
-  "LCII": {
-   "name": "LCI INDUSTRIES",
-   "price": 97.71,
-   "market_cap": 2375532800,
-   "gross_margin": 23.6,
-   "insider_pct": 3.6,
-   "roe": 14.1,
-   "debt_ebitda": 3.39
-  },
-  "NHC": {
-   "name": "NATIONAL HEALTHCARE CORP",
-   "price": 184.85,
-   "market_cap": 2895546624,
-   "gross_margin": 39.3,
-   "insider_pct": 18.8,
-   "roe": 10.6,
-   "debt_ebitda": 2.54
-  },
-  "HTO": {
-   "name": "H2O AMERICA",
-   "price": 55.14,
-   "market_cap": 2664309248,
-   "gross_margin": 56.8,
-   "insider_pct": 15.6,
-   "roe": 5.6,
-   "debt_ebitda": 6.59
-  },
-  "NEOG": {
-   "name": "NEOGEN CORP",
-   "price": 10.67,
-   "market_cap": 2329325312,
-   "gross_margin": 47.4,
-   "insider_pct": 0.8,
-   "roe": -2.7,
-   "debt_ebitda": 7.1
+  "SEZL": {
+   "name": "SEZZLE INC",
+   "price": 140.27,
+   "market_cap": 4738797568,
+   "gross_margin": 76.5,
+   "insider_pct": 44.1,
+   "roe": 84.3,
+   "debt_ebitda": 0.29
   },
   "FRSH": {
    "name": "FRESHWORKS INC CL A",
@@ -2721,271 +2604,352 @@
    "roe": 23.6,
    "debt_ebitda": 0.34
   },
-  "PRGO": {
-   "name": "PERRIGO CO PLC",
-   "price": 16.58,
-   "market_cap": 2301335040,
-   "gross_margin": 32.6,
-   "insider_pct": 0.6,
-   "roe": -50.2,
-   "debt_ebitda": 6.19
-  },
-  "WT": {
-   "name": "WISDOMTREE INC",
-   "price": 17.93,
-   "market_cap": 2705348608,
-   "gross_margin": 54.0,
-   "insider_pct": 9.5,
-   "roe": 27.0,
-   "debt_ebitda": 3.82
-  },
-  "PRK": {
-   "name": "PARK NATIONAL CORP",
-   "price": 155.74,
-   "market_cap": 2814273024,
-   "gross_margin": 0.0,
-   "insider_pct": 2.2,
-   "roe": 13.1,
-   "debt_ebitda": null
-  },
-  "PBH": {
-   "name": "PRESTIGE CONSUMER HEALTHCARE",
-   "price": 48.12,
-   "market_cap": 2280748544,
-   "gross_margin": 54.9,
-   "insider_pct": 1.4,
-   "roe": 8.2,
-   "debt_ebitda": 6.16
+  "RRR": {
+   "name": "RED ROCK RESORTS INC CLASS A",
+   "price": 49.41,
+   "market_cap": 5064220160,
+   "gross_margin": 63.9,
+   "insider_pct": 9.6,
+   "roe": 73.7,
+   "debt_ebitda": 5.42
   },
   "NWL": {
    "name": "NEWELL BRANDS INC",
-   "price": 5.65,
-   "market_cap": 2406899968,
+   "price": 5.72,
+   "market_cap": 2436719872,
    "gross_margin": 35.1,
    "insider_pct": 1.4,
    "roe": -12.8,
    "debt_ebitda": 6.15
   },
-  "NBTB": {
-   "name": "N B T BANCORP INC",
-   "price": 44.82,
-   "market_cap": 2322935296,
-   "gross_margin": 0.0,
-   "insider_pct": 3.0,
-   "roe": 11.5,
+  "ACAD": {
+   "name": "ACADIA PHARMACEUTICALS INC",
+   "price": 18.36,
+   "market_cap": 3173140224,
+   "gross_margin": 63.9,
+   "insider_pct": 0.3,
+   "roe": 31.4,
+   "debt_ebitda": 0.53
+  },
+  "CACC": {
+   "name": "CREDIT ACCEPTANCE CORP",
+   "price": 453.23,
+   "market_cap": 4594603520,
+   "gross_margin": 93.6,
+   "insider_pct": 37.6,
+   "roe": 22.7,
    "debt_ebitda": null
+  },
+  "JOE": {
+   "name": "ST JOE CO/THE",
+   "price": 62.94,
+   "market_cap": 3557673984,
+   "gross_margin": 46.1,
+   "insider_pct": 0.4,
+   "roe": 15.6,
+   "debt_ebitda": 2.47
+  },
+  "LCII": {
+   "name": "LCI INDUSTRIES",
+   "price": 99.46,
+   "market_cap": 2418078976,
+   "gross_margin": 23.6,
+   "insider_pct": 3.6,
+   "roe": 14.1,
+   "debt_ebitda": 3.39
+  },
+  "AAMI": {
+   "name": "ACADIAN ASSET MANAGEMENT INC",
+   "price": 81.7,
+   "market_cap": 2884237056,
+   "gross_margin": 42.2,
+   "insider_pct": 0.5,
+   "roe": 82.5,
+   "debt_ebitda": 1.29
+  },
+  "WT": {
+   "name": "WISDOMTREE INC",
+   "price": 17.92,
+   "market_cap": 2703839744,
+   "gross_margin": 54.0,
+   "insider_pct": 9.5,
+   "roe": 27.0,
+   "debt_ebitda": 3.82
+  },
+  "VVX": {
+   "name": "V2X INC",
+   "price": 76.97,
+   "market_cap": 2413136384,
+   "gross_margin": 8.5,
+   "insider_pct": 1.0,
+   "roe": 8.8,
+   "debt_ebitda": 3.45
+  },
+  "NHC": {
+   "name": "NATIONAL HEALTHCARE CORP",
+   "price": 184.82,
+   "market_cap": 2895076864,
+   "gross_margin": 39.3,
+   "insider_pct": 18.8,
+   "roe": 10.6,
+   "debt_ebitda": 2.54
+  },
+  "PENG": {
+   "name": "PENGUIN SOLUTIONS INC",
+   "price": 38.37,
+   "market_cap": 2325860352,
+   "gross_margin": 27.6,
+   "insider_pct": 1.2,
+   "roe": 27.6,
+   "debt_ebitda": 3.73
+  },
+  "NEO": {
+   "name": "NEOGENOMICS INC",
+   "price": 18.38,
+   "market_cap": 2378178304,
+   "gross_margin": 44.8,
+   "insider_pct": 2.1,
+   "roe": -3.9,
+   "debt_ebitda": 19.73
   },
   "FA": {
    "name": "FIRST ADVANTAGE CORP",
-   "price": 21.18,
-   "market_cap": 3642330368,
+   "price": 21.195,
+   "market_cap": 3644909824,
    "gross_margin": 45.2,
    "insider_pct": 2.6,
    "roe": 3.3,
    "debt_ebitda": 4.52
   },
+  "NEOG": {
+   "name": "NEOGEN CORP",
+   "price": 10.42,
+   "market_cap": 2274748928,
+   "gross_margin": 47.4,
+   "insider_pct": 0.8,
+   "roe": -2.7,
+   "debt_ebitda": 7.1
+  },
+  "NBTB": {
+   "name": "N B T BANCORP INC",
+   "price": 44.57,
+   "market_cap": 2309978112,
+   "gross_margin": 0.0,
+   "insider_pct": 3.0,
+   "roe": 11.5,
+   "debt_ebitda": null
+  },
   "BANC": {
    "name": "BANC OF CALIFORNIA INC",
-   "price": 14.7,
-   "market_cap": 2329356544,
+   "price": 14.49,
+   "market_cap": 2296080128,
    "gross_margin": 0.0,
    "insider_pct": 0.9,
    "roe": -0.3,
    "debt_ebitda": null
   },
+  "IVT": {
+   "name": "INVENTRUST PROPERTIES CORP",
+   "price": 30.79,
+   "market_cap": 2400955904,
+   "gross_margin": 72.6,
+   "insider_pct": 0.9,
+   "roe": 1.6,
+   "debt_ebitda": 5.39
+  },
+  "HTO": {
+   "name": "H2O AMERICA",
+   "price": 55.19,
+   "market_cap": 2666725120,
+   "gross_margin": 56.8,
+   "insider_pct": 15.6,
+   "roe": 5.6,
+   "debt_ebitda": 6.59
+  },
   "BOH": {
    "name": "BANK OF HAWAII CORP",
-   "price": 58.77,
-   "market_cap": 2304301568,
+   "price": 58.13,
+   "market_cap": 2279207936,
    "gross_margin": 0.0,
    "insider_pct": 1.9,
    "roe": 13.6,
    "debt_ebitda": null
   },
-  "IPAR": {
-   "name": "INTERPARFUMS INC",
-   "price": 122.88,
-   "market_cap": 3935548928,
-   "gross_margin": 58.8,
-   "insider_pct": 43.6,
-   "roe": 19.0,
-   "debt_ebitda": 0.77
-  },
-  "HHH": {
-   "name": "HOWARD HUGHES HOLDINGS INC",
-   "price": 74.03,
-   "market_cap": 4420775936,
-   "gross_margin": 48.0,
-   "insider_pct": 1.1,
-   "roe": 4.3,
-   "debt_ebitda": 5.05
-  },
-  "DGII": {
-   "name": "DIGI INTERNATIONAL INC",
-   "price": 59.41,
-   "market_cap": 2274265856,
-   "gross_margin": 64.9,
-   "insider_pct": 3.5,
-   "roe": 8.0,
-   "debt_ebitda": 0.61
-  },
-  "FBNC": {
-   "name": "FIRST BANCORP/NC",
-   "price": 54.84,
-   "market_cap": 2270333952,
-   "gross_margin": 0.0,
-   "insider_pct": 1.9,
-   "roe": 9.9,
-   "debt_ebitda": null
+  "PRGO": {
+   "name": "PERRIGO CO PLC",
+   "price": 16.51,
+   "market_cap": 2291618816,
+   "gross_margin": 32.6,
+   "insider_pct": 0.6,
+   "roe": -50.2,
+   "debt_ebitda": 6.19
   },
   "BFAM": {
    "name": "BRIGHT HORIZONS FAMILY SOLUT",
-   "price": 47.75,
-   "market_cap": 2288707072,
+   "price": 46.92,
+   "market_cap": 2248924160,
    "gross_margin": 24.7,
    "insider_pct": 1.1,
    "roe": -13.0,
    "debt_ebitda": 4.6
   },
-  "BBT": {
-   "name": "BEACON FINANCIAL CORP",
-   "price": 27.51,
-   "market_cap": 2291675392,
-   "gross_margin": 0.0,
-   "insider_pct": 1.5,
-   "roe": 9.1,
-   "debt_ebitda": null
+  "PBH": {
+   "name": "PRESTIGE CONSUMER HEALTHCARE",
+   "price": 47.55,
+   "market_cap": 2253732352,
+   "gross_margin": 54.9,
+   "insider_pct": 1.4,
+   "roe": 8.2,
+   "debt_ebitda": 6.16
   },
-  "AXTI": {
-   "name": "AXT INC",
-   "price": 33.9,
-   "market_cap": 2227987712,
-   "gross_margin": 44.0,
-   "insider_pct": 4.0,
-   "roe": 6.1,
-   "debt_ebitda": 2.08
-  },
-  "APAM": {
-   "name": "ARTISAN PARTNERS ASSET MA  A",
-   "price": 31.88,
-   "market_cap": 2264089088,
-   "gross_margin": 46.2,
-   "insider_pct": 2.2,
-   "roe": 58.5,
-   "debt_ebitda": 0.73
-  },
-  "PEB": {
-   "name": "PEBBLEBROOK HOTEL TRUST",
-   "price": 20.12,
-   "market_cap": 2247284992,
-   "gross_margin": 25.9,
-   "insider_pct": 2.5,
-   "roe": -2.6,
-   "debt_ebitda": 7.25
-  },
-  "CUBI": {
-   "name": "CUSTOMERS BANCORP INC",
-   "price": 72.06,
-   "market_cap": 2403376640,
-   "gross_margin": 0.0,
-   "insider_pct": 9.0,
-   "roe": 13.6,
-   "debt_ebitda": null
-  },
-  "BANR": {
-   "name": "BANNER CORPORATION",
-   "price": 61.01,
-   "market_cap": 2223330304,
-   "gross_margin": 0.0,
-   "insider_pct": 1.7,
-   "roe": 10.0,
-   "debt_ebitda": null
+  "HHH": {
+   "name": "HOWARD HUGHES HOLDINGS INC",
+   "price": 73.44,
+   "market_cap": 4385543680,
+   "gross_margin": 48.0,
+   "insider_pct": 1.1,
+   "roe": 4.3,
+   "debt_ebitda": 5.05
   },
   "DXC": {
    "name": "DXC TECHNOLOGY CO",
-   "price": 14.62,
-   "market_cap": 2272981248,
+   "price": 14.75,
+   "market_cap": 2293192448,
    "gross_margin": 22.3,
    "insider_pct": 1.8,
    "roe": 3.3,
    "debt_ebitda": 2.85
   },
+  "BBT": {
+   "name": "BEACON FINANCIAL CORP",
+   "price": 27.37,
+   "market_cap": 2280013056,
+   "gross_margin": 0.0,
+   "insider_pct": 1.5,
+   "roe": 9.1,
+   "debt_ebitda": null
+  },
+  "FBNC": {
+   "name": "FIRST BANCORP/NC",
+   "price": 54.72,
+   "market_cap": 2265366016,
+   "gross_margin": 0.0,
+   "insider_pct": 1.9,
+   "roe": 9.9,
+   "debt_ebitda": null
+  },
+  "APAM": {
+   "name": "ARTISAN PARTNERS ASSET MA  A",
+   "price": 31.83,
+   "market_cap": 2260538112,
+   "gross_margin": 46.2,
+   "insider_pct": 2.2,
+   "roe": 58.5,
+   "debt_ebitda": 0.73
+  },
+  "CUBI": {
+   "name": "CUSTOMERS BANCORP INC",
+   "price": 71.95,
+   "market_cap": 2399707904,
+   "gross_margin": 0.0,
+   "insider_pct": 9.0,
+   "roe": 13.6,
+   "debt_ebitda": null
+  },
   "PENN": {
    "name": "PENN ENTERTAINMENT INC",
-   "price": 17.75,
-   "market_cap": 2383004928,
+   "price": 17.81,
+   "market_cap": 2391059968,
    "gross_margin": 35.9,
    "insider_pct": 1.6,
    "roe": -0.6,
    "debt_ebitda": 11.25
   },
-  "FTRE": {
-   "name": "FORTREA HOLDINGS INC",
-   "price": 23.26,
-   "market_cap": 2244590080,
-   "gross_margin": 20.0,
-   "insider_pct": 1.2,
-   "roe": -12.3,
-   "debt_ebitda": 9.47
-  },
-  "GOLF": {
-   "name": "ACUSHNET HOLDINGS CORP",
-   "price": 83.45,
-   "market_cap": 4773737472,
-   "gross_margin": 47.8,
-   "insider_pct": 52.2,
-   "roe": 25.7,
-   "debt_ebitda": 2.44
-  },
-  "GPOR": {
-   "name": "GULFPORT ENERGY CORP",
-   "price": 146.95,
-   "market_cap": 2558697984,
-   "gross_margin": 68.2,
-   "insider_pct": 2.2,
-   "roe": 25.9,
-   "debt_ebitda": 1.09
-  },
   "VECO": {
    "name": "VEECO INSTRUMENTS INC",
-   "price": 36.86,
-   "market_cap": 2253626112,
+   "price": 36.29,
+   "market_cap": 2218776320,
    "gross_margin": 37.8,
    "insider_pct": 2.2,
    "roe": 2.9,
    "debt_ebitda": 4.67
   },
+  "DGII": {
+   "name": "DIGI INTERNATIONAL INC",
+   "price": 58.98,
+   "market_cap": 2257805056,
+   "gross_margin": 64.9,
+   "insider_pct": 3.5,
+   "roe": 8.0,
+   "debt_ebitda": 0.61
+  },
+  "PEB": {
+   "name": "PEBBLEBROOK HOTEL TRUST",
+   "price": 20.52,
+   "market_cap": 2291962624,
+   "gross_margin": 25.9,
+   "insider_pct": 2.5,
+   "roe": -2.6,
+   "debt_ebitda": 7.25
+  },
+  "GOLF": {
+   "name": "ACUSHNET HOLDINGS CORP",
+   "price": 83.71,
+   "market_cap": 4788611072,
+   "gross_margin": 47.8,
+   "insider_pct": 52.2,
+   "roe": 25.7,
+   "debt_ebitda": 2.44
+  },
+  "IPAR": {
+   "name": "INTERPARFUMS INC",
+   "price": 122.82,
+   "market_cap": 3933627392,
+   "gross_margin": 58.8,
+   "insider_pct": 43.6,
+   "roe": 19.0,
+   "debt_ebitda": 0.77
+  },
+  "DAVE": {
+   "name": "DAVE INC",
+   "price": 217.25,
+   "market_cap": 2779293696,
+   "gross_margin": 70.1,
+   "insider_pct": 10.4,
+   "roe": 68.8,
+   "debt_ebitda": 1.14
+  },
+  "FTRE": {
+   "name": "FORTREA HOLDINGS INC",
+   "price": 23.46,
+   "market_cap": 2263889920,
+   "gross_margin": 20.0,
+   "insider_pct": 1.2,
+   "roe": -12.3,
+   "debt_ebitda": 9.47
+  },
+  "BANR": {
+   "name": "BANNER CORPORATION",
+   "price": 60.57,
+   "market_cap": 2207295744,
+   "gross_margin": 0.0,
+   "insider_pct": 1.7,
+   "roe": 10.0,
+   "debt_ebitda": null
+  },
   "SHOO": {
    "name": "STEVEN MADDEN LTD",
-   "price": 30.16,
-   "market_cap": 2208066304,
+   "price": 30.27,
+   "market_cap": 2216119552,
    "gross_margin": 44.0,
    "insider_pct": 2.1,
    "roe": 18.6,
    "debt_ebitda": 1.7
   },
-  "LBRT": {
-   "name": "LIBERTY ENERGY INC",
-   "price": 13.41,
-   "market_cap": 2188397056,
-   "gross_margin": 18.0,
-   "insider_pct": 2.0,
-   "roe": 2.0,
-   "debt_ebitda": 2.95
-  },
-  "CTRI": {
-   "name": "CENTURI HOLDINGS INC",
-   "price": 25.3,
-   "market_cap": 2554480128,
-   "gross_margin": 8.0,
-   "insider_pct": 0.6,
-   "roe": 7.2,
-   "debt_ebitda": 3.78
-  },
   "FBK": {
    "name": "FB FINANCIAL CORP",
-   "price": 44.84,
-   "market_cap": 2198249472,
+   "price": 44.51,
+   "market_cap": 2182071296,
    "gross_margin": 0.0,
    "insider_pct": 2.2,
    "roe": 11.9,
@@ -2993,107 +2957,143 @@
   },
   "TRN": {
    "name": "TRINITY INDUSTRIES INC",
-   "price": 27.98,
-   "market_cap": 2187646464,
+   "price": 28.16,
+   "market_cap": 2201720064,
    "gross_margin": 24.6,
    "insider_pct": 1.3,
    "roe": 29.1,
    "debt_ebitda": 9.29
   },
-  "TRMK": {
-   "name": "TRUSTMARK CORP",
-   "price": 37.91,
-   "market_cap": 2188735232,
-   "gross_margin": 0.0,
-   "insider_pct": 6.9,
-   "roe": 11.2,
-   "debt_ebitda": null
-  },
-  "AAP": {
-   "name": "ADVANCE AUTO PARTS INC",
-   "price": 36.36,
-   "market_cap": 2196144128,
-   "gross_margin": 45.1,
-   "insider_pct": 0.7,
-   "roe": 5.6,
-   "debt_ebitda": 9.0
-  },
-  "DAN": {
-   "name": "DANA INC",
-   "price": 22.05,
-   "market_cap": 2150470656,
-   "gross_margin": 9.4,
-   "insider_pct": 1.7,
-   "roe": -3.3,
-   "debt_ebitda": 2.59
+  "LBRT": {
+   "name": "LIBERTY ENERGY INC",
+   "price": 13.25,
+   "market_cap": 2162286336,
+   "gross_margin": 18.0,
+   "insider_pct": 2.0,
+   "roe": 2.0,
+   "debt_ebitda": 2.95
   },
   "ACMR": {
    "name": "ACM RESEARCH INC CLASS A",
-   "price": 37.2,
-   "market_cap": 2604415232,
+   "price": 36.13,
+   "market_cap": 2529503232,
    "gross_margin": 43.5,
    "insider_pct": 3.9,
    "roe": 7.8,
    "debt_ebitda": 1.85
   },
+  "TRMK": {
+   "name": "TRUSTMARK CORP",
+   "price": 37.73,
+   "market_cap": 2178342912,
+   "gross_margin": 0.0,
+   "insider_pct": 6.9,
+   "roe": 11.2,
+   "debt_ebitda": null
+  },
+  "MFP": {
+   "name": "MIDERA FOOD PROCESSI INC",
+   "price": 50.42,
+   "market_cap": 2277534720,
+   "gross_margin": 35.8,
+   "insider_pct": 0.4,
+   "roe": null,
+   "debt_ebitda": 1.82
+  },
   "NOG": {
    "name": "NORTHERN OIL AND GAS INC",
-   "price": 20.7,
-   "market_cap": 2192072192,
+   "price": 21.17,
+   "market_cap": 2241843968,
    "gross_margin": 76.5,
    "insider_pct": 2.9,
    "roe": -23.0,
    "debt_ebitda": 2.78
   },
-  "BHE": {
-   "name": "BENCHMARK ELECTRONICS INC",
-   "price": 59.98,
-   "market_cap": 2145205120,
-   "gross_margin": 10.0,
-   "insider_pct": 1.8,
-   "roe": 5.0,
-   "debt_ebitda": 1.87
+  "AAP": {
+   "name": "ADVANCE AUTO PARTS INC",
+   "price": 36.96,
+   "market_cap": 2232384000,
+   "gross_margin": 45.1,
+   "insider_pct": 0.7,
+   "roe": 5.6,
+   "debt_ebitda": 9.0
   },
-  "ADUS": {
-   "name": "ADDUS HOMECARE CORP",
-   "price": 117.79,
-   "market_cap": 2194818304,
-   "gross_margin": 32.3,
-   "insider_pct": 2.7,
-   "roe": 10.0,
-   "debt_ebitda": 0.39
+  "AXTI": {
+   "name": "AXT INC",
+   "price": 32.82,
+   "market_cap": 2157007616,
+   "gross_margin": 44.0,
+   "insider_pct": 4.0,
+   "roe": 6.1,
+   "debt_ebitda": 2.08
   },
   "SHO": {
    "name": "SUNSTONE HOTEL INVESTORS INC",
-   "price": 12.24,
-   "market_cap": 2161278720,
+   "price": 12.45,
+   "market_cap": 2198359296,
    "gross_margin": 43.7,
    "insider_pct": 1.6,
    "roe": 4.9,
    "debt_ebitda": 4.12
   },
+  "DAN": {
+   "name": "DANA INC",
+   "price": 22.25,
+   "market_cap": 2169976064,
+   "gross_margin": 9.4,
+   "insider_pct": 1.7,
+   "roe": -3.3,
+   "debt_ebitda": 2.59
+  },
+  "CTRI": {
+   "name": "CENTURI HOLDINGS INC",
+   "price": 25.18,
+   "market_cap": 2542363904,
+   "gross_margin": 8.0,
+   "insider_pct": 0.6,
+   "roe": 7.2,
+   "debt_ebitda": 3.78
+  },
+  "ADUS": {
+   "name": "ADDUS HOMECARE CORP",
+   "price": 118.15,
+   "market_cap": 2201526272,
+   "gross_margin": 32.3,
+   "insider_pct": 2.7,
+   "roe": 10.0,
+   "debt_ebitda": 0.39
+  },
+  "GPOR": {
+   "name": "GULFPORT ENERGY CORP",
+   "price": 149.65,
+   "market_cap": 2605710592,
+   "gross_margin": 68.2,
+   "insider_pct": 2.2,
+   "roe": 25.9,
+   "debt_ebitda": 1.09
+  },
+  "BHE": {
+   "name": "BENCHMARK ELECTRONICS INC",
+   "price": 59.4,
+   "market_cap": 2124461312,
+   "gross_margin": 10.0,
+   "insider_pct": 1.8,
+   "roe": 5.0,
+   "debt_ebitda": 1.87
+  },
   "MD": {
    "name": "PEDIATRIX MEDICAL GROUP INC",
-   "price": 27.71,
-   "market_cap": 2164835840,
+   "price": 28.04,
+   "market_cap": 2190617344,
    "gross_margin": 26.1,
    "insider_pct": 2.1,
    "roe": 17.2,
    "debt_ebitda": 2.34
   },
-  "CALX": {
-   "name": "CALIX INC",
-   "price": 36.43,
-   "market_cap": 2251455744,
-   "gross_margin": 55.6,
-   "insider_pct": 9.7,
-   "roe": 6.0,
-   "debt_ebitda": 0.23
-  },
   "WOR": {
    "name": "WORTHINGTON ENTERPRISES INC",
-   "price": 66.77,
-   "market_cap": 3289070848,
+   "price": 66.33,
+   "market_cap": 3267396864,
    "gross_margin": 27.4,
    "insider_pct": 37.3,
    "roe": 17.5,
@@ -3101,35 +3101,53 @@
   },
   "BANF": {
    "name": "BANCFIRST CORP",
-   "price": 98.03,
-   "market_cap": 3296231680,
+   "price": 98.66,
+   "market_cap": 3317415424,
    "gross_margin": 0.0,
    "insider_pct": 31.0,
    "roe": 13.6,
    "debt_ebitda": null
   },
+  "BTU": {
+   "name": "PEABODY ENERGY CORP",
+   "price": 17.01,
+   "market_cap": 2073518976,
+   "gross_margin": 10.2,
+   "insider_pct": 1.0,
+   "roe": -3.8,
+   "debt_ebitda": 1.36
+  },
   "DXPE": {
    "name": "DXP ENTERPRISES INC",
-   "price": 160.78,
-   "market_cap": 2494820864,
+   "price": 159.62,
+   "market_cap": 2476821248,
    "gross_margin": 31.6,
    "insider_pct": 17.6,
    "roe": 18.6,
    "debt_ebitda": 3.63
   },
-  "HRMY": {
-   "name": "HARMONY BIOSCIENCES HOLDINGS",
-   "price": 40.52,
-   "market_cap": 2379464192,
-   "gross_margin": 74.0,
-   "insider_pct": 11.5,
-   "roe": 18.7,
-   "debt_ebitda": 0.63
+  "ALGT": {
+   "name": "ALLEGIANT TRAVEL CO",
+   "price": 82.51,
+   "market_cap": 2253138176,
+   "gross_margin": 23.3,
+   "insider_pct": 10.1,
+   "roe": 3.9,
+   "debt_ebitda": 6.57
+  },
+  "ECPG": {
+   "name": "ENCORE CAPITAL GROUP INC",
+   "price": 97.19,
+   "market_cap": 2028000000,
+   "gross_margin": 100.0,
+   "insider_pct": 3.9,
+   "roe": 34.5,
+   "debt_ebitda": 5.28
   },
   "MAN": {
    "name": "MANPOWERGROUP INC",
-   "price": 43.7,
-   "market_cap": 2032293376,
+   "price": 44.46,
+   "market_cap": 2067637504,
    "gross_margin": 16.0,
    "insider_pct": 1.8,
    "roe": 5.8,
@@ -3137,93 +3155,84 @@
   },
   "PBI": {
    "name": "PITNEY BOWES INC",
-   "price": 15.02,
-   "market_cap": 2036029312,
+   "price": 14.96,
+   "market_cap": 2027895936,
    "gross_margin": 54.3,
    "insider_pct": 1.7,
    "roe": null,
    "debt_ebitda": 3.86
   },
-  "FIVN": {
-   "name": "FIVE9 INC",
-   "price": 26.85,
-   "market_cap": 2021815168,
-   "gross_margin": 54.6,
-   "insider_pct": 3.0,
-   "roe": 6.9,
-   "debt_ebitda": 5.82
+  "CALX": {
+   "name": "CALIX INC",
+   "price": 36.81,
+   "market_cap": 2274940672,
+   "gross_margin": 55.6,
+   "insider_pct": 9.7,
+   "roe": 6.0,
+   "debt_ebitda": 0.23
   },
   "NWN": {
    "name": "NORTHWEST NATURAL HOLDING CO",
-   "price": 48.65,
-   "market_cap": 2052380160,
+   "price": 48.78,
+   "market_cap": 2057864192,
    "gross_margin": 45.3,
    "insider_pct": 0.6,
    "roe": 8.6,
    "debt_ebitda": 5.74
   },
-  "ECPG": {
-   "name": "ENCORE CAPITAL GROUP INC",
-   "price": 98.33,
-   "market_cap": 2051787648,
-   "gross_margin": 100.0,
-   "insider_pct": 3.9,
-   "roe": 34.5,
-   "debt_ebitda": 5.28
-  },
-  "BTU": {
-   "name": "PEABODY ENERGY CORP",
-   "price": 17.14,
-   "market_cap": 2089365888,
-   "gross_margin": 10.2,
-   "insider_pct": 1.0,
-   "roe": -3.8,
-   "debt_ebitda": 1.36
+  "HRMY": {
+   "name": "HARMONY BIOSCIENCES HOLDINGS",
+   "price": 40.22,
+   "market_cap": 2361847296,
+   "gross_margin": 74.0,
+   "insider_pct": 11.5,
+   "roe": 18.7,
+   "debt_ebitda": 0.63
   },
   "RUN": {
    "name": "SUNRUN INC",
-   "price": 8.32,
-   "market_cap": 2013112576,
+   "price": 8.61,
+   "market_cap": 2083281152,
    "gross_margin": 37.7,
    "insider_pct": 2.7,
    "roe": -11.8,
    "debt_ebitda": 15.25
   },
-  "ROG": {
-   "name": "ROGERS CORP",
-   "price": 118.92,
-   "market_cap": 2116233728,
-   "gross_margin": 32.7,
-   "insider_pct": 1.2,
-   "roe": 3.7,
-   "debt_ebitda": 0.16
+  "FIVN": {
+   "name": "FIVE9 INC",
+   "price": 27.2,
+   "market_cap": 2048170240,
+   "gross_margin": 54.6,
+   "insider_pct": 3.0,
+   "roe": 6.9,
+   "debt_ebitda": 5.82
   },
   "SONO": {
    "name": "SONOS INC",
-   "price": 20.31,
-   "market_cap": 2389278464,
+   "price": 20.05,
+   "market_cap": 2358691840,
    "gross_margin": 44.3,
    "insider_pct": 2.0,
    "roe": 24.1,
    "debt_ebitda": 0.5
   },
-  "WRBY": {
-   "name": "WARBY PARKER INC CLASS A",
-   "price": 18.33,
-   "market_cap": 2278686208,
-   "gross_margin": 53.3,
-   "insider_pct": 5.6,
-   "roe": 1.9,
-   "debt_ebitda": 5.8
+  "INGM": {
+   "name": "INGRAM MICRO HOLDING CORP",
+   "price": 27.07,
+   "market_cap": 6204903936,
+   "gross_margin": 6.6,
+   "insider_pct": 0.9,
+   "roe": 10.9,
+   "debt_ebitda": 3.34
   },
-  "ADEA": {
-   "name": "ADEIA INC",
-   "price": 17.7,
-   "market_cap": 1953505920,
-   "gross_margin": 100.0,
-   "insider_pct": 2.0,
-   "roe": 25.9,
-   "debt_ebitda": 1.46
+  "ROG": {
+   "name": "ROGERS CORP",
+   "price": 119.89,
+   "market_cap": 2133495296,
+   "gross_margin": 32.7,
+   "insider_pct": 1.2,
+   "roe": 3.7,
+   "debt_ebitda": 0.16
   },
   "PAYO": {
    "name": "PAYONEER GLOBAL INC",
@@ -3234,415 +3243,433 @@
    "roe": 7.2,
    "debt_ebitda": 0.41
   },
-  "MCY": {
-   "name": "MERCURY GENERAL CORP",
-   "price": 73.04,
-   "market_cap": 4045585408,
-   "gross_margin": 21.8,
-   "insider_pct": 52.0,
-   "roe": 25.5,
-   "debt_ebitda": 0.65
-  },
-  "INGM": {
-   "name": "INGRAM MICRO HOLDING CORP",
-   "price": 26.93,
-   "market_cap": 6172813824,
-   "gross_margin": 6.6,
-   "insider_pct": 0.9,
-   "roe": 10.9,
-   "debt_ebitda": 3.34
-  },
-  "ALGT": {
-   "name": "ALLEGIANT TRAVEL CO",
-   "price": 83.84,
-   "market_cap": 2289456896,
-   "gross_margin": 23.3,
-   "insider_pct": 10.1,
-   "roe": 3.9,
-   "debt_ebitda": 6.57
-  },
   "KMT": {
    "name": "KENNAMETAL INC",
-   "price": 25.61,
-   "market_cap": 1972906752,
+   "price": 25.06,
+   "market_cap": 1930536576,
    "gross_margin": 50.6,
    "insider_pct": 0.8,
    "roe": 37.6,
    "debt_ebitda": 1.22
   },
-  "AZTA": {
-   "name": "AZENTA INC",
-   "price": 50.07,
-   "market_cap": 2103215616,
-   "gross_margin": 44.2,
-   "insider_pct": 0.7,
-   "roe": -10.1,
-   "debt_ebitda": 1.7
+  "ADEA": {
+   "name": "ADEIA INC",
+   "price": 17.57,
+   "market_cap": 1939158016,
+   "gross_margin": 100.0,
+   "insider_pct": 2.0,
+   "roe": 25.9,
+   "debt_ebitda": 1.46
   },
-  "NGVT": {
-   "name": "INGEVITY CORP",
-   "price": 56.63,
-   "market_cap": 1913002496,
-   "gross_margin": 42.0,
-   "insider_pct": 0.8,
-   "roe": 35.3,
-   "debt_ebitda": 3.2
-  },
-  "WU": {
-   "name": "WESTERN UNION CO",
-   "price": 6.02,
-   "market_cap": 1878575360,
-   "gross_margin": 34.1,
-   "insider_pct": 0.9,
-   "roe": 36.8,
-   "debt_ebitda": 3.75
-  },
-  "KWR": {
-   "name": "QUAKER CHEMICAL CORPORATION",
-   "price": 142.08,
-   "market_cap": 2442633728,
-   "gross_margin": 35.8,
-   "insider_pct": 22.2,
-   "roe": 7.0,
-   "debt_ebitda": 3.23
+  "MCY": {
+   "name": "MERCURY GENERAL CORP",
+   "price": 72.53,
+   "market_cap": 4017337088,
+   "gross_margin": 21.8,
+   "insider_pct": 52.0,
+   "roe": 25.5,
+   "debt_ebitda": 0.65
   },
   "WWW": {
    "name": "WOLVERINE WORLD WIDE INC",
-   "price": 23.47,
-   "market_cap": 1926577920,
+   "price": 23.03,
+   "market_cap": 1890459776,
    "gross_margin": 47.3,
    "insider_pct": 1.4,
    "roe": 33.5,
    "debt_ebitda": 3.26
   },
-  "BCC": {
-   "name": "BOISE CASCADE CO",
-   "price": 55.15,
-   "market_cap": 1919373312,
-   "gross_margin": 16.7,
-   "insider_pct": 1.2,
-   "roe": 5.7,
-   "debt_ebitda": 1.63
-  },
   "MARA": {
    "name": "MARA HOLDINGS INC",
-   "price": 4.95,
-   "market_cap": 1917661568,
+   "price": 4.74,
+   "market_cap": 1836306304,
    "gross_margin": 32.6,
    "insider_pct": 0.7,
    "roe": -77.4,
    "debt_ebitda": null
   },
-  "HCI": {
-   "name": "HCI GROUP INC",
-   "price": 178.68,
-   "market_cap": 2221114112,
-   "gross_margin": 61.0,
-   "insider_pct": 14.7,
-   "roe": 34.8,
-   "debt_ebitda": 0.14
+  "BCC": {
+   "name": "BOISE CASCADE CO",
+   "price": 55.54,
+   "market_cap": 1932946432,
+   "gross_margin": 16.7,
+   "insider_pct": 1.2,
+   "roe": 5.7,
+   "debt_ebitda": 1.63
   },
-  "HMN": {
-   "name": "HORACE MANN EDUCATORS",
-   "price": 46.56,
-   "market_cap": 1886552832,
-   "gross_margin": 39.9,
-   "insider_pct": 1.5,
-   "roe": 12.4,
-   "debt_ebitda": 5.95
+  "NGVT": {
+   "name": "INGEVITY CORP",
+   "price": 56.11,
+   "market_cap": 1895436416,
+   "gross_margin": 42.0,
+   "insider_pct": 0.8,
+   "roe": 35.3,
+   "debt_ebitda": 3.2
   },
-  "NWBI": {
-   "name": "NORTHWEST BANCSHARES INC",
-   "price": 12.79,
-   "market_cap": 1874774912,
-   "gross_margin": 0.0,
-   "insider_pct": 1.0,
-   "roe": 10.7,
-   "debt_ebitda": null
+  "KWR": {
+   "name": "QUAKER CHEMICAL CORPORATION",
+   "price": 138.4,
+   "market_cap": 2379367168,
+   "gross_margin": 35.8,
+   "insider_pct": 22.2,
+   "roe": 7.0,
+   "debt_ebitda": 3.23
+  },
+  "WRBY": {
+   "name": "WARBY PARKER INC CLASS A",
+   "price": 18.66,
+   "market_cap": 2319709952,
+   "gross_margin": 53.3,
+   "insider_pct": 5.6,
+   "roe": 1.9,
+   "debt_ebitda": 5.8
   },
   "CENX": {
    "name": "CENTURY ALUMINUM COMPANY",
-   "price": 27.69,
-   "market_cap": 2741124352,
+   "price": 27.53,
+   "market_cap": 2725285632,
    "gross_margin": 24.4,
    "insider_pct": 30.9,
    "roe": 68.3,
    "debt_ebitda": 0.67
   },
-  "VSTS": {
-   "name": "VESTIS CORP",
-   "price": 16.63,
-   "market_cap": 2197947904,
-   "gross_margin": 27.0,
-   "insider_pct": 16.1,
-   "roe": 2.6,
-   "debt_ebitda": 4.97
-  },
-  "PRLB": {
-   "name": "PROTO LABS INC",
-   "price": 75.74,
-   "market_cap": 1808055808,
-   "gross_margin": 45.2,
-   "insider_pct": 1.3,
-   "roe": 5.1,
-   "debt_ebitda": 0.05
-  },
-  "LPG": {
-   "name": "DORIAN LPG LTD",
-   "price": 49.52,
-   "market_cap": 2127541504,
-   "gross_margin": 76.6,
-   "insider_pct": 13.9,
-   "roe": 38.8,
-   "debt_ebitda": 1.32
-  },
-  "COHU": {
-   "name": "COHU INC",
-   "price": 39.69,
-   "market_cap": 1879260800,
-   "gross_margin": 44.5,
-   "insider_pct": 2.5,
-   "roe": -2.8,
-   "debt_ebitda": 10.58
-  },
   "IOSP": {
    "name": "INNOSPEC INC",
-   "price": 76.57,
-   "market_cap": 1886041344,
+   "price": 76.22,
+   "market_cap": 1877420288,
    "gross_margin": 27.7,
    "insider_pct": 1.4,
    "roe": 10.4,
    "debt_ebitda": 0.24
   },
+  "WU": {
+   "name": "WESTERN UNION CO",
+   "price": 5.91,
+   "market_cap": 1844249216,
+   "gross_margin": 34.1,
+   "insider_pct": 0.9,
+   "roe": 36.8,
+   "debt_ebitda": 3.75
+  },
+  "AZTA": {
+   "name": "AZENTA INC",
+   "price": 50.4,
+   "market_cap": 2117077504,
+   "gross_margin": 44.2,
+   "insider_pct": 0.7,
+   "roe": -10.1,
+   "debt_ebitda": 1.7
+  },
+  "NWBI": {
+   "name": "NORTHWEST BANCSHARES INC",
+   "price": 12.785,
+   "market_cap": 1874042112,
+   "gross_margin": 0.0,
+   "insider_pct": 1.0,
+   "roe": 10.7,
+   "debt_ebitda": null
+  },
+  "COHU": {
+   "name": "COHU INC",
+   "price": 38.25,
+   "market_cap": 1811079040,
+   "gross_margin": 44.5,
+   "insider_pct": 2.5,
+   "roe": -2.8,
+   "debt_ebitda": 10.58
+  },
+  "HMN": {
+   "name": "HORACE MANN EDUCATORS",
+   "price": 46.74,
+   "market_cap": 1893846144,
+   "gross_margin": 39.9,
+   "insider_pct": 1.5,
+   "roe": 12.4,
+   "debt_ebitda": 5.95
+  },
   "XHR": {
    "name": "XENIA HOTELS + RESORTS INC",
-   "price": 20.16,
-   "market_cap": 1995254656,
+   "price": 20.35,
+   "market_cap": 2014059264,
    "gross_margin": 26.7,
    "insider_pct": 0.7,
    "roe": 0.3,
    "debt_ebitda": 5.32
   },
-  "OFG": {
-   "name": "OFG BANCORP",
-   "price": 43.08,
-   "market_cap": 1803337856,
-   "gross_margin": 0.0,
-   "insider_pct": 1.0,
-   "roe": 16.6,
-   "debt_ebitda": null
+  "HCI": {
+   "name": "HCI GROUP INC",
+   "price": 179.12,
+   "market_cap": 2226583808,
+   "gross_margin": 61.0,
+   "insider_pct": 14.7,
+   "roe": 34.8,
+   "debt_ebitda": 0.14
   },
-  "WKC": {
-   "name": "WORLD KINECT CORP",
-   "price": 35.03,
-   "market_cap": 1791841152,
-   "gross_margin": 2.5,
-   "insider_pct": 3.9,
-   "roe": -11.4,
-   "debt_ebitda": 1.93
+  "VSTS": {
+   "name": "VESTIS CORP",
+   "price": 16.75,
+   "market_cap": 2213808128,
+   "gross_margin": 27.0,
+   "insider_pct": 16.1,
+   "roe": 2.6,
+   "debt_ebitda": 4.97
+  },
+  "LPG": {
+   "name": "DORIAN LPG LTD",
+   "price": 51.26,
+   "market_cap": 2202297344,
+   "gross_margin": 76.6,
+   "insider_pct": 13.9,
+   "roe": 38.8,
+   "debt_ebitda": 1.32
+  },
+  "PRLB": {
+   "name": "PROTO LABS INC",
+   "price": 75.71,
+   "market_cap": 1807339648,
+   "gross_margin": 45.2,
+   "insider_pct": 1.3,
+   "roe": 5.1,
+   "debt_ebitda": 0.05
   },
   "WLY": {
    "name": "WILEY (JOHN) + SONS CLASS A",
-   "price": 46.1,
-   "market_cap": 2321742080,
+   "price": 46.69,
+   "market_cap": 2351456256,
    "gross_margin": 74.5,
    "insider_pct": 10.6,
    "roe": 25.1,
    "debt_ebitda": 4.06
   },
+  "OFG": {
+   "name": "OFG BANCORP",
+   "price": 42.91,
+   "market_cap": 1796221568,
+   "gross_margin": 0.0,
+   "insider_pct": 1.0,
+   "roe": 16.6,
+   "debt_ebitda": null
+  },
   "PRG": {
    "name": "PROG HOLDINGS INC",
-   "price": 46.21,
-   "market_cap": 1802036352,
+   "price": 46.87,
+   "market_cap": 1827774208,
    "gross_margin": 36.7,
    "insider_pct": 4.4,
    "roe": 17.3,
    "debt_ebitda": 1.82
   },
-  "AIN": {
-   "name": "ALBANY INNOVATIVE MATERIALS",
-   "price": 62.05,
-   "market_cap": 1761323136,
-   "gross_margin": 34.2,
-   "insider_pct": 0.7,
-   "roe": 11.6,
-   "debt_ebitda": 1.7
-  },
-  "CNS": {
-   "name": "COHEN + STEERS INC",
-   "price": 63.25,
-   "market_cap": 3253132288,
-   "gross_margin": 46.6,
-   "insider_pct": 45.8,
-   "roe": 25.4,
-   "debt_ebitda": 0.65
-  },
-  "WAFD": {
-   "name": "WAFD INC",
-   "price": 23.93,
-   "market_cap": 1770982400,
-   "gross_margin": 0.0,
-   "insider_pct": 1.7,
-   "roe": 8.5,
-   "debt_ebitda": null
-  },
   "EVTC": {
    "name": "EVERTEC INC",
-   "price": 30.27,
-   "market_cap": 1793562368,
+   "price": 29.87,
+   "market_cap": 1769861632,
    "gross_margin": 53.1,
    "insider_pct": 1.0,
    "roe": 13.9,
    "debt_ebitda": 4.34
   },
+  "CNS": {
+   "name": "COHEN + STEERS INC",
+   "price": 63.47,
+   "market_cap": 3264447488,
+   "gross_margin": 46.6,
+   "insider_pct": 45.8,
+   "roe": 25.4,
+   "debt_ebitda": 0.65
+  },
   "GTY": {
    "name": "GETTY REALTY CORP",
-   "price": 28.51,
-   "market_cap": 1913697024,
+   "price": 28.39,
+   "market_cap": 1905642112,
    "gross_margin": 96.6,
    "insider_pct": 5.6,
    "roe": 8.9,
    "debt_ebitda": 5.78
   },
-  "CHCO": {
-   "name": "CITY HOLDING CO",
-   "price": 123.51,
-   "market_cap": 1738539136,
-   "gross_margin": 0.0,
-   "insider_pct": 3.7,
-   "roe": 16.6,
-   "debt_ebitda": null
-  },
-  "ARR": {
-   "name": "ARMOUR RESIDENTIAL REIT INC",
-   "price": 11.77,
-   "market_cap": 1746849664,
-   "gross_margin": 100.0,
-   "insider_pct": 0.2,
-   "roe": -2.3,
-   "debt_ebitda": null
+  "WKC": {
+   "name": "WORLD KINECT CORP",
+   "price": 35.74,
+   "market_cap": 1828158976,
+   "gross_margin": 2.5,
+   "insider_pct": 3.9,
+   "roe": -11.4,
+   "debt_ebitda": 1.93
   },
   "KMPR": {
    "name": "KEMPER CORP",
-   "price": 30.59,
-   "market_cap": 1802484864,
+   "price": 30.25,
+   "market_cap": 1782450816,
    "gross_margin": 26.8,
    "insider_pct": 1.2,
    "roe": -17.6,
    "debt_ebitda": 7.07
   },
-  "GRDN": {
-   "name": "GUARDIAN PHRMCY SERVICES A",
-   "price": 51.09,
-   "market_cap": 3236751872,
-   "gross_margin": 22.4,
-   "insider_pct": 43.6,
-   "roe": 32.0,
-   "debt_ebitda": 0.34
-  },
   "HCSG": {
    "name": "HEALTHCARE SERVICES GROUP",
-   "price": 26.51,
-   "market_cap": 1787622528,
+   "price": 26.64,
+   "market_cap": 1796388608,
    "gross_margin": 16.1,
    "insider_pct": 1.5,
    "roe": 20.4,
    "debt_ebitda": 0.15
   },
-  "EPAC": {
-   "name": "ENERPAC TOOL GROUP CORP",
-   "price": 34.09,
-   "market_cap": 1749010816,
-   "gross_margin": 49.2,
-   "insider_pct": 1.5,
-   "roe": 20.2,
-   "debt_ebitda": 1.48
-  },
-  "FCF": {
-   "name": "FIRST COMMONWEALTH FINL CORP",
-   "price": 17.95,
-   "market_cap": 1739852544,
-   "gross_margin": 0.0,
-   "insider_pct": 1.7,
-   "roe": 11.4,
-   "debt_ebitda": null
-  },
-  "TBBK": {
-   "name": "BANCORP INC/THE",
-   "price": 45.97,
-   "market_cap": 1835600512,
-   "gross_margin": 0.0,
-   "insider_pct": 6.4,
-   "roe": 33.0,
-   "debt_ebitda": null
-  },
   "UCTT": {
    "name": "ULTRA CLEAN HOLDINGS INC",
-   "price": 36.9,
-   "market_cap": 1769729920,
+   "price": 35.41,
+   "market_cap": 1698269312,
    "gross_margin": 16.1,
    "insider_pct": 1.9,
    "roe": 4.7,
    "debt_ebitda": 4.44
   },
-  "PRDO": {
-   "name": "PERDOCEO EDUCATION CORP",
-   "price": 27.85,
-   "market_cap": 1726154880,
-   "gross_margin": 80.1,
-   "insider_pct": 1.2,
-   "roe": 17.8,
-   "debt_ebitda": 0.44
+  "WAFD": {
+   "name": "WAFD INC",
+   "price": 23.7,
+   "market_cap": 1753960832,
+   "gross_margin": 0.0,
+   "insider_pct": 1.7,
+   "roe": 8.5,
+   "debt_ebitda": null
+  },
+  "AIN": {
+   "name": "ALBANY INNOVATIVE MATERIALS",
+   "price": 61.44,
+   "market_cap": 1744007936,
+   "gross_margin": 34.2,
+   "insider_pct": 0.7,
+   "roe": 11.6,
+   "debt_ebitda": 1.7
   },
   "CTS": {
    "name": "CTS CORP",
-   "price": 61.81,
-   "market_cap": 1761437440,
+   "price": 61.38,
+   "market_cap": 1749183488,
    "gross_margin": 40.6,
    "insider_pct": 2.1,
    "roe": 13.0,
    "debt_ebitda": 0.66
   },
-  "DBD": {
-   "name": "DIEBOLD NIXDORF INC",
-   "price": 51.46,
-   "market_cap": 1728349696,
-   "gross_margin": 26.0,
+  "GRDN": {
+   "name": "GUARDIAN PHRMCY SERVICES A",
+   "price": 51.2,
+   "market_cap": 3243720704,
+   "gross_margin": 22.4,
+   "insider_pct": 43.1,
+   "roe": 32.0,
+   "debt_ebitda": 0.34
+  },
+  "CHCO": {
+   "name": "CITY HOLDING CO",
+   "price": 123.5,
+   "market_cap": 1738398336,
+   "gross_margin": 0.0,
+   "insider_pct": 3.7,
+   "roe": 16.6,
+   "debt_ebitda": null
+  },
+  "FCF": {
+   "name": "FIRST COMMONWEALTH FINL CORP",
+   "price": 17.84,
+   "market_cap": 1729190400,
+   "gross_margin": 0.0,
    "insider_pct": 1.7,
-   "roe": 7.7,
-   "debt_ebitda": 2.42
+   "roe": 11.4,
+   "debt_ebitda": null
+  },
+  "ARR": {
+   "name": "ARMOUR RESIDENTIAL REIT INC",
+   "price": 11.8,
+   "market_cap": 1751302016,
+   "gross_margin": 100.0,
+   "insider_pct": 0.2,
+   "roe": -2.3,
+   "debt_ebitda": null
+  },
+  "EPAC": {
+   "name": "ENERPAC TOOL GROUP CORP",
+   "price": 33.72,
+   "market_cap": 1730027776,
+   "gross_margin": 49.2,
+   "insider_pct": 1.5,
+   "roe": 20.2,
+   "debt_ebitda": 1.48
+  },
+  "OLN": {
+   "name": "OLIN CORP",
+   "price": 14.96,
+   "market_cap": 1705525632,
+   "gross_margin": 6.7,
+   "insider_pct": 0.4,
+   "roe": -12.1,
+   "debt_ebitda": 6.29
   },
   "MTX": {
    "name": "MINERALS TECHNOLOGIES INC",
-   "price": 55.57,
-   "market_cap": 1726462592,
+   "price": 55.31,
+   "market_cap": 1718384896,
    "gross_margin": 23.9,
    "insider_pct": 1.2,
    "roe": -3.8,
    "debt_ebitda": 2.55
   },
+  "TBBK": {
+   "name": "BANCORP INC/THE",
+   "price": 45.27,
+   "market_cap": 1807649280,
+   "gross_margin": 0.0,
+   "insider_pct": 6.4,
+   "roe": 33.0,
+   "debt_ebitda": null
+  },
+  "PRDO": {
+   "name": "PERDOCEO EDUCATION CORP",
+   "price": 28.4,
+   "market_cap": 1760243968,
+   "gross_margin": 80.1,
+   "insider_pct": 1.2,
+   "roe": 17.8,
+   "debt_ebitda": 0.44
+  },
   "TALO": {
    "name": "TALOS ENERGY INC",
-   "price": 13.91,
-   "market_cap": 2306163200,
+   "price": 14.15,
+   "market_cap": 2345953024,
    "gross_margin": 73.0,
    "insider_pct": 9.1,
    "roe": -18.1,
    "debt_ebitda": 1.32
   },
-  "KALU": {
-   "name": "KAISER ALUMINUM CORP",
-   "price": 106.44,
-   "market_cap": 1740281856,
-   "gross_margin": 13.4,
+  "DBD": {
+   "name": "DIEBOLD NIXDORF INC",
+   "price": 51.5,
+   "market_cap": 1729693184,
+   "gross_margin": 26.0,
    "insider_pct": 1.7,
-   "roe": 24.5,
-   "debt_ebitda": 2.31
+   "roe": 7.7,
+   "debt_ebitda": 2.42
+  },
+  "WD": {
+   "name": "WALKER + DUNLOP INC",
+   "price": 49.46,
+   "market_cap": 1708051968,
+   "gross_margin": 100.0,
+   "insider_pct": 4.0,
+   "roe": -1.7,
+   "debt_ebitda": null
+  },
+  "BXMT": {
+   "name": "BLACKSTONE MORTGAGE TRU CL A",
+   "price": 10.89,
+   "market_cap": 1807608448,
+   "gross_margin": 100.0,
+   "insider_pct": 1.5,
+   "roe": -11.7,
+   "debt_ebitda": null
   },
   "DEI": {
    "name": "DOUGLAS EMMETT INC",
-   "price": 10.1,
-   "market_cap": 2031218304,
+   "price": 9.9,
+   "market_cap": 1990996096,
    "gross_margin": 62.6,
    "insider_pct": 3.6,
    "roe": -2.0,
@@ -3650,62 +3677,44 @@
   },
   "UPBD": {
    "name": "UPBOUND GROUP INC",
-   "price": 31.12,
-   "market_cap": 1814370176,
+   "price": 30.93,
+   "market_cap": 1803292672,
    "gross_margin": 49.7,
    "insider_pct": 4.0,
    "roe": 15.5,
    "debt_ebitda": 3.41
   },
-  "OLN": {
-   "name": "OLIN CORP",
-   "price": 15.14,
-   "market_cap": 1726046720,
-   "gross_margin": 6.7,
-   "insider_pct": 0.4,
-   "roe": -12.1,
-   "debt_ebitda": 6.29
-  },
-  "WD": {
-   "name": "WALKER + DUNLOP INC",
-   "price": 49.73,
-   "market_cap": 1717376256,
-   "gross_margin": 100.0,
-   "insider_pct": 4.0,
-   "roe": -1.7,
-   "debt_ebitda": null
-  },
-  "ENOV": {
-   "name": "ENOVIS CORP",
-   "price": 28.88,
-   "market_cap": 1666226048,
-   "gross_margin": 61.3,
+  "KALU": {
+   "name": "KAISER ALUMINUM CORP",
+   "price": 107.04,
+   "market_cap": 1750091776,
+   "gross_margin": 13.4,
    "insider_pct": 1.7,
-   "roe": -30.0,
-   "debt_ebitda": 3.47
-  },
-  "BXMT": {
-   "name": "BLACKSTONE MORTGAGE TRU CL A",
-   "price": 10.79,
-   "market_cap": 1791009664,
-   "gross_margin": 100.0,
-   "insider_pct": 1.5,
-   "roe": -11.7,
-   "debt_ebitda": null
+   "roe": 24.5,
+   "debt_ebitda": 2.31
   },
   "CC": {
    "name": "CHEMOURS CO/THE",
-   "price": 11.02,
-   "market_cap": 1658890240,
+   "price": 10.92,
+   "market_cap": 1643836672,
    "gross_margin": 15.3,
    "insider_pct": 0.4,
    "roe": -68.0,
    "debt_ebitda": 8.38
   },
+  "ENOV": {
+   "name": "ENOVIS CORP",
+   "price": 28.37,
+   "market_cap": 1636801792,
+   "gross_margin": 61.3,
+   "insider_pct": 1.7,
+   "roe": -30.0,
+   "debt_ebitda": 3.47
+  },
   "TILE": {
    "name": "INTERFACE INC",
-   "price": 28.24,
-   "market_cap": 1632284928,
+   "price": 27.95,
+   "market_cap": 1615522944,
    "gross_margin": 39.7,
    "insider_pct": 2.3,
    "roe": 20.8,
@@ -3713,98 +3722,80 @@
   },
   "RCUS": {
    "name": "ARCUS BIOSCIENCES INC",
-   "price": 15.37,
-   "market_cap": 2213135616,
+   "price": 15.16,
+   "market_cap": 2182897664,
    "gross_margin": 0.0,
    "insider_pct": 21.3,
    "roe": -114.1,
    "debt_ebitda": null
   },
-  "ENR": {
-   "name": "ENERGIZER HOLDINGS INC",
-   "price": 27.11,
-   "market_cap": 1868964480,
-   "gross_margin": 37.9,
-   "insider_pct": 11.5,
-   "roe": 52.9,
-   "debt_ebitda": 6.83
-  },
   "CENTA": {
    "name": "CENTRAL GARDEN AND PET CO A",
-   "price": 31.48,
-   "market_cap": 1974379136,
+   "price": 31.15,
+   "market_cap": 1953682048,
    "gross_margin": 33.6,
    "insider_pct": 3.5,
    "roe": 11.2,
    "debt_ebitda": 3.83
   },
-  "MFP": {
-   "name": "MIDERA FOOD PROCESSI INC",
-   "price": 52.75,
-   "market_cap": 2382783744,
-   "gross_margin": 35.8,
-   "insider_pct": 0.4,
-   "roe": null,
-   "debt_ebitda": 1.82
-  },
   "LMAT": {
    "name": "LEMAITRE VASCULAR INC",
-   "price": 75.45,
-   "market_cap": 1726361728,
+   "price": 73.63,
+   "market_cap": 1684718592,
    "gross_margin": 71.0,
    "insider_pct": 6.5,
    "roe": 15.6,
    "debt_ebitda": 2.36
   },
-  "INSP": {
-   "name": "INSPIRE MEDICAL SYSTEMS INC",
-   "price": 53.14,
-   "market_cap": 1539259648,
-   "gross_margin": 86.2,
-   "insider_pct": 1.2,
-   "roe": 13.5,
-   "debt_ebitda": 0.49
-  },
   "WERN": {
    "name": "WERNER ENTERPRISES INC",
-   "price": 26.5,
-   "market_cap": 1588678016,
+   "price": 26.25,
+   "market_cap": 1573690496,
    "gross_margin": 18.4,
    "insider_pct": 1.1,
    "roe": -2.0,
    "debt_ebitda": 2.77
   },
-  "LEU": {
-   "name": "CENTRUS ENERGY CORP CLASS A",
-   "price": 78.93,
-   "market_cap": 1627414272,
-   "gross_margin": 23.3,
-   "insider_pct": 1.1,
-   "roe": 10.4,
-   "debt_ebitda": null
-  },
   "BLKB": {
    "name": "BLACKBAUD INC",
-   "price": 46.93,
-   "market_cap": 1735418624,
+   "price": 47.03,
+   "market_cap": 1739116544,
    "gross_margin": 60.1,
    "insider_pct": 3.6,
    "roe": 131.1,
    "debt_ebitda": 3.83
   },
+  "ENR": {
+   "name": "ENERGIZER HOLDINGS INC",
+   "price": 27.12,
+   "market_cap": 1869653888,
+   "gross_margin": 37.9,
+   "insider_pct": 11.5,
+   "roe": 52.9,
+   "debt_ebitda": 6.83
+  },
   "ARLO": {
    "name": "ARLO TECHNOLOGIES INC",
-   "price": 14.64,
-   "market_cap": 1574256640,
+   "price": 14.67,
+   "market_cap": 1577482624,
    "gross_margin": 45.0,
    "insider_pct": 2.9,
    "roe": 16.4,
    "debt_ebitda": 0.53
   },
+  "LEU": {
+   "name": "CENTRUS ENERGY CORP CLASS A",
+   "price": 78.14,
+   "market_cap": 1611125632,
+   "gross_margin": 23.3,
+   "insider_pct": 1.1,
+   "roe": 10.4,
+   "debt_ebitda": null
+  },
   "ANIP": {
    "name": "ANI PHARMACEUTICALS INC",
-   "price": 78.4,
-   "market_cap": 1782016000,
+   "price": 78.24,
+   "market_cap": 1778379136,
    "gross_margin": 61.1,
    "insider_pct": 5.3,
    "roe": 20.4,
@@ -3812,143 +3803,152 @@
   },
   "STBA": {
    "name": "S + T BANCORP INC",
-   "price": 44.05,
-   "market_cap": 1553492096,
+   "price": 43.86,
+   "market_cap": 1546791552,
    "gross_margin": 0.0,
    "insider_pct": 1.6,
    "roe": 10.0,
    "debt_ebitda": null
   },
-  "ALG": {
-   "name": "ALAMO GROUP INC",
-   "price": 143.66,
-   "market_cap": 1747614720,
-   "gross_margin": 22.9,
-   "insider_pct": 1.2,
-   "roe": 6.7,
-   "debt_ebitda": 1.47
-  },
-  "WEN": {
-   "name": "WENDY S CO/THE",
-   "price": 9.61,
-   "market_cap": 1837844224,
-   "gross_margin": 32.3,
-   "insider_pct": 9.1,
-   "roe": 82.9,
-   "debt_ebitda": 9.54
-  },
   "NSP": {
    "name": "INSPERITY INC",
-   "price": 43.49,
-   "market_cap": 1656799616,
+   "price": 43.41,
+   "market_cap": 1653751808,
    "gross_margin": 13.0,
    "insider_pct": 6.2,
    "roe": 4.6,
    "debt_ebitda": 9.69
   },
-  "AMR": {
-   "name": "ALPHA METALLURGICAL RESOURCE",
-   "price": 150.17,
-   "market_cap": 1901459456,
-   "gross_margin": 9.3,
-   "insider_pct": 30.0,
-   "roe": -3.2,
-   "debt_ebitda": 0.09
+  "INSP": {
+   "name": "INSPIRE MEDICAL SYSTEMS INC",
+   "price": 54.64,
+   "market_cap": 1582708736,
+   "gross_margin": 86.2,
+   "insider_pct": 1.2,
+   "roe": 13.5,
+   "debt_ebitda": 0.49
   },
-  "SBH": {
-   "name": "SALLY BEAUTY HOLDINGS INC",
-   "price": 16.5,
-   "market_cap": 1511516032,
-   "gross_margin": 52.0,
-   "insider_pct": 1.8,
-   "roe": 23.8,
-   "debt_ebitda": 3.54
-  },
-  "EFC": {
-   "name": "ELLINGTON FINANCIAL INC",
-   "price": 11.6,
-   "market_cap": 1552151552,
-   "gross_margin": 100.0,
-   "insider_pct": 2.6,
-   "roe": 12.2,
-   "debt_ebitda": null
+  "ALG": {
+   "name": "ALAMO GROUP INC",
+   "price": 140.88,
+   "market_cap": 1713796224,
+   "gross_margin": 22.9,
+   "insider_pct": 1.2,
+   "roe": 6.7,
+   "debt_ebitda": 1.47
   },
   "SAM": {
    "name": "BOSTON BEER COMPANY INC A",
-   "price": 210.88,
-   "market_cap": 2140444288,
+   "price": 212.91,
+   "market_cap": 2161048832,
    "gross_margin": 49.1,
    "insider_pct": 9.6,
    "roe": -8.9,
    "debt_ebitda": 0.15
   },
+  "WEN": {
+   "name": "WENDY S CO/THE",
+   "price": 9.82,
+   "market_cap": 1878005120,
+   "gross_margin": 32.3,
+   "insider_pct": 9.1,
+   "roe": 82.9,
+   "debt_ebitda": 9.54
+  },
   "SAFT": {
    "name": "SAFETY INSURANCE GROUP INC",
-   "price": 104.32,
-   "market_cap": 1531467904,
+   "price": 104.47,
+   "market_cap": 1533670016,
    "gross_margin": 8.1,
    "insider_pct": 2.6,
    "roe": 8.0,
    "debt_ebitda": 0.6
   },
-  "EFOR": {
-   "name": "EVERFORTH INC",
-   "price": 36.85,
-   "market_cap": 1514534912,
-   "gross_margin": 28.3,
-   "insider_pct": 3.4,
-   "roe": 3.7,
-   "debt_ebitda": 4.36
+  "AMR": {
+   "name": "ALPHA METALLURGICAL RESOURCE",
+   "price": 151.42,
+   "market_cap": 1917287040,
+   "gross_margin": 9.3,
+   "insider_pct": 30.0,
+   "roe": -3.2,
+   "debt_ebitda": 0.09
   },
   "CNXC": {
    "name": "CONCENTRIX CORP",
-   "price": 30.18,
-   "market_cap": 1844162176,
+   "price": 30.43,
+   "market_cap": 1859438592,
    "gross_margin": 34.8,
    "insider_pct": 15.6,
    "roe": -78.2,
    "debt_ebitda": 4.24
   },
-  "THRM": {
-   "name": "GENTHERM INC",
-   "price": 28.27,
-   "market_cap": 1484302592,
-   "gross_margin": 23.7,
-   "insider_pct": 1.2,
-   "roe": 1.3,
-   "debt_ebitda": 2.15
+  "EFOR": {
+   "name": "EVERFORTH INC",
+   "price": 37.39,
+   "market_cap": 1536728960,
+   "gross_margin": 28.3,
+   "insider_pct": 3.4,
+   "roe": 3.7,
+   "debt_ebitda": 4.36
   },
-  "RSI": {
-   "name": "RUSH STREET INTERACTIVE INC",
-   "price": 12.79,
-   "market_cap": 3115036928,
-   "gross_margin": 35.5,
+  "EFC": {
+   "name": "ELLINGTON FINANCIAL INC",
+   "price": 11.64,
+   "market_cap": 1557503872,
+   "gross_margin": 100.0,
    "insider_pct": 2.6,
-   "roe": 32.5,
-   "debt_ebitda": 0.02
+   "roe": 12.2,
+   "debt_ebitda": null
+  },
+  "SRPT": {
+   "name": "SAREPTA THERAPEUTICS INC",
+   "price": 13.89,
+   "market_cap": 1489505920,
+   "gross_margin": 23.4,
+   "insider_pct": 4.8,
+   "roe": -8.0,
+   "debt_ebitda": 45.42
+  },
+  "SBH": {
+   "name": "SALLY BEAUTY HOLDINGS INC",
+   "price": 16.34,
+   "market_cap": 1496858880,
+   "gross_margin": 52.0,
+   "insider_pct": 1.8,
+   "roe": 23.8,
+   "debt_ebitda": 3.54
   },
   "UTI": {
    "name": "UNIVERSAL TECHNICAL INSTITUT",
-   "price": 27.0,
-   "market_cap": 1487667584,
+   "price": 28.79,
+   "market_cap": 1586294528,
    "gross_margin": 54.5,
    "insider_pct": 2.8,
    "roe": 9.7,
    "debt_ebitda": 3.73
   },
-  "EYE": {
-   "name": "NATIONAL VISION HOLDINGS INC",
-   "price": 17.99,
-   "market_cap": 1404427520,
-   "gross_margin": 58.5,
-   "insider_pct": 2.7,
-   "roe": 7.5,
-   "debt_ebitda": 3.42
+  "THRM": {
+   "name": "GENTHERM INC",
+   "price": 28.24,
+   "market_cap": 1482727424,
+   "gross_margin": 23.7,
+   "insider_pct": 1.2,
+   "roe": 1.3,
+   "debt_ebitda": 2.15
+  },
+  "WHR": {
+   "name": "WHIRLPOOL CORP",
+   "price": 20.47,
+   "market_cap": 1345630464,
+   "gross_margin": 13.1,
+   "insider_pct": 1.1,
+   "roe": -3.8,
+   "debt_ebitda": 11.98
   },
   "OMCL": {
    "name": "OMNICELL INC",
-   "price": 32.22,
-   "market_cap": 1481959936,
+   "price": 32.39,
+   "market_cap": 1489779072,
    "gross_margin": 44.4,
    "insider_pct": 2.1,
    "roe": 3.5,
@@ -3956,152 +3956,152 @@
   },
   "TRUP": {
    "name": "TRUPANION INC",
-   "price": 39.71,
-   "market_cap": 1718090112,
+   "price": 39.44,
+   "market_cap": 1706408320,
    "gross_margin": 22.8,
    "insider_pct": 15.8,
    "roe": 6.9,
    "debt_ebitda": 2.36
   },
-  "BJRI": {
-   "name": "BJ S RESTAURANTS INC",
-   "price": 66.03,
-   "market_cap": 1446047744,
-   "gross_margin": 16.0,
-   "insider_pct": 4.7,
-   "roe": 11.9,
-   "debt_ebitda": 2.87
-  },
-  "DFIN": {
-   "name": "DONNELLEY FINANCIAL SOLUTION",
-   "price": 58.63,
-   "market_cap": 1427829120,
-   "gross_margin": 64.7,
-   "insider_pct": 5.1,
-   "roe": 23.4,
-   "debt_ebitda": 0.83
-  },
-  "GRBK": {
-   "name": "GREEN BRICK PARTNERS INC",
-   "price": 48.92,
-   "market_cap": 2075813632,
-   "gross_margin": 30.0,
-   "insider_pct": 8.5,
-   "roe": 14.7,
-   "debt_ebitda": 0.99
-  },
-  "ZD": {
-   "name": "ZIFF DAVIS INC",
-   "price": 48.26,
-   "market_cap": 1597516032,
-   "gross_margin": 84.9,
-   "insider_pct": 3.8,
-   "roe": -2.2,
-   "debt_ebitda": 2.43
-  },
-  "CPRI": {
-   "name": "CAPRI HOLDINGS LTD",
-   "price": 13.69,
-   "market_cap": 1414857344,
-   "gross_margin": 63.3,
-   "insider_pct": 2.8,
-   "roe": null,
-   "debt_ebitda": 7.07
+  "RSI": {
+   "name": "RUSH STREET INTERACTIVE INC",
+   "price": 13.0,
+   "market_cap": 3166183168,
+   "gross_margin": 35.5,
+   "insider_pct": 2.6,
+   "roe": 32.5,
+   "debt_ebitda": 0.02
   },
   "USPH": {
    "name": "U.S. PHYSICAL THERAPY INC",
-   "price": 99.15,
-   "market_cap": 1480156928,
+   "price": 97.86,
+   "market_cap": 1460899200,
    "gross_margin": 21.6,
    "insider_pct": 2.6,
    "roe": 6.3,
    "debt_ebitda": 3.92
   },
-  "CBRL": {
-   "name": "CRACKER BARREL OLD COUNTRY",
-   "price": 63.34,
-   "market_cap": 1420757632,
-   "gross_margin": 32.4,
-   "insider_pct": 1.7,
-   "roe": 15.0,
-   "debt_ebitda": 6.31
+  "GRBK": {
+   "name": "GREEN BRICK PARTNERS INC",
+   "price": 48.24,
+   "market_cap": 2046959488,
+   "gross_margin": 30.0,
+   "insider_pct": 8.5,
+   "roe": 14.7,
+   "debt_ebitda": 0.99
   },
-  "SRPT": {
-   "name": "SAREPTA THERAPEUTICS INC",
-   "price": 13.99,
-   "market_cap": 1500229504,
-   "gross_margin": 23.4,
-   "insider_pct": 4.8,
-   "roe": -8.0,
-   "debt_ebitda": 45.42
+  "BJRI": {
+   "name": "BJ S RESTAURANTS INC",
+   "price": 67.26,
+   "market_cap": 1472984576,
+   "gross_margin": 16.0,
+   "insider_pct": 4.7,
+   "roe": 11.9,
+   "debt_ebitda": 2.87
   },
-  "WHR": {
-   "name": "WHIRLPOOL CORP",
-   "price": 22.61,
-   "market_cap": 1486307072,
-   "gross_margin": 13.1,
-   "insider_pct": 1.1,
-   "roe": -3.8,
-   "debt_ebitda": 11.98
+  "ZD": {
+   "name": "ZIFF DAVIS INC",
+   "price": 47.98,
+   "market_cap": 1588247424,
+   "gross_margin": 84.9,
+   "insider_pct": 3.8,
+   "roe": -2.2,
+   "debt_ebitda": 2.43
   },
   "STC": {
    "name": "STEWART INFORMATION SERVICES",
-   "price": 46.51,
-   "market_cap": 1419795968,
+   "price": 46.42,
+   "market_cap": 1417048576,
    "gross_margin": 62.3,
    "insider_pct": 2.0,
    "roe": 8.6,
    "debt_ebitda": 2.83
   },
-  "SDGR": {
-   "name": "SCHRODINGER INC",
-   "price": 24.24,
-   "market_cap": 1819885696,
-   "gross_margin": 58.5,
-   "insider_pct": 3.0,
-   "roe": -19.0,
-   "debt_ebitda": null
+  "DFIN": {
+   "name": "DONNELLEY FINANCIAL SOLUTION",
+   "price": 58.68,
+   "market_cap": 1429046784,
+   "gross_margin": 64.7,
+   "insider_pct": 5.1,
+   "roe": 23.4,
+   "debt_ebitda": 0.83
   },
-  "HOPE": {
-   "name": "HOPE BANCORP INC",
-   "price": 10.71,
-   "market_cap": 1368292736,
-   "gross_margin": 0.0,
-   "insider_pct": 4.8,
-   "roe": 5.9,
-   "debt_ebitda": null
+  "CBRL": {
+   "name": "CRACKER BARREL OLD COUNTRY",
+   "price": 63.19,
+   "market_cap": 1417393024,
+   "gross_margin": 32.4,
+   "insider_pct": 1.7,
+   "roe": 15.0,
+   "debt_ebitda": 6.31
+  },
+  "CPRI": {
+   "name": "CAPRI HOLDINGS LTD",
+   "price": 13.54,
+   "market_cap": 1399355008,
+   "gross_margin": 63.3,
+   "insider_pct": 2.8,
+   "roe": null,
+   "debt_ebitda": 7.07
+  },
+  "EYE": {
+   "name": "NATIONAL VISION HOLDINGS INC",
+   "price": 18.56,
+   "market_cap": 1448925696,
+   "gross_margin": 58.5,
+   "insider_pct": 2.7,
+   "roe": 7.5,
+   "debt_ebitda": 3.42
   },
   "ANDE": {
    "name": "ANDERSONS INC/THE",
-   "price": 42.11,
-   "market_cap": 1417529472,
+   "price": 42.19,
+   "market_cap": 1420222336,
    "gross_margin": 7.2,
    "insider_pct": 4.1,
    "roe": 15.2,
    "debt_ebitda": 3.11
   },
-  "NBHC": {
-   "name": "NATIONAL BANK HOLD CL A",
-   "price": 30.8,
-   "market_cap": 1359229568,
-   "gross_margin": 0.0,
-   "insider_pct": 5.6,
-   "roe": 3.6,
-   "debt_ebitda": null
-  },
   "SNDR": {
    "name": "SCHNEIDER NATIONAL INC CL B",
-   "price": 27.96,
-   "market_cap": 4903453696,
+   "price": 27.89,
+   "market_cap": 4891177472,
    "gross_margin": 15.9,
    "insider_pct": 50.3,
    "roe": 4.6,
    "debt_ebitda": 0.64
   },
+  "HOPE": {
+   "name": "HOPE BANCORP INC",
+   "price": 10.675,
+   "market_cap": 1363821184,
+   "gross_margin": 0.0,
+   "insider_pct": 4.8,
+   "roe": 5.9,
+   "debt_ebitda": null
+  },
+  "COTY": {
+   "name": "COTY INC CL A",
+   "price": 3.61,
+   "market_cap": 3181648640,
+   "gross_margin": 62.6,
+   "insider_pct": 54.7,
+   "roe": -14.6,
+   "debt_ebitda": 3.86
+  },
+  "SDGR": {
+   "name": "SCHRODINGER INC",
+   "price": 24.96,
+   "market_cap": 1873941632,
+   "gross_margin": 58.5,
+   "insider_pct": 3.0,
+   "roe": -19.0,
+   "debt_ebitda": null
+  },
   "DCOM": {
    "name": "DIME COMMERCIAL BANCSHARES I",
-   "price": 33.92,
-   "market_cap": 1483306240,
+   "price": 33.79,
+   "market_cap": 1477621504,
    "gross_margin": 0.0,
    "insider_pct": 3.6,
    "roe": 9.6,
@@ -4109,188 +4109,206 @@
   },
   "CLSK": {
    "name": "CLEANSPARK INC",
-   "price": 5.34,
-   "market_cap": 1391122048,
+   "price": 5.1,
+   "market_cap": 1328599680,
    "gross_margin": 40.6,
    "insider_pct": 4.2,
    "roe": -66.7,
    "debt_ebitda": null
   },
-  "HE": {
-   "name": "HAWAIIAN ELECTRIC INDS",
-   "price": 7.75,
-   "market_cap": 1338642048,
-   "gross_margin": 25.9,
-   "insider_pct": 0.3,
-   "roe": 13.5,
-   "debt_ebitda": 3.43
-  },
-  "COTY": {
-   "name": "COTY INC CL A",
-   "price": 3.6,
-   "market_cap": 3172835072,
-   "gross_margin": 62.6,
-   "insider_pct": 54.7,
-   "roe": -14.6,
-   "debt_ebitda": 3.86
-  },
   "JJSF": {
    "name": "J + J SNACK FOODS CORP",
-   "price": 91.73,
-   "market_cap": 1710851328,
+   "price": 89.88,
+   "market_cap": 1676347008,
    "gross_margin": 31.6,
    "insider_pct": 22.5,
    "roe": 7.6,
    "debt_ebitda": 0.99
   },
+  "NBHC": {
+   "name": "NATIONAL BANK HOLD CL A",
+   "price": 30.79,
+   "market_cap": 1358788352,
+   "gross_margin": 0.0,
+   "insider_pct": 5.6,
+   "roe": 3.6,
+   "debt_ebitda": null
+  },
+  "HE": {
+   "name": "HAWAIIAN ELECTRIC INDS",
+   "price": 7.67,
+   "market_cap": 1324823808,
+   "gross_margin": 25.9,
+   "insider_pct": 0.3,
+   "roe": 13.5,
+   "debt_ebitda": 3.43
+  },
   "ALHC": {
    "name": "ALIGNMENT HEALTHCARE INC",
-   "price": 6.95,
-   "market_cap": 1454415360,
+   "price": 6.97,
+   "market_cap": 1458600704,
    "gross_margin": 11.9,
    "insider_pct": 2.5,
    "roe": 13.2,
    "debt_ebitda": 4.41
   },
-  "EZPW": {
-   "name": "EZCORP INC CL A",
-   "price": 22.43,
-   "market_cap": 1376043008,
-   "gross_margin": 58.1,
-   "insider_pct": 5.5,
-   "roe": 15.0,
-   "debt_ebitda": 2.94
-  },
   "INVA": {
    "name": "INNOVIVA INC",
-   "price": 18.54,
-   "market_cap": 1317850752,
+   "price": 18.4,
+   "market_cap": 1307899264,
    "gross_margin": 77.0,
    "insider_pct": 1.0,
    "roe": 18.0,
    "debt_ebitda": 1.66
   },
-  "TGLS": {
-   "name": "TECNOGLASS HOLDINGS INC",
-   "price": 55.04,
-   "market_cap": 2441822976,
-   "gross_margin": 37.3,
-   "insider_pct": 44.7,
-   "roe": 12.6,
-   "debt_ebitda": 1.52
-  },
-  "CNMD": {
-   "name": "CONMED CORP",
-   "price": 43.86,
-   "market_cap": 1307173760,
-   "gross_margin": 54.8,
-   "insider_pct": 0.4,
-   "roe": 7.1,
-   "debt_ebitda": 3.8
-  },
-  "LKFN": {
-   "name": "LAKELAND FINANCIAL CORP",
-   "price": 52.21,
-   "market_cap": 1289646976,
-   "gross_margin": 0.0,
-   "insider_pct": 2.8,
-   "roe": 15.4,
-   "debt_ebitda": null
-  },
   "SCL": {
    "name": "STEPAN CO",
-   "price": 61.13,
-   "market_cap": 1389769728,
+   "price": 61.28,
+   "market_cap": 1393179904,
    "gross_margin": 12.0,
    "insider_pct": 5.8,
    "roe": 0.4,
    "debt_ebitda": 3.17
   },
-  "CRI": {
-   "name": "CARTER S INC",
-   "price": 34.61,
-   "market_cap": 1269927424,
-   "gross_margin": 44.8,
-   "insider_pct": 4.8,
-   "roe": 22.9,
-   "debt_ebitda": 5.16
+  "EZPW": {
+   "name": "EZCORP INC CL A",
+   "price": 21.91,
+   "market_cap": 1344141824,
+   "gross_margin": 58.1,
+   "insider_pct": 5.5,
+   "roe": 15.0,
+   "debt_ebitda": 2.94
   },
-  "PDFS": {
-   "name": "PDF SOLUTIONS INC",
-   "price": 34.61,
-   "market_cap": 1462321920,
-   "gross_margin": 71.6,
-   "insider_pct": 10.5,
-   "roe": 4.9,
-   "debt_ebitda": 2.12
-  },
-  "VIR": {
-   "name": "VIR BIOTECHNOLOGY INC",
-   "price": 8.74,
-   "market_cap": 1628006528,
-   "gross_margin": -36.7,
-   "insider_pct": 6.1,
-   "roe": -21.8,
-   "debt_ebitda": null
-  },
-  "SEDG": {
-   "name": "SOLAREDGE TECHNOLOGIES INC",
-   "price": 20.82,
-   "market_cap": 1289057792,
-   "gross_margin": 21.5,
-   "insider_pct": 1.1,
-   "roe": -50.6,
-   "debt_ebitda": null
-  },
-  "SLVM": {
-   "name": "SYLVAMO CORP",
-   "price": 36.88,
-   "market_cap": 1466708608,
-   "gross_margin": 20.5,
-   "insider_pct": 0.9,
-   "roe": 10.4,
-   "debt_ebitda": 3.12
+  "CNMD": {
+   "name": "CONMED CORP",
+   "price": 41.41,
+   "market_cap": 1234155648,
+   "gross_margin": 54.8,
+   "insider_pct": 0.4,
+   "roe": 7.1,
+   "debt_ebitda": 3.8
   },
   "REYN": {
    "name": "REYNOLDS CONSUMER PRODUCTS I",
-   "price": 23.78,
-   "market_cap": 5014703104,
+   "price": 23.93,
+   "market_cap": 5046334976,
    "gross_margin": 25.1,
    "insider_pct": 74.1,
    "roe": 14.3,
    "debt_ebitda": 2.52
   },
+  "TGLS": {
+   "name": "TECNOGLASS HOLDINGS INC",
+   "price": 55.05,
+   "market_cap": 2442266624,
+   "gross_margin": 37.3,
+   "insider_pct": 44.7,
+   "roe": 12.6,
+   "debt_ebitda": 1.52
+  },
+  "PDFS": {
+   "name": "PDF SOLUTIONS INC",
+   "price": 33.92,
+   "market_cap": 1433168384,
+   "gross_margin": 71.6,
+   "insider_pct": 10.5,
+   "roe": 4.9,
+   "debt_ebitda": 2.12
+  },
+  "SEDG": {
+   "name": "SOLAREDGE TECHNOLOGIES INC",
+   "price": 20.88,
+   "market_cap": 1292772608,
+   "gross_margin": 21.5,
+   "insider_pct": 1.1,
+   "roe": -50.6,
+   "debt_ebitda": null
+  },
+  "LKFN": {
+   "name": "LAKELAND FINANCIAL CORP",
+   "price": 51.87,
+   "market_cap": 1281248640,
+   "gross_margin": 0.0,
+   "insider_pct": 2.8,
+   "roe": 15.4,
+   "debt_ebitda": null
+  },
   "TNC": {
    "name": "TENNANT CO",
-   "price": 73.52,
-   "market_cap": 1250563072,
+   "price": 73.41,
+   "market_cap": 1248692096,
    "gross_margin": 38.7,
    "insider_pct": 2.2,
    "roe": 3.8,
    "debt_ebitda": 3.49
   },
-  "MCRI": {
-   "name": "MONARCH CASINO + RESORT INC",
-   "price": 105.16,
-   "market_cap": 1854600192,
-   "gross_margin": 68.0,
-   "insider_pct": 33.0,
-   "roe": 20.4,
-   "debt_ebitda": 0.06
+  "CRI": {
+   "name": "CARTER S INC",
+   "price": 34.79,
+   "market_cap": 1276532096,
+   "gross_margin": 44.8,
+   "insider_pct": 4.8,
+   "roe": 22.9,
+   "debt_ebitda": 5.16
+  },
+  "VIR": {
+   "name": "VIR BIOTECHNOLOGY INC",
+   "price": 8.66,
+   "market_cap": 1613104768,
+   "gross_margin": -36.7,
+   "insider_pct": 6.1,
+   "roe": -21.8,
+   "debt_ebitda": null
   },
   "IIPR": {
    "name": "INNOVATIVE INDUSTRIAL PROPER",
-   "price": 45.03,
-   "market_cap": 1241515776,
+   "price": 44.95,
+   "market_cap": 1239310208,
    "gross_margin": 88.7,
    "insider_pct": 2.0,
    "roe": 7.6,
    "debt_ebitda": 3.45
   },
+  "MCRI": {
+   "name": "MONARCH CASINO + RESORT INC",
+   "price": 106.25,
+   "market_cap": 1873823360,
+   "gross_margin": 68.0,
+   "insider_pct": 33.0,
+   "roe": 20.4,
+   "debt_ebitda": 0.06
+  },
+  "SLVM": {
+   "name": "SYLVAMO CORP",
+   "price": 36.46,
+   "market_cap": 1450005248,
+   "gross_margin": 20.5,
+   "insider_pct": 0.9,
+   "roe": 10.4,
+   "debt_ebitda": 3.12
+  },
+  "PRGS": {
+   "name": "PROGRESS SOFTWARE CORP",
+   "price": 29.76,
+   "market_cap": 1216416000,
+   "gross_margin": 85.8,
+   "insider_pct": 2.3,
+   "roe": 18.3,
+   "debt_ebitda": 3.73
+  },
+  "BKE": {
+   "name": "BUCKLE INC/THE",
+   "price": 39.57,
+   "market_cap": 2038343424,
+   "gross_margin": 59.0,
+   "insider_pct": 38.2,
+   "roe": 42.6,
+   "debt_ebitda": 1.43
+  },
   "BL": {
    "name": "BLACKLINE INC",
-   "price": 26.05,
-   "market_cap": 1487686656,
+   "price": 26.0,
+   "market_cap": 1484831232,
    "gross_margin": 75.7,
    "insider_pct": 9.6,
    "roe": 8.6,
@@ -4298,8 +4316,8 @@
   },
   "ASTH": {
    "name": "ASTRANA HEALTH INC",
-   "price": 29.24,
-   "market_cap": 1452270720,
+   "price": 29.79,
+   "market_cap": 1479587712,
    "gross_margin": 10.9,
    "insider_pct": 22.8,
    "roe": 9.8,
@@ -4307,26 +4325,17 @@
   },
   "EPC": {
    "name": "EDGEWELL PERSONAL CARE CO",
-   "price": 26.24,
-   "market_cap": 1209373184,
+   "price": 25.77,
+   "market_cap": 1187711360,
    "gross_margin": 43.0,
    "insider_pct": 1.3,
    "roe": -0.1,
    "debt_ebitda": 6.23
   },
-  "PRGS": {
-   "name": "PROGRESS SOFTWARE CORP",
-   "price": 30.02,
-   "market_cap": 1227043200,
-   "gross_margin": 85.8,
-   "insider_pct": 2.3,
-   "roe": 18.3,
-   "debt_ebitda": 3.73
-  },
   "GNL": {
    "name": "GLOBAL NET LEASE INC",
-   "price": 6.06,
-   "market_cap": 1350409856,
+   "price": 6.08,
+   "market_cap": 1354866688,
    "gross_margin": 86.7,
    "insider_pct": 9.5,
    "roe": -0.8,
@@ -4334,8 +4343,8 @@
   },
   "AMN": {
    "name": "AMN HEALTHCARE SERVICES INC",
-   "price": 31.3,
-   "market_cap": 1207018880,
+   "price": 31.63,
+   "market_cap": 1219744640,
    "gross_margin": 28.4,
    "insider_pct": 1.0,
    "roe": 15.4,
@@ -4343,44 +4352,26 @@
   },
   "CERT": {
    "name": "CERTARA INC",
-   "price": 10.72,
-   "market_cap": 1635265408,
+   "price": 10.86,
+   "market_cap": 1656621312,
    "gross_margin": 62.4,
    "insider_pct": 2.7,
    "roe": -2.1,
    "debt_ebitda": 2.97
   },
-  "BKE": {
-   "name": "BUCKLE INC/THE",
-   "price": 39.95,
-   "market_cap": 2057918208,
-   "gross_margin": 59.0,
-   "insider_pct": 38.2,
-   "roe": 42.6,
-   "debt_ebitda": 1.43
-  },
   "TNDM": {
    "name": "TANDEM DIABETES CARE INC",
-   "price": 17.09,
-   "market_cap": 1192776832,
+   "price": 16.47,
+   "market_cap": 1149504640,
    "gross_margin": 56.6,
    "insider_pct": 1.2,
    "roe": -36.7,
    "debt_ebitda": null
   },
-  "HLIT": {
-   "name": "HARMONIC INC",
-   "price": 11.02,
-   "market_cap": 1184102272,
-   "gross_margin": 51.1,
-   "insider_pct": 1.9,
-   "roe": 11.0,
-   "debt_ebitda": 0.62
-  },
   "HTH": {
    "name": "HILLTOP HOLDINGS INC",
-   "price": 31.22,
-   "market_cap": 1772953088,
+   "price": 31.0,
+   "market_cap": 1760459520,
    "gross_margin": 0.0,
    "insider_pct": 33.0,
    "roe": 6.7,
@@ -4388,359 +4379,332 @@
   },
   "WS": {
    "name": "WORTHINGTON STEEL INC",
-   "price": 36.34,
-   "market_cap": 1861234176,
+   "price": 36.76,
+   "market_cap": 1882745344,
    "gross_margin": 10.4,
    "insider_pct": 35.8,
    "roe": -3.4,
    "debt_ebitda": 9.99
   },
-  "NSSC": {
-   "name": "NAPCO SECURITY TECHNOLOGIES",
-   "price": 31.14,
-   "market_cap": 1113829120,
-   "gross_margin": 59.5,
-   "insider_pct": 2.2,
-   "roe": 23.4,
-   "debt_ebitda": 0.08
-  },
-  "ACT": {
-   "name": "ENACT HOLDINGS INC",
-   "price": 42.3,
-   "market_cap": 5686887936,
-   "gross_margin": 72.5,
-   "insider_pct": 80.7,
-   "roe": 12.9,
-   "debt_ebitda": null
-  },
   "WABC": {
    "name": "WESTAMERICA BANCORPORATION",
-   "price": 52.72,
-   "market_cap": 1217691520,
+   "price": 52.66,
+   "market_cap": 1216305664,
    "gross_margin": 0.0,
    "insider_pct": 3.6,
    "roe": 12.9,
    "debt_ebitda": null
   },
-  "TFIN": {
-   "name": "TRIUMPH FINANCIAL INC",
-   "price": 50.25,
-   "market_cap": 1202055936,
-   "gross_margin": 0.0,
-   "insider_pct": 5.3,
-   "roe": 5.3,
-   "debt_ebitda": null
-  },
-  "QNST": {
-   "name": "QUINSTREET INC",
-   "price": 20.34,
-   "market_cap": 1165338240,
-   "gross_margin": 12.1,
-   "insider_pct": 3.2,
-   "roe": 31.7,
-   "debt_ebitda": 0.99
-  },
-  "ADNT": {
-   "name": "ADIENT PLC",
-   "price": 14.85,
-   "market_cap": 1110643072,
-   "gross_margin": 5.5,
-   "insider_pct": 2.2,
-   "roe": 3.1,
-   "debt_ebitda": 4.15
-  },
-  "HUBG": {
-   "name": "HUB GROUP INC CL A",
-   "price": 18.67,
-   "market_cap": 1141736064,
-   "gross_margin": 11.4,
-   "insider_pct": 2.9,
-   "roe": 6.2,
-   "debt_ebitda": 1.5
+  "HLIT": {
+   "name": "HARMONIC INC",
+   "price": 11.29,
+   "market_cap": 1213113728,
+   "gross_margin": 51.1,
+   "insider_pct": 1.9,
+   "roe": 11.0,
+   "debt_ebitda": 0.62
   },
   "PLAB": {
    "name": "PHOTRONICS INC",
-   "price": 19.86,
-   "market_cap": 1166931712,
+   "price": 19.72,
+   "market_cap": 1158705536,
    "gross_margin": 32.9,
    "insider_pct": 3.8,
    "roe": 10.4,
    "debt_ebitda": 0.05
   },
+  "TFIN": {
+   "name": "TRIUMPH FINANCIAL INC",
+   "price": 50.12,
+   "market_cap": 1198946048,
+   "gross_margin": 0.0,
+   "insider_pct": 5.3,
+   "roe": 5.3,
+   "debt_ebitda": null
+  },
+  "ACT": {
+   "name": "ENACT HOLDINGS INC",
+   "price": 41.95,
+   "market_cap": 5639833088,
+   "gross_margin": 72.5,
+   "insider_pct": 80.7,
+   "roe": 12.9,
+   "debt_ebitda": null
+  },
   "USLM": {
    "name": "UNITED STATES LIME + MINERAL",
-   "price": 104.13,
-   "market_cap": 2987315456,
+   "price": 102.75,
+   "market_cap": 2947725824,
    "gross_margin": 54.4,
    "insider_pct": 62.5,
    "roe": 20.0,
    "debt_ebitda": 0.02
   },
-  "FLO": {
-   "name": "FLOWERS FOODS INC",
-   "price": 5.08,
-   "market_cap": 1077373696,
-   "gross_margin": 48.4,
-   "insider_pct": 8.0,
-   "roe": 2.2,
-   "debt_ebitda": 4.5
-  },
-  "STRA": {
-   "name": "STRATEGIC EDUCATION INC",
-   "price": 50.53,
-   "market_cap": 1105703936,
-   "gross_margin": 49.2,
-   "insider_pct": 3.8,
-   "roe": 0.6,
-   "debt_ebitda": 0.42
-  },
-  "MBIN": {
-   "name": "MERCHANTS BANCORP/IN",
-   "price": 43.83,
-   "market_cap": 2013566592,
-   "gross_margin": 0.0,
-   "insider_pct": 45.9,
-   "roe": 13.6,
-   "debt_ebitda": null
-  },
   "VYX": {
    "name": "NCR VOYIX CORP",
-   "price": 8.42,
-   "market_cap": 1143943808,
+   "price": 8.49,
+   "market_cap": 1153453952,
    "gross_margin": 27.8,
    "insider_pct": 1.0,
    "roe": 8.1,
    "debt_ebitda": 4.74
   },
+  "HUBG": {
+   "name": "HUB GROUP INC CL A",
+   "price": 18.22,
+   "market_cap": 1114216960,
+   "gross_margin": 11.4,
+   "insider_pct": 2.9,
+   "roe": 6.2,
+   "debt_ebitda": 1.5
+  },
+  "ADNT": {
+   "name": "ADIENT PLC",
+   "price": 14.59,
+   "market_cap": 1091197440,
+   "gross_margin": 5.5,
+   "insider_pct": 2.2,
+   "roe": 3.1,
+   "debt_ebitda": 4.15
+  },
   "GO": {
    "name": "GROCERY OUTLET HOLDING CORP",
-   "price": 11.11,
-   "market_cap": 1101723520,
+   "price": 10.87,
+   "market_cap": 1077923968,
    "gross_margin": 29.9,
    "insider_pct": 6.1,
    "roe": -37.3,
    "debt_ebitda": 9.24
   },
+  "MBIN": {
+   "name": "MERCHANTS BANCORP/IN",
+   "price": 43.77,
+   "market_cap": 2010810112,
+   "gross_margin": 0.0,
+   "insider_pct": 45.9,
+   "roe": 13.6,
+   "debt_ebitda": null
+  },
+  "STRA": {
+   "name": "STRATEGIC EDUCATION INC",
+   "price": 51.29,
+   "market_cap": 1122334336,
+   "gross_margin": 49.2,
+   "insider_pct": 3.8,
+   "roe": 0.6,
+   "debt_ebitda": 0.42
+  },
+  "QNST": {
+   "name": "QUINSTREET INC",
+   "price": 20.31,
+   "market_cap": 1163619456,
+   "gross_margin": 12.1,
+   "insider_pct": 3.2,
+   "roe": 31.7,
+   "debt_ebitda": 0.99
+  },
+  "FLO": {
+   "name": "FLOWERS FOODS INC",
+   "price": 5.14,
+   "market_cap": 1090098560,
+   "gross_margin": 48.4,
+   "insider_pct": 8.0,
+   "roe": 2.2,
+   "debt_ebitda": 4.5
+  },
   "INVX": {
    "name": "INNOVEX INTERNATIONAL INC",
-   "price": 21.4,
-   "market_cap": 1500309120,
+   "price": 21.85,
+   "market_cap": 1531857792,
    "gross_margin": 33.6,
    "insider_pct": 1.5,
    "roe": 4.5,
    "debt_ebitda": 0.4
   },
-  "JBLU": {
-   "name": "JETBLUE AIRWAYS CORP",
-   "price": 3.31,
-   "market_cap": 1249034624,
-   "gross_margin": 19.9,
-   "insider_pct": 10.6,
-   "roe": -55.4,
-   "debt_ebitda": 112.6
-  },
-  "MSEX": {
-   "name": "MIDDLESEX WATER CO",
-   "price": 55.55,
-   "market_cap": 1062653696,
-   "gross_margin": 54.5,
-   "insider_pct": 2.3,
-   "roe": 10.1,
-   "debt_ebitda": 4.35
-  },
   "TMP": {
    "name": "TOMPKINS FINANCIAL CORP",
-   "price": 84.95,
-   "market_cap": 1219070592,
+   "price": 84.93,
+   "market_cap": 1218783616,
    "gross_margin": 0.0,
    "insider_pct": 6.5,
    "roe": 20.9,
    "debt_ebitda": null
   },
-  "AORT": {
-   "name": "ARTIVION INC",
-   "price": 21.1,
-   "market_cap": 1029464192,
-   "gross_margin": 63.3,
-   "insider_pct": 4.2,
-   "roe": -4.0,
-   "debt_ebitda": 6.49
-  },
   "ICHR": {
    "name": "ICHOR HOLDINGS LTD",
-   "price": 28.84,
-   "market_cap": 1083700608,
+   "price": 27.29,
+   "market_cap": 1025457344,
    "gross_margin": 15.3,
    "insider_pct": 1.4,
    "roe": 0.4,
    "debt_ebitda": 1.92
   },
-  "SMPL": {
-   "name": "SIMPLY GOOD FOODS CO/THE",
-   "price": 13.1,
-   "market_cap": 1139725824,
-   "gross_margin": 33.0,
-   "insider_pct": 9.3,
-   "roe": -9.6,
-   "debt_ebitda": 1.93
-  },
-  "CCS": {
-   "name": "CENTURY COMMUNITIES INC",
-   "price": 43.37,
-   "market_cap": 1225865984,
-   "gross_margin": 17.7,
-   "insider_pct": 14.1,
-   "roe": 4.2,
-   "debt_ebitda": 9.09
+  "MSEX": {
+   "name": "MIDDLESEX WATER CO",
+   "price": 55.37,
+   "market_cap": 1059210368,
+   "gross_margin": 54.5,
+   "insider_pct": 2.3,
+   "roe": 10.1,
+   "debt_ebitda": 4.35
   },
   "MBC": {
    "name": "MASTERBRAND INC",
-   "price": 5.13,
-   "market_cap": 1044195840,
+   "price": 5.01,
+   "market_cap": 1019770240,
    "gross_margin": 24.8,
    "insider_pct": 1.6,
    "roe": -7.4,
    "debt_ebitda": 10.65
   },
-  "CVI": {
-   "name": "CVR ENERGY INC",
-   "price": 25.71,
-   "market_cap": 3154683648,
-   "gross_margin": 11.4,
-   "insider_pct": 9.5,
-   "roe": 29.0,
-   "debt_ebitda": 1.89
+  "CCS": {
+   "name": "CENTURY COMMUNITIES INC",
+   "price": 42.86,
+   "market_cap": 1211450752,
+   "gross_margin": 17.7,
+   "insider_pct": 14.1,
+   "roe": 4.2,
+   "debt_ebitda": 9.09
   },
-  "UFCS": {
-   "name": "UNITED FIRE GROUP INC",
-   "price": 47.645,
-   "market_cap": 1225384064,
-   "gross_margin": 12.3,
-   "insider_pct": 17.3,
-   "roe": 14.9,
-   "debt_ebitda": 0.74
-  },
-  "GBX": {
-   "name": "GREENBRIER COMPANIES INC",
-   "price": 33.13,
-   "market_cap": 1028471680,
-   "gross_margin": 13.6,
-   "insider_pct": 2.1,
-   "roe": 4.7,
-   "debt_ebitda": 8.13
-  },
-  "UTL": {
-   "name": "UNITIL CORP",
-   "price": 54.66,
-   "market_cap": 1014483712,
-   "gross_margin": 39.9,
-   "insider_pct": 2.2,
-   "roe": 9.0,
-   "debt_ebitda": 4.75
+  "JBLU": {
+   "name": "JETBLUE AIRWAYS CORP",
+   "price": 3.33,
+   "market_cap": 1256581632,
+   "gross_margin": 19.9,
+   "insider_pct": 10.6,
+   "roe": -55.4,
+   "debt_ebitda": 112.6
   },
   "HOS": {
    "name": "HORNBECK OFFSHORE SERVICES I",
-   "price": 5.61,
-   "market_cap": 1245257600,
+   "price": 5.6,
+   "market_cap": 1243037824,
    "gross_margin": 45.2,
    "insider_pct": 8.3,
    "roe": -0.7,
    "debt_ebitda": 3.75
   },
+  "AORT": {
+   "name": "ARTIVION INC",
+   "price": 20.51,
+   "market_cap": 1000678208,
+   "gross_margin": 63.3,
+   "insider_pct": 4.2,
+   "roe": -4.0,
+   "debt_ebitda": 6.49
+  },
+  "CVI": {
+   "name": "CVR ENERGY INC",
+   "price": 26.22,
+   "market_cap": 3217261824,
+   "gross_margin": 11.4,
+   "insider_pct": 9.5,
+   "roe": 29.0,
+   "debt_ebitda": 1.89
+  },
+  "SMPL": {
+   "name": "SIMPLY GOOD FOODS CO/THE",
+   "price": 13.37,
+   "market_cap": 1163216256,
+   "gross_margin": 33.0,
+   "insider_pct": 9.3,
+   "roe": -9.6,
+   "debt_ebitda": 1.93
+  },
   "MPT": {
    "name": "MEDICAL PROPERTIES TRUST INC",
-   "price": 2.06,
-   "market_cap": 1213133952,
+   "price": 2.0,
+   "market_cap": 1177799936,
    "gross_margin": 95.7,
    "insider_pct": 8.9,
    "roe": 5.4,
    "debt_ebitda": 9.83
   },
-  "VTOL": {
-   "name": "BRISTOW GROUP INC",
-   "price": 38.33,
-   "market_cap": 1115288064,
-   "gross_margin": 27.8,
-   "insider_pct": 3.2,
-   "roe": 7.6,
-   "debt_ebitda": 3.91
+  "UTL": {
+   "name": "UNITIL CORP",
+   "price": 54.5,
+   "market_cap": 1011514112,
+   "gross_margin": 39.9,
+   "insider_pct": 2.2,
+   "roe": 9.0,
+   "debt_ebitda": 4.75
   },
-  "CSR": {
-   "name": "CENTERSPACE",
-   "price": 60.34,
-   "market_cap": 2081791744,
-   "gross_margin": 59.4,
-   "insider_pct": 1.3,
-   "roe": 11.7,
-   "debt_ebitda": 6.44
+  "UFCS": {
+   "name": "UNITED FIRE GROUP INC",
+   "price": 48.22,
+   "market_cap": 1240172544,
+   "gross_margin": 12.3,
+   "insider_pct": 17.3,
+   "roe": 14.9,
+   "debt_ebitda": 0.74
   },
   "DCH": {
    "name": "DAUCH CORPORATION",
-   "price": 4.25,
-   "market_cap": 1009939264,
+   "price": 4.2,
+   "market_cap": 998057600,
    "gross_margin": 10.6,
    "insider_pct": 2.6,
    "roe": -19.6,
    "debt_ebitda": 4.59
   },
-  "DLX": {
-   "name": "DELUXE CORP",
-   "price": 22.0,
-   "market_cap": 1009864064,
-   "gross_margin": 52.1,
-   "insider_pct": 3.0,
-   "roe": 11.6,
-   "debt_ebitda": 5.02
-  },
-  "FUN": {
-   "name": "SIX FLAGS ENTERTAINMENT CORP",
-   "price": 9.57,
-   "market_cap": 979104960,
-   "gross_margin": 37.4,
-   "insider_pct": 2.9,
-   "roe": -206.5,
-   "debt_ebitda": 6.8
-  },
-  "GIII": {
-   "name": "G III APPAREL GROUP LTD",
-   "price": 26.29,
-   "market_cap": 1096521728,
-   "gross_margin": 41.5,
-   "insider_pct": 16.3,
-   "roe": 5.3,
-   "debt_ebitda": 5.95
+  "CSR": {
+   "name": "CENTERSPACE",
+   "price": 59.37,
+   "market_cap": 2048325760,
+   "gross_margin": 59.4,
+   "insider_pct": 1.3,
+   "roe": 11.7,
+   "debt_ebitda": 6.44
   },
   "HFWA": {
    "name": "HERITAGE FINANCIAL CORP",
-   "price": 24.09,
-   "market_cap": 977496960,
+   "price": 23.86,
+   "market_cap": 968164288,
    "gross_margin": 0.0,
    "insider_pct": 1.4,
    "roe": 7.8,
    "debt_ebitda": null
   },
+  "DLX": {
+   "name": "DELUXE CORP",
+   "price": 22.19,
+   "market_cap": 1018585664,
+   "gross_margin": 52.1,
+   "insider_pct": 3.0,
+   "roe": 11.6,
+   "debt_ebitda": 5.02
+  },
+  "GIII": {
+   "name": "G III APPAREL GROUP LTD",
+   "price": 26.09,
+   "market_cap": 1088179968,
+   "gross_margin": 41.5,
+   "insider_pct": 16.3,
+   "roe": 5.3,
+   "debt_ebitda": 5.95
+  },
+  "FUN": {
+   "name": "SIX FLAGS ENTERTAINMENT CORP",
+   "price": 9.4,
+   "market_cap": 961712320,
+   "gross_margin": 37.4,
+   "insider_pct": 2.9,
+   "roe": -206.5,
+   "debt_ebitda": 6.8
+  },
   "REX": {
    "name": "REX AMERICAN RESOURCES CORP",
-   "price": 33.79,
-   "market_cap": 1121004928,
+   "price": 33.84,
+   "market_cap": 1122663680,
    "gross_margin": 19.2,
    "insider_pct": 13.3,
    "roe": 21.1,
    "debt_ebitda": 0.12
   },
-  "LNN": {
-   "name": "LINDSAY CORP",
-   "price": 92.92,
-   "market_cap": 946735936,
-   "gross_margin": 28.9,
-   "insider_pct": 1.1,
-   "roe": 10.7,
-   "debt_ebitda": 1.53
-  },
   "PFBC": {
    "name": "PREFERRED BANK/LOS ANGELES",
-   "price": 88.87,
-   "market_cap": 1053426880,
+   "price": 87.84,
+   "market_cap": 1041217664,
    "gross_margin": 0.0,
    "insider_pct": 7.7,
    "roe": 16.9,
@@ -4748,26 +4712,80 @@
   },
   "DEA": {
    "name": "EASTERLY GOVERNMENT PROPERTI",
-   "price": 21.21,
-   "market_cap": 1039413120,
+   "price": 21.08,
+   "market_cap": 1033042432,
    "gross_margin": 67.5,
    "insider_pct": 5.8,
    "roe": 1.1,
    "debt_ebitda": 7.7
   },
+  "LNN": {
+   "name": "LINDSAY CORP",
+   "price": 92.11,
+   "market_cap": 938483072,
+   "gross_margin": 28.9,
+   "insider_pct": 1.1,
+   "roe": 10.7,
+   "debt_ebitda": 1.53
+  },
+  "VTOL": {
+   "name": "BRISTOW GROUP INC",
+   "price": 40.02,
+   "market_cap": 1164461952,
+   "gross_margin": 27.8,
+   "insider_pct": 3.2,
+   "roe": 7.6,
+   "debt_ebitda": 3.91
+  },
+  "PRSU": {
+   "name": "PURSUIT ATTRACTIONS AND HOSP",
+   "price": 48.17,
+   "market_cap": 1313522048,
+   "gross_margin": 92.6,
+   "insider_pct": 1.0,
+   "roe": 8.3,
+   "debt_ebitda": 1.08
+  },
   "AMPH": {
    "name": "AMPHASTAR PHARMACEUTICALS IN",
-   "price": 29.67,
-   "market_cap": 1265489408,
+   "price": 29.94,
+   "market_cap": 1277005440,
    "gross_margin": 46.8,
    "insider_pct": 30.7,
    "roe": 12.4,
    "debt_ebitda": 3.49
   },
+  "SCSC": {
+   "name": "SCANSOURCE INC",
+   "price": 46.29,
+   "market_cap": 940846592,
+   "gross_margin": 13.0,
+   "insider_pct": 2.4,
+   "roe": 7.4,
+   "debt_ebitda": 2.85
+  },
+  "AAT": {
+   "name": "AMERICAN ASSETS TRUST INC",
+   "price": 19.78,
+   "market_cap": 1534612480,
+   "gross_margin": 62.2,
+   "insider_pct": 2.1,
+   "roe": 2.6,
+   "debt_ebitda": 7.31
+  },
+  "CNXN": {
+   "name": "PC CONNECTION INC",
+   "price": 84.32,
+   "market_cap": 2128903808,
+   "gross_margin": 18.6,
+   "insider_pct": 57.0,
+   "roe": 10.9,
+   "debt_ebitda": 0.05
+  },
   "MLKN": {
    "name": "MILLERKNOLL INC",
-   "price": 13.47,
-   "market_cap": 926733248,
+   "price": 13.73,
+   "market_cap": 944621120,
    "gross_margin": 39.4,
    "insider_pct": 4.7,
    "roe": 7.2,
@@ -4775,98 +4793,71 @@
   },
   "IART": {
    "name": "INTEGRA LIFESCIENCES HOLDING",
-   "price": 13.9,
-   "market_cap": 1081433600,
+   "price": 13.6,
+   "market_cap": 1058093312,
    "gross_margin": 55.5,
    "insider_pct": 14.4,
    "roe": 1.2,
    "debt_ebitda": 6.3
   },
-  "SCSC": {
-   "name": "SCANSOURCE INC",
-   "price": 45.84,
-   "market_cap": 931700288,
-   "gross_margin": 13.0,
-   "insider_pct": 2.4,
-   "roe": 7.4,
-   "debt_ebitda": 2.85
-  },
-  "PRSU": {
-   "name": "PURSUIT ATTRACTIONS AND HOSP",
-   "price": 47.99,
-   "market_cap": 1308613888,
-   "gross_margin": 92.6,
-   "insider_pct": 1.0,
-   "roe": 8.3,
-   "debt_ebitda": 1.08
-  },
-  "YELP": {
-   "name": "YELP INC",
-   "price": 17.96,
-   "market_cap": 978692352,
-   "gross_margin": 89.2,
-   "insider_pct": 6.5,
-   "roe": 17.3,
-   "debt_ebitda": 0.46
-  },
-  "CNXN": {
-   "name": "PC CONNECTION INC",
-   "price": 83.45,
-   "market_cap": 2106937984,
-   "gross_margin": 18.6,
-   "insider_pct": 57.0,
-   "roe": 10.9,
-   "debt_ebitda": 0.05
-  },
-  "AAT": {
-   "name": "AMERICAN ASSETS TRUST INC",
-   "price": 19.74,
-   "market_cap": 1531509120,
-   "gross_margin": 62.2,
-   "insider_pct": 2.1,
-   "roe": 2.6,
-   "debt_ebitda": 7.31
-  },
   "APOG": {
    "name": "APOGEE ENTERPRISES INC",
-   "price": 43.275,
-   "market_cap": 904257152,
+   "price": 43.23,
+   "market_cap": 903316800,
    "gross_margin": 23.5,
    "insider_pct": 2.7,
    "roe": 13.1,
    "debt_ebitda": 2.38
   },
-  "GT": {
-   "name": "GOODYEAR TIRE + RUBBER CO",
-   "price": 2.94,
-   "market_cap": 846580288,
-   "gross_margin": 17.5,
-   "insider_pct": 4.1,
-   "roe": -19.9,
-   "debt_ebitda": 8.91
-  },
-  "UPWK": {
-   "name": "UPWORK INC",
-   "price": 7.01,
-   "market_cap": 881697728,
-   "gross_margin": 77.0,
-   "insider_pct": 5.0,
-   "roe": 16.3,
-   "debt_ebitda": 0.11
+  "YELP": {
+   "name": "YELP INC",
+   "price": 17.78,
+   "market_cap": 968883712,
+   "gross_margin": 89.2,
+   "insider_pct": 6.5,
+   "roe": 17.3,
+   "debt_ebitda": 0.46
   },
   "GSHD": {
    "name": "GOOSEHEAD INSURANCE INC  A",
-   "price": 37.91,
-   "market_cap": 1354834816,
+   "price": 37.29,
+   "market_cap": 1332677248,
    "gross_margin": 49.8,
    "insider_pct": 3.5,
    "roe": null,
    "debt_ebitda": 3.31
   },
+  "NSSC": {
+   "name": "NAPCO SECURITY TECHNOLOGIES",
+   "price": 31.18,
+   "market_cap": 1115259904,
+   "gross_margin": 59.5,
+   "insider_pct": 2.2,
+   "roe": 23.4,
+   "debt_ebitda": 0.08
+  },
+  "GBX": {
+   "name": "GREENBRIER COMPANIES INC",
+   "price": 32.98,
+   "market_cap": 1023815104,
+   "gross_margin": 13.6,
+   "insider_pct": 2.1,
+   "roe": 4.7,
+   "debt_ebitda": 8.13
+  },
+  "UPWK": {
+   "name": "UPWORK INC",
+   "price": 6.9,
+   "market_cap": 867862272,
+   "gross_margin": 77.0,
+   "insider_pct": 5.0,
+   "roe": 16.3,
+   "debt_ebitda": 0.11
+  },
   "UVV": {
    "name": "UNIVERSAL CORP/VA",
-   "price": 35.5,
-   "market_cap": 884908800,
+   "price": 35.43,
+   "market_cap": 883163904,
    "gross_margin": 17.1,
    "insider_pct": 2.3,
    "roe": 1.1,
@@ -4874,98 +4865,125 @@
   },
   "LZB": {
    "name": "LA Z BOY INC",
-   "price": 22.42,
-   "market_cap": 873208576,
+   "price": 22.12,
+   "market_cap": 861524288,
    "gross_margin": 45.3,
    "insider_pct": 2.8,
    "roe": 6.9,
    "debt_ebitda": 2.97
   },
-  "SMP": {
-   "name": "STANDARD MOTOR PRODS",
-   "price": 41.2,
-   "market_cap": 920482688,
-   "gross_margin": 32.0,
-   "insider_pct": 5.0,
-   "roe": 12.9,
-   "debt_ebitda": 2.39
-  },
   "XPEL": {
    "name": "XPEL INC",
-   "price": 35.53,
-   "market_cap": 977675328,
+   "price": 35.03,
+   "market_cap": 963916928,
    "gross_margin": 43.6,
    "insider_pct": 9.5,
    "roe": 19.5,
    "debt_ebitda": 0.74
   },
-  "ASTE": {
-   "name": "ASTEC INDUSTRIES INC",
-   "price": 36.87,
-   "market_cap": 849607168,
-   "gross_margin": 25.8,
-   "insider_pct": 1.2,
-   "roe": 1.7,
-   "debt_ebitda": 2.89
-  },
-  "CRK": {
-   "name": "COMSTOCK RESOURCES INC",
-   "price": 10.22,
-   "market_cap": 3000731648,
-   "gross_margin": 59.3,
-   "insider_pct": 73.5,
-   "roe": 15.1,
-   "debt_ebitda": 3.03
-  },
-  "CPF": {
-   "name": "CENTRAL PACIFIC FINANCIAL CO",
-   "price": 32.94,
-   "market_cap": 838115008,
-   "gross_margin": 0.0,
-   "insider_pct": 1.9,
-   "roe": 14.9,
-   "debt_ebitda": null
+  "SMP": {
+   "name": "STANDARD MOTOR PRODS",
+   "price": 41.29,
+   "market_cap": 922493440,
+   "gross_margin": 32.0,
+   "insider_pct": 5.0,
+   "roe": 12.9,
+   "debt_ebitda": 2.39
   },
   "TRIP": {
    "name": "TRIPADVISOR INC",
-   "price": 7.44,
-   "market_cap": 865853248,
+   "price": 7.23,
+   "market_cap": 841413888,
    "gross_margin": 64.2,
    "insider_pct": 1.4,
    "roe": -68.4,
    "debt_ebitda": 11.76
   },
-  "AHCO": {
-   "name": "ADAPTHEALTH CORP",
-   "price": 7.75,
-   "market_cap": 1058071424,
-   "gross_margin": 18.2,
-   "insider_pct": 8.3,
-   "roe": -28.4,
-   "debt_ebitda": 3.55
-  },
   "DMC": {
    "name": "DEL MONTE CORP",
-   "price": 26.37,
-   "market_cap": 1243283968,
+   "price": 26.39,
+   "market_cap": 1244226816,
    "gross_margin": 9.6,
    "insider_pct": 18.4,
    "roe": 4.1,
    "debt_ebitda": 2.77
   },
+  "ASTE": {
+   "name": "ASTEC INDUSTRIES INC",
+   "price": 36.55,
+   "market_cap": 842233344,
+   "gross_margin": 25.8,
+   "insider_pct": 1.2,
+   "roe": 1.7,
+   "debt_ebitda": 2.89
+  },
+  "GT": {
+   "name": "GOODYEAR TIRE + RUBBER CO",
+   "price": 2.95,
+   "market_cap": 849459840,
+   "gross_margin": 17.5,
+   "insider_pct": 4.1,
+   "roe": -19.9,
+   "debt_ebitda": 8.91
+  },
+  "CPF": {
+   "name": "CENTRAL PACIFIC FINANCIAL CO",
+   "price": 32.59,
+   "market_cap": 829209728,
+   "gross_margin": 0.0,
+   "insider_pct": 1.9,
+   "roe": 14.9,
+   "debt_ebitda": null
+  },
+  "EGBN": {
+   "name": "EAGLE BANCORP INC",
+   "price": 29.52,
+   "market_cap": 900145600,
+   "gross_margin": 0.0,
+   "insider_pct": 8.0,
+   "roe": 3.8,
+   "debt_ebitda": null
+  },
+  "AHCO": {
+   "name": "ADAPTHEALTH CORP",
+   "price": 7.8,
+   "market_cap": 1064897728,
+   "gross_margin": 18.2,
+   "insider_pct": 8.3,
+   "roe": -28.4,
+   "debt_ebitda": 3.55
+  },
   "HAFC": {
    "name": "HANMI FINANCIAL CORPORATION",
-   "price": 27.7,
-   "market_cap": 816771520,
+   "price": 27.57,
+   "market_cap": 812938304,
    "gross_margin": 0.0,
    "insider_pct": 2.2,
    "roe": 11.5,
    "debt_ebitda": null
   },
+  "CRK": {
+   "name": "COMSTOCK RESOURCES INC",
+   "price": 10.33,
+   "market_cap": 3033029120,
+   "gross_margin": 59.3,
+   "insider_pct": 73.5,
+   "roe": 15.1,
+   "debt_ebitda": 3.03
+  },
+  "SBSI": {
+   "name": "SOUTHSIDE BANCSHARES INC",
+   "price": 28.54,
+   "market_cap": 849959296,
+   "gross_margin": 0.0,
+   "insider_pct": 4.6,
+   "roe": 11.8,
+   "debt_ebitda": null
+  },
   "LQDT": {
    "name": "LIQUIDITY SERVICES INC",
-   "price": 34.07,
-   "market_cap": 1069376448,
+   "price": 33.95,
+   "market_cap": 1065609984,
    "gross_margin": 49.7,
    "insider_pct": 24.7,
    "roe": 16.5,
@@ -4973,107 +4991,89 @@
   },
   "COLL": {
    "name": "COLLEGIUM PHARMACEUTICAL INC",
-   "price": 26.15,
-   "market_cap": 812622336,
+   "price": 26.07,
+   "market_cap": 810136320,
    "gross_margin": 89.4,
    "insider_pct": 1.2,
    "roe": 13.4,
    "debt_ebitda": 2.88
   },
-  "FIZZ": {
-   "name": "NATIONAL BEVERAGE CORP",
-   "price": 33.72,
-   "market_cap": 3156600320,
-   "gross_margin": 34.6,
-   "insider_pct": 74.6,
-   "roe": 34.2,
-   "debt_ebitda": 0.24
-  },
-  "NPK": {
-   "name": "NATIONAL PRESTO INDS INC",
-   "price": 156.98,
-   "market_cap": 1120537984,
-   "gross_margin": 18.7,
-   "insider_pct": 26.1,
-   "roe": 14.2,
-   "debt_ebitda": 0.12
-  },
   "UAA": {
    "name": "UNDER ARMOUR INC CLASS A",
-   "price": 4.24,
-   "market_cap": 1821272960,
+   "price": 4.34,
+   "market_cap": 1864227712,
    "gross_margin": 45.5,
    "insider_pct": 10.6,
    "roe": -28.7,
    "debt_ebitda": 9.34
   },
-  "SBSI": {
-   "name": "SOUTHSIDE BANCSHARES INC",
-   "price": 28.65,
-   "market_cap": 853235200,
-   "gross_margin": 0.0,
-   "insider_pct": 4.6,
-   "roe": 11.8,
-   "debt_ebitda": null
-  },
-  "CFFN": {
-   "name": "CAPITOL FEDERAL FINANCIAL IN",
-   "price": 6.94,
-   "market_cap": 846942592,
-   "gross_margin": 0.0,
-   "insider_pct": 8.2,
-   "roe": 8.4,
-   "debt_ebitda": null
-  },
-  "EGBN": {
-   "name": "EAGLE BANCORP INC",
-   "price": 29.36,
-   "market_cap": 895266752,
-   "gross_margin": 0.0,
-   "insider_pct": 8.0,
-   "roe": 3.8,
-   "debt_ebitda": null
-  },
-  "TRST": {
-   "name": "TRUSTCO BANK CORP NY",
-   "price": 48.34,
-   "market_cap": 798950976,
-   "gross_margin": 0.0,
-   "insider_pct": 3.5,
-   "roe": 10.0,
-   "debt_ebitda": null
+  "NPK": {
+   "name": "NATIONAL PRESTO INDS INC",
+   "price": 156.26,
+   "market_cap": 1115398528,
+   "gross_margin": 18.7,
+   "insider_pct": 26.1,
+   "roe": 14.2,
+   "debt_ebitda": 0.12
   },
   "UNIT": {
    "name": "UNITI GROUP INC",
-   "price": 4.23,
-   "market_cap": 1027157440,
+   "price": 4.13,
+   "market_cap": 1002874752,
    "gross_margin": 57.6,
    "insider_pct": 1.9,
    "roe": -258.2,
    "debt_ebitda": 8.38
   },
-  "STAA": {
-   "name": "STAAR SURGICAL CO",
-   "price": 25.2,
-   "market_cap": 1265085952,
-   "gross_margin": 73.6,
-   "insider_pct": 0.9,
-   "roe": 0.1,
-   "debt_ebitda": 1.08
+  "CFFN": {
+   "name": "CAPITOL FEDERAL FINANCIAL IN",
+   "price": 6.93,
+   "market_cap": 845722176,
+   "gross_margin": 0.0,
+   "insider_pct": 8.2,
+   "roe": 8.4,
+   "debt_ebitda": null
+  },
+  "FIZZ": {
+   "name": "NATIONAL BEVERAGE CORP",
+   "price": 34.11,
+   "market_cap": 3193108992,
+   "gross_margin": 34.6,
+   "insider_pct": 74.6,
+   "roe": 34.2,
+   "debt_ebitda": 0.24
+  },
+  "TRST": {
+   "name": "TRUSTCO BANK CORP NY",
+   "price": 48.14,
+   "market_cap": 795645376,
+   "gross_margin": 0.0,
+   "insider_pct": 3.5,
+   "roe": 10.0,
+   "debt_ebitda": null
   },
   "PAHC": {
    "name": "PHIBRO ANIMAL HEALTH CORP A",
-   "price": 36.37,
-   "market_cap": 1476680320,
+   "price": 35.67,
+   "market_cap": 1448259200,
    "gross_margin": 33.2,
    "insider_pct": 0.9,
    "roe": 28.2,
    "debt_ebitda": 3.24
   },
+  "STAA": {
+   "name": "STAAR SURGICAL CO",
+   "price": 23.84,
+   "market_cap": 1196811392,
+   "gross_margin": 73.6,
+   "insider_pct": 0.9,
+   "roe": 0.1,
+   "debt_ebitda": 1.08
+  },
   "ADIG": {
    "name": "ADI GLOBAL DISTRIB",
-   "price": 10.54,
-   "market_cap": 801062656,
+   "price": 10.37,
+   "market_cap": 788142336,
    "gross_margin": 21.2,
    "insider_pct": 0.1,
    "roe": null,
@@ -5081,53 +5081,71 @@
   },
   "ROCK": {
    "name": "GIBRALTAR INDUSTRIES INC",
-   "price": 24.49,
-   "market_cap": 727510080,
+   "price": 24.24,
+   "market_cap": 720083456,
    "gross_margin": 24.8,
    "insider_pct": 1.0,
    "roe": 5.1,
    "debt_ebitda": 6.16
   },
-  "NX": {
-   "name": "QUANEX BUILDING PRODUCTS",
-   "price": 15.69,
-   "market_cap": 719421888,
-   "gross_margin": 26.6,
-   "insider_pct": 1.6,
-   "roe": 6.7,
-   "debt_ebitda": 3.97
-  },
-  "WINA": {
-   "name": "WINMARK CORP",
-   "price": 238.61,
-   "market_cap": 849259520,
-   "gross_margin": 92.4,
-   "insider_pct": 17.3,
-   "roe": null,
-   "debt_ebitda": 1.13
-  },
   "JBGS": {
    "name": "JBG SMITH PROPERTIES",
-   "price": 12.46,
-   "market_cap": 949918336,
+   "price": 12.49,
+   "market_cap": 952205440,
    "gross_margin": 49.1,
    "insider_pct": 0.5,
    "roe": -15.6,
    "debt_ebitda": 13.13
   },
+  "TR": {
+   "name": "TOOTSIE ROLL INDS",
+   "price": 34.21,
+   "market_cap": 2556450816,
+   "gross_margin": 33.8,
+   "insider_pct": 58.0,
+   "roe": 8.9,
+   "debt_ebitda": 0.16
+  },
+  "WINA": {
+   "name": "WINMARK CORP",
+   "price": 240.18,
+   "market_cap": 854847424,
+   "gross_margin": 92.4,
+   "insider_pct": 17.3,
+   "roe": null,
+   "debt_ebitda": 1.13
+  },
+  "NX": {
+   "name": "QUANEX BUILDING PRODUCTS",
+   "price": 15.62,
+   "market_cap": 716212224,
+   "gross_margin": 26.6,
+   "insider_pct": 1.6,
+   "roe": 6.7,
+   "debt_ebitda": 3.97
+  },
   "CXM": {
    "name": "SPRINKLR INC A",
-   "price": 5.87,
-   "market_cap": 1366651008,
+   "price": 5.88,
+   "market_cap": 1368979328,
    "gross_margin": 65.4,
    "insider_pct": 7.7,
    "roe": 4.8,
    "debt_ebitda": 0.8
   },
+  "SAH": {
+   "name": "SONIC AUTOMOTIVE INC CLASS A",
+   "price": 58.87,
+   "market_cap": 1861239936,
+   "gross_margin": 15.7,
+   "insider_pct": 39.3,
+   "roe": 19.4,
+   "debt_ebitda": 7.36
+  },
   "LGIH": {
    "name": "LGI HOMES INC",
-   "price": 33.75,
-   "market_cap": 785374592,
+   "price": 32.99,
+   "market_cap": 767689152,
    "gross_margin": 19.3,
    "insider_pct": 12.7,
    "roe": 3.4,
@@ -5135,44 +5153,17 @@
   },
   "EIG": {
    "name": "EMPLOYERS HOLDINGS INC",
-   "price": 39.82,
-   "market_cap": 698341632,
+   "price": 39.81,
+   "market_cap": 698166336,
    "gross_margin": 4.6,
    "insider_pct": 2.5,
    "roe": 3.0,
    "debt_ebitda": 3.23
   },
-  "PMT": {
-   "name": "PENNYMAC MORTGAGE INVESTMENT",
-   "price": 7.89,
-   "market_cap": 688026624,
-   "gross_margin": 70.1,
-   "insider_pct": 1.1,
-   "roe": 4.5,
-   "debt_ebitda": null
-  },
-  "SAH": {
-   "name": "SONIC AUTOMOTIVE INC CLASS A",
-   "price": 59.11,
-   "market_cap": 1868827776,
-   "gross_margin": 15.7,
-   "insider_pct": 39.3,
-   "roe": 19.4,
-   "debt_ebitda": 7.36
-  },
-  "FOXF": {
-   "name": "FOX FACTORY HOLDING CORP",
-   "price": 16.3,
-   "market_cap": 685119872,
-   "gross_margin": 29.8,
-   "insider_pct": 1.5,
-   "roe": -53.7,
-   "debt_ebitda": 2.79
-  },
   "FG": {
    "name": "F+G ANNUITIES + LIFE INC",
-   "price": 19.48,
-   "market_cap": 2550793472,
+   "price": 19.5,
+   "market_cap": 2553412352,
    "gross_margin": 46.9,
    "insider_pct": 3.5,
    "roe": 22.2,
@@ -5180,26 +5171,53 @@
   },
   "MRTN": {
    "name": "MARTEN TRANSPORT LTD",
-   "price": 11.83,
-   "market_cap": 965199488,
+   "price": 11.63,
+   "market_cap": 948881664,
    "gross_margin": 22.3,
    "insider_pct": 29.3,
    "roe": 1.7,
    "debt_ebitda": 0.0
   },
-  "TR": {
-   "name": "TOOTSIE ROLL INDS",
-   "price": 34.36,
-   "market_cap": 2567660288,
-   "gross_margin": 33.8,
-   "insider_pct": 58.0,
-   "roe": 8.9,
-   "debt_ebitda": 0.16
+  "FOXF": {
+   "name": "FOX FACTORY HOLDING CORP",
+   "price": 16.34,
+   "market_cap": 686801216,
+   "gross_margin": 29.8,
+   "insider_pct": 1.5,
+   "roe": -53.7,
+   "debt_ebitda": 2.79
+  },
+  "RUSHB": {
+   "name": "RUSH ENTERPRISES INC   CL B",
+   "price": 50.33,
+   "market_cap": 5847401472,
+   "gross_margin": 19.4,
+   "insider_pct": 49.4,
+   "roe": 12.0,
+   "debt_ebitda": 2.31
+  },
+  "VRTS": {
+   "name": "VIRTUS INVESTMENT PARTNERS",
+   "price": 101.34,
+   "market_cap": 664786816,
+   "gross_margin": 40.8,
+   "insider_pct": 6.5,
+   "roe": 9.6,
+   "debt_ebitda": 2.6
+  },
+  "AOSL": {
+   "name": "ALPHA + OMEGA SEMICONDUCTOR",
+   "price": 24.13,
+   "market_cap": 731486464,
+   "gross_margin": 22.6,
+   "insider_pct": 17.1,
+   "roe": -5.7,
+   "debt_ebitda": 2.58
   },
   "OI": {
    "name": "O I GLASS INC",
-   "price": 4.33,
-   "market_cap": 666572480,
+   "price": 4.29,
+   "market_cap": 660414720,
    "gross_margin": 13.2,
    "insider_pct": 1.3,
    "roe": -116.7,
@@ -5207,80 +5225,62 @@
   },
   "WGO": {
    "name": "WINNEBAGO INDUSTRIES",
-   "price": 23.75,
-   "market_cap": 676686272,
+   "price": 23.82,
+   "market_cap": 678680704,
    "gross_margin": 12.7,
    "insider_pct": 3.8,
    "roe": 1.8,
    "debt_ebitda": 4.34
   },
-  "VRTS": {
-   "name": "VIRTUS INVESTMENT PARTNERS",
-   "price": 100.94,
-   "market_cap": 662162880,
-   "gross_margin": 40.8,
-   "insider_pct": 6.5,
-   "roe": 9.6,
-   "debt_ebitda": 2.6
-  },
-  "RUSHB": {
-   "name": "RUSH ENTERPRISES INC   CL B",
-   "price": 51.11,
-   "market_cap": 5938022400,
-   "gross_margin": 19.4,
-   "insider_pct": 49.4,
-   "roe": 12.0,
-   "debt_ebitda": 2.31
-  },
-  "HSTM": {
-   "name": "HEALTHSTREAM INC",
-   "price": 25.1,
-   "market_cap": 768887488,
-   "gross_margin": 64.7,
-   "insider_pct": 28.1,
-   "roe": 5.5,
-   "debt_ebitda": 0.29
-  },
   "MTUS": {
    "name": "METALLUS INC",
-   "price": 17.1,
-   "market_cap": 705527168,
+   "price": 17.25,
+   "market_cap": 711715968,
    "gross_margin": 8.1,
    "insider_pct": 14.4,
    "roe": 3.4,
    "debt_ebitda": 0.17
   },
+  "HSTM": {
+   "name": "HEALTHSTREAM INC",
+   "price": 25.23,
+   "market_cap": 772869760,
+   "gross_margin": 64.7,
+   "insider_pct": 28.1,
+   "roe": 5.5,
+   "debt_ebitda": 0.29
+  },
+  "GTM": {
+   "name": "ZOOMINFO TECHNOLOGIES INC",
+   "price": 2.53,
+   "market_cap": 742408512,
+   "gross_margin": 86.2,
+   "insider_pct": 13.1,
+   "roe": -48.5,
+   "debt_ebitda": 4.68
+  },
+  "PMT": {
+   "name": "PENNYMAC MORTGAGE INVESTMENT",
+   "price": 7.9,
+   "market_cap": 688898624,
+   "gross_margin": 70.1,
+   "insider_pct": 1.1,
+   "roe": 4.5,
+   "debt_ebitda": null
+  },
   "PRKS": {
    "name": "UNITED PARKS + RESORTS INC",
-   "price": 31.57,
-   "market_cap": 1434452736,
+   "price": 31.38,
+   "market_cap": 1425819648,
    "gross_margin": 46.0,
    "insider_pct": 2.6,
    "roe": null,
    "debt_ebitda": 4.76
   },
-  "CRSR": {
-   "name": "CORSAIR GAMING INC",
-   "price": 11.29,
-   "market_cap": 1233454592,
-   "gross_margin": 30.4,
-   "insider_pct": 3.7,
-   "roe": 7.1,
-   "debt_ebitda": 2.23
-  },
-  "AOSL": {
-   "name": "ALPHA + OMEGA SEMICONDUCTOR",
-   "price": 24.685,
-   "market_cap": 748310976,
-   "gross_margin": 22.6,
-   "insider_pct": 17.1,
-   "roe": -5.7,
-   "debt_ebitda": 2.58
-  },
   "PZZA": {
    "name": "PAPA JOHN S INTL INC",
-   "price": 16.85,
-   "market_cap": 555095296,
+   "price": 16.82,
+   "market_cap": 554107008,
    "gross_margin": 20.5,
    "insider_pct": 6.7,
    "roe": null,
@@ -5288,26 +5288,35 @@
   },
   "SABR": {
    "name": "SABRE CORP",
-   "price": 1.62,
-   "market_cap": 654137728,
+   "price": 1.61,
+   "market_cap": 650099840,
    "gross_margin": 56.7,
    "insider_pct": 17.4,
    "roe": null,
    "debt_ebitda": 10.07
   },
-  "GTM": {
-   "name": "ZOOMINFO TECHNOLOGIES INC",
-   "price": 2.34,
-   "market_cap": 686654528,
-   "gross_margin": 86.2,
-   "insider_pct": 13.1,
-   "roe": -48.5,
-   "debt_ebitda": 4.68
+  "CRSR": {
+   "name": "CORSAIR GAMING INC",
+   "price": 11.33,
+   "market_cap": 1237824640,
+   "gross_margin": 30.4,
+   "insider_pct": 3.7,
+   "roe": 7.1,
+   "debt_ebitda": 2.23
+  },
+  "AESI": {
+   "name": "ATLAS ENERGY SOLUTIONS INC",
+   "price": 6.02,
+   "market_cap": 754051968,
+   "gross_margin": 22.1,
+   "insider_pct": 33.2,
+   "roe": -12.1,
+   "debt_ebitda": 10.41
   },
   "SCHL": {
    "name": "SCHOLASTIC CORP",
-   "price": 33.81,
-   "market_cap": 526668096,
+   "price": 33.94,
+   "market_cap": 528693088,
    "gross_margin": 55.8,
    "insider_pct": 35.5,
    "roe": 8.3,
@@ -5315,53 +5324,26 @@
   },
   "JBSS": {
    "name": "JOHN B. SANFILIPPO + SON INC",
-   "price": 57.04,
-   "market_cap": 666996160,
+   "price": 57.8,
+   "market_cap": 675883200,
    "gross_margin": 17.7,
    "insider_pct": 2.3,
    "roe": 15.4,
    "debt_ebitda": 1.41
   },
-  "AESI": {
-   "name": "ATLAS ENERGY SOLUTIONS INC",
-   "price": 6.19,
-   "market_cap": 775345792,
-   "gross_margin": 22.1,
-   "insider_pct": 33.2,
-   "roe": -12.1,
-   "debt_ebitda": 10.41
-  },
   "RES": {
    "name": "RPC INC",
-   "price": 5.56,
-   "market_cap": 1231948928,
+   "price": 5.63,
+   "market_cap": 1247459072,
    "gross_margin": 23.3,
    "insider_pct": 57.7,
    "roe": -3.0,
    "debt_ebitda": 0.23
   },
-  "MMI": {
-   "name": "MARCUS + MILLICHAP INC",
-   "price": 21.96,
-   "market_cap": 833419200,
-   "gross_margin": 37.3,
-   "insider_pct": 3.8,
-   "roe": 2.6,
-   "debt_ebitda": 3.38
-  },
-  "HTLD": {
-   "name": "HEARTLAND EXPRESS INC",
-   "price": 10.04,
-   "market_cap": 772684992,
-   "gross_margin": 27.5,
-   "insider_pct": 56.0,
-   "roe": -1.7,
-   "debt_ebitda": 1.2
-  },
   "UA": {
    "name": "UNDER ARMOUR INC CLASS C",
-   "price": 4.05,
-   "market_cap": 1739659520,
+   "price": 4.17,
+   "market_cap": 1791204864,
    "gross_margin": 45.5,
    "insider_pct": 11.5,
    "roe": -28.7,
@@ -5369,35 +5351,44 @@
   },
   "LZ": {
    "name": "LEGALZOOMCOM INC",
-   "price": 4.15,
-   "market_cap": 685410560,
+   "price": 4.05,
+   "market_cap": 668894656,
    "gross_margin": 67.6,
    "insider_pct": 5.2,
    "roe": 12.1,
    "debt_ebitda": 0.24
   },
-  "SAFE": {
-   "name": "SAFEHOLD INC",
-   "price": 8.89,
-   "market_cap": 622179648,
-   "gross_margin": 90.2,
-   "insider_pct": 22.8,
-   "roe": 4.7,
-   "debt_ebitda": 13.66
+  "HTLD": {
+   "name": "HEARTLAND EXPRESS INC",
+   "price": 10.01,
+   "market_cap": 770376192,
+   "gross_margin": 27.5,
+   "insider_pct": 56.0,
+   "roe": -1.7,
+   "debt_ebitda": 1.2
   },
   "BFS": {
    "name": "SAUL CENTERS INC",
-   "price": 28.02,
-   "market_cap": 976384128,
+   "price": 28.13,
+   "market_cap": 980217152,
    "gross_margin": 70.1,
    "insider_pct": 46.6,
    "roe": 9.3,
    "debt_ebitda": 8.81
   },
+  "SAFE": {
+   "name": "SAFEHOLD INC",
+   "price": 8.46,
+   "market_cap": 592085440,
+   "gross_margin": 90.2,
+   "insider_pct": 22.8,
+   "roe": 4.7,
+   "debt_ebitda": 13.66
+  },
   "WRLD": {
    "name": "WORLD ACCEPTANCE CORP",
-   "price": 124.11,
-   "market_cap": 550534208,
+   "price": 112.62,
+   "market_cap": 499566240,
    "gross_margin": 70.1,
    "insider_pct": 18.6,
    "roe": 13.9,
@@ -5405,17 +5396,26 @@
   },
   "CENT": {
    "name": "CENTRAL GARDEN + PET CO",
-   "price": 35.09,
-   "market_cap": 2200793088,
+   "price": 34.68,
+   "market_cap": 2175078400,
    "gross_margin": 33.6,
    "insider_pct": 16.0,
    "roe": 11.2,
    "debt_ebitda": 3.83
   },
+  "MMI": {
+   "name": "MARCUS + MILLICHAP INC",
+   "price": 21.81,
+   "market_cap": 827726464,
+   "gross_margin": 37.3,
+   "insider_pct": 3.8,
+   "roe": 2.6,
+   "debt_ebitda": 3.38
+  },
   "DFH": {
    "name": "DREAM FINDERS HOMES INC   A",
-   "price": 6.55,
-   "market_cap": 593005056,
+   "price": 6.49,
+   "market_cap": 587572928,
    "gross_margin": 19.4,
    "insider_pct": 20.2,
    "roe": 6.6,
