@@ -12166,7 +12166,7 @@ def _fetch_optical_vs_semi(period: str = "1y") -> dict:
     all_tickers     = optical_tickers + semi_tickers + genai_tickers
 
     try:
-        raw = yf.download(all_tickers, period=period, auto_adjust=True, progress=False)
+        raw = yf.download(all_tickers, period="2y" if period == "since_ant" else period, auto_adjust=True, progress=False)
     except Exception:
         return {}
 
@@ -12181,6 +12181,11 @@ def _fetch_optical_vs_semi(period: str = "1y") -> dict:
         return {}
     # 休場日・欠損日を前日値で補完（等加重平均の急変を防ぐ）
     close = close.ffill()
+    # 「Anthropic上場後」: 上場初日の終値を、全銘柄共通の起点（100）にする
+    if period == "since_ant":
+        if "ANT" not in close.columns:
+            return {}
+        close = close.loc[close["ANT"].first_valid_index():]
 
     # 正規化（period 最初の有効行を 100 とする）
     first_valid = close.bfill().iloc[0]
@@ -13123,7 +13128,7 @@ def render_optical_vs_semi():
 
     col_period, col_view = st.columns([3, 1])
     with col_period:
-        period_map = {"1ヶ月": "1mo", "3ヶ月": "3mo", "6ヶ月": "6mo", "1年": "1y", "2年": "2y", "5年": "5y"}
+        period_map = {"1ヶ月": "1mo", "3ヶ月": "3mo", "6ヶ月": "6mo", "1年": "1y", "2年": "2y", "5年": "5y", "Anthropic上場後": "since_ant"}
         period_lbl = st.radio("期間", list(period_map.keys()), index=3, horizontal=True, key="optsemi_period")
         period = period_map[period_lbl]
     with col_view:
