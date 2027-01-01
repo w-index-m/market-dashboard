@@ -1,6 +1,102 @@
 {
- "updated_at": "2026-12-31T01:58:57Z",
+ "updated_at": "2027-01-01T02:12:21Z",
  "items": [
+  {
+   "date": "2026-12-31",
+   "title": "Stock Market Today, Dec. 31: Nvidia Ends 2026 Down Amid AI Chip Probe Fallout",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-today-dec-31-nvidia-ends-2026-down-amid-ai-chip-probe-fallout/?.tsrc=rss",
+   "source": "Yahoo NVDA"
+  },
+  {
+   "date": "2026-12-31",
+   "title": "Chip Stocks Trade as if Earnings Will “Actually Go Negative,” per Cameron Dawson. Nvidia’s Estimates Say They’ll More Than Double",
+   "url": "https://www.tikr.com/blog/chip-stocks-trade-as-if-earnings-will-actually-go-negative-per-cameron-dawson-nvidias-estimates-say-theyll-more-than-double?ref=yahoofinance&tlnk=yf-261231-7hj9v247&.tsrc=rss",
+   "source": "Yahoo MU"
+  },
+  {
+   "date": "2026-12-31",
+   "title": "Markets wrap up trading year, restaurant bankruptcies surge in 2026",
+   "url": "https://finance.yahoo.com/video/markets-wrap-up-trading-year-restaurant-bankruptcies-surge-in-2026-150521008.html?.tsrc=rss",
+   "source": "Yahoo MU"
+  },
+  {
+   "date": "2026-12-31",
+   "title": "NVIDIA Is Down 27% in 2026 as the Megaspeed Chip Probe Hangs Over the Stock. What Will It Take to Get NVDA Stock Back to $175?",
+   "url": "https://247wallst.com/investing/2026/12/31/nvidia-is-down-27-in-2026-as-the-megaspeed-chip-probe-hangs-over-the-stock-what-will-it-take-to-get-nvda-stock-back-to-175/?.tsrc=rss",
+   "source": "Yahoo AMD"
+  },
+  {
+   "date": "2026-12-31",
+   "title": "Broadcom Is Only Up 13% in 2026, but Its Adjusted Earnings Grew 72%. Time to Buy?",
+   "url": "https://www.tikr.com/blog/broadcom-is-only-up-13-in-2026-but-its-adjusted-earnings-grew-72-time-to-buy?ref=yahoofinance&tlnk=yf-261231-mhm5cx4x&.tsrc=rss",
+   "source": "Yahoo AMD"
+  },
+  {
+   "date": "2026-12-31",
+   "title": "Marvell (MRVL) Up 2.6% Since Last Earnings Report: Can It Continue?",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/marvell-mrvl-2-6-since-153004021.html?.tsrc=rss",
+   "source": "Yahoo MRVL"
+  },
+  {
+   "date": "2026-12-31",
+   "title": "Gary Gensler on IPO Market Outlook for 2027",
+   "url": "https://finance.yahoo.com/video/gary-gensler-ipo-market-outlook-205319926.html?.tsrc=rss",
+   "source": "Yahoo ANT"
+  },
+  {
+   "date": "2026-12-31",
+   "title": "The Fund Liquidated Microsoft Corporation (MSFT) Following Concerns Over Aggressive Data Center Capex Accounting",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/fund-liquidated-following-concerns-over-174138961.html?.tsrc=rss",
+   "source": "Yahoo MSFT"
+  },
+  {
+   "date": "2026-12-31",
+   "title": "Palantir Stock Just Hit a Record High. Here's the Big Software Stock I Think Has an Easier 2027 Ahead.",
+   "url": "https://www.fool.com/investing/2026/12/31/palantir-stock-just-hit-a-record-high-here-s-the-big-software-stock-i-think-has-an-easier-2027-ahead/?.tsrc=rss",
+   "source": "Yahoo MSFT"
+  },
+  {
+   "date": "2026-12-31",
+   "title": "Trump hikes Canada auto tariffs to 35%",
+   "url": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
+   "source": "CNBC"
+  },
+  {
+   "date": "2026-12-31",
+   "title": "Copper prices jump the most since July 2025 after Trump’s 15% tariff",
+   "url": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html",
+   "source": "CNBC"
+  },
+  {
+   "date": "2026-12-31",
+   "title": "Crypto hack losses more than tripled to a record high in 2026 with overall theft at $10 billion",
+   "url": "https://www.cnbc.com/2026/12/31/crypto-hack-losses-2026.html",
+   "source": "CNBC"
+  },
+  {
+   "date": "2026-12-31",
+   "title": "Stocks Slide as Oil Surges on Fresh War Worries",
+   "url": "https://www.bloomberg.com/news/videos/2026-12-31/stocks-slide-as-oil-surges-on-fresh-war-worries-video",
+   "source": "Bloomberg"
+  },
+  {
+   "date": "2026-12-30",
+   "title": "Vertiv Is Down About 50% From Its High Even After Raising Guidance. Here's What It Needs to Show in 2027.",
+   "url": "https://www.fool.com/investing/2026/12/30/vertiv-is-down-about-50-from-its-high-even-after-raising-guidance-heres-what-it-needs-to-show-in-2027/?.tsrc=rss",
+   "source": "Yahoo VRT"
+  },
+  {
+   "date": "2026-12-30",
+   "title": "Restaurant bankruptcies hit record high in 2026",
+   "url": "https://www.cnbc.com/2026/12/30/restaurant-bankruptcies-2026.html",
+   "source": "CNBC"
+  },
+  {
+   "date": "2026-12-30",
+   "title": "Stocks Slide as Oil Surges on Fresh War Worries: Markets Wrap",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-30/stock-market-today-dow-s-p-live-updates",
+   "source": "Bloomberg"
+  },
   {
    "date": "2026-12-30",
    "title": "Google's Quiet AI Chip Surge Puts Nvidia Stock on Alert",
@@ -27,12 +123,6 @@
   },
   {
    "date": "2026-12-30",
-   "title": "Vertiv Is Down About 50% From Its High Even After Raising Guidance. Here's What It Needs to Show in 2027.",
-   "url": "https://www.fool.com/investing/2026/12/30/vertiv-is-down-about-50-from-its-high-even-after-raising-guidance-heres-what-it-needs-to-show-in-2027/?.tsrc=rss",
-   "source": "Yahoo VRT"
-  },
-  {
-   "date": "2026-12-30",
    "title": "Wall Street Just Had Its Biggest IPO Year Ever. But Two Companies Are Masking a 38% Collapse In Listings.",
    "url": "https://www.ibtimes.com/spacex-anthropic-drive-record-us-ipo-fundraising-3811430?.tsrc=rss",
    "source": "Yahoo ANT"
@@ -42,12 +132,6 @@
    "title": "Tokenized Stocks Surge Nearly Eightfold as Crypto Enters a Second Era, Blockworks Co-Founder Says",
    "url": "https://www.cryptoprowl.com/releases/tokenized-stocks-surge-nearly-eightfold-as-crypto-enters-a-second-era-blockworks-co-founder-says-8576?.tsrc=rss",
    "source": "Yahoo ANT"
-  },
-  {
-   "date": "2026-12-30",
-   "title": "Restaurant bankruptcies hit record high in 2026",
-   "url": "https://www.cnbc.com/2026/12/30/restaurant-bankruptcies-2026.html",
-   "source": "CNBC"
   },
   {
    "date": "2026-12-30",
@@ -276,90 +360,6 @@
    "title": "Opinion: Micron Is 2026’s Most Beaten-Down Top-Quality High-Growth Name, Investor Says. The $1,600 Math Only Needs Earnings to Hold",
    "url": "https://www.tikr.com/blog/opinion-micron-is-2026s-most-beaten-down-top-quality-high-growth-name-investor-says-the-1600-math-only-needs-earnings-to-hold?ref=yahoofinance&tlnk=yf-261226-68hc2gvm&.tsrc=rss",
    "source": "Yahoo MU"
-  },
-  {
-   "date": "2026-12-26",
-   "title": "Hyperscaler Profits Are “Flowing Into the Microns and the Sandisks,” per Josh Brown. Their Capex Plans Are the Real Guidance",
-   "url": "https://www.tikr.com/blog/hyperscaler-profits-are-flowing-into-the-microns-and-the-sandisks-per-josh-brown-their-capex-plans-are-the-real-guidance?ref=yahoofinance&tlnk=yf-261226-j2h5j69g&.tsrc=rss",
-   "source": "Yahoo MU"
-  },
-  {
-   "date": "2026-12-26",
-   "title": "Micron's Stock Fell After Earnings. Here's Why It Could Be a Buying Opportunity.",
-   "url": "https://www.fool.com/investing/2026/12/26/micron-s-stock-fell-after-earnings-here-s-why-it-could-be-a-buying-opportunity/?.tsrc=rss",
-   "source": "Yahoo MU"
-  },
-  {
-   "date": "2026-12-26",
-   "title": "A Trump White House Veteran Bought Anthropic Stock at the IPO and Nearly Doubled His Money",
-   "url": "https://247wallst.com/investing/2026/12/26/a-trump-white-house-veteran-bought-anthropic-stock-at-the-ipo-and-nearly-doubled-his-money/?.tsrc=rss",
-   "source": "Yahoo ANT"
-  },
-  {
-   "date": "2026-12-26",
-   "title": "Bought Anthropic at Its $83 IPO Price? Here's What Wall Street Thinks the AI Stock Will Be Worth by the End of 2027.",
-   "url": "https://www.fool.com/investing/2026/12/26/bought-anthropic-at-its-usd83-ipo-price-here-s-what-wall-street-thinks-the-ai-stock-will-be-worth-by-the-end-of-2027/?.tsrc=rss",
-   "source": "Yahoo ANT"
-  },
-  {
-   "date": "2026-12-26",
-   "title": "Nvidia Takes On Its Own Customers as Stock Plunges 41% From Peak",
-   "url": "https://beincrypto.com/nvidia-stock-huang-ai-models-customers/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-   "source": "Yahoo ANT"
-  },
-  {
-   "date": "2026-12-25",
-   "title": "Prediction: Nvidia Stock Will Make This Move After Its Next Earnings Report, According to History",
-   "url": "https://www.fool.com/investing/2026/12/25/prediction-nvidia-stock-will-make-this-move-after-its-next-earnings-report-according-to-history/?.tsrc=rss",
-   "source": "Yahoo NVDA"
-  },
-  {
-   "date": "2026-12-25",
-   "title": "Big Tech Nearly Doubled Its Capital Spending In 2026. Was The AI Gold Rush Worth It?",
-   "url": "https://www.ibtimes.com/big-tech-ai-spending-free-cash-flow-decline-3811203?.tsrc=rss",
-   "source": "Yahoo MSFT"
-  },
-  {
-   "date": "2026-12-25",
-   "title": "Opinion: AI’s Capex Boom Will Probably “Crest” by End of 2027, per Gary Gensler. That’s a Warning for Nvidia Holders",
-   "url": "https://www.tikr.com/blog/opinion-ais-capex-boom-will-probably-crest-by-end-of-2027-per-gary-gensler-thats-a-warning-for-nvidia-holders?ref=yahoofinance&tlnk=yf-261225-m3rw5mf8&.tsrc=rss",
-   "source": "Yahoo MSFT"
-  },
-  {
-   "date": "2026-12-24",
-   "title": "Trump Reportedly Backs Down From Veto Threat On Sweeping Chip Export Bill: Rare-Earth Stocks Rebound",
-   "url": "https://stocktwits.com/news-articles/markets/equity/trump-reportedly-backs-down-from-veto-threat-on-sweeping-chip-export-bill-rare-earth-stocks-rebound/cNdld1ARaJA?.tsrc=rss",
-   "source": "Yahoo MU"
-  },
-  {
-   "date": "2026-12-24",
-   "title": "A $90 Billion Computing Bill Could Push OpenAI Into Its IPO",
-   "url": "https://247wallst.com/investing/2026/12/24/a-90-billion-computing-bill-could-push-openai-into-its-ipo/?.tsrc=rss",
-   "source": "Yahoo ORCL"
-  },
-  {
-   "date": "2026-12-24",
-   "title": "Earnings Calendar and Analysis for This Week",
-   "url": "https://www.kiplinger.com/investing/stocks/17494/next-week-earnings-calendar-stocks?.tsrc=rss",
-   "source": "Yahoo ORCL"
-  },
-  {
-   "date": "2026-12-24",
-   "title": "Dan Ives Calls Chip Selloff Overdone Relative To AI Buildout Strength — Says Hyperscaler Capex Is The Next Catalyst",
-   "url": "https://stocktwits.com/news-articles/markets/equity/dan-ives-calls-chip-selloff-overdone-relative-to-ai-buildout-strength-says-hyperscaler-capex-is-the-next-catalyst/cNdlBc2RaJM?.tsrc=rss",
-   "source": "Yahoo NVDA"
-  },
-  {
-   "date": "2026-12-24",
-   "title": "3 Defense Stocks Retail Investors Are Watching After New AI Chip Export Controls",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/3-defense-stocks-retail-investors-221126055.html?.tsrc=rss",
-   "source": "Yahoo NVDA"
-  },
-  {
-   "date": "2026-12-24",
-   "title": "Should You Buy Main Street Capital Stock Nearly 14% Below Its Record High After Its Latest Dividend Raise?",
-   "url": "https://www.fool.com/investing/2026/12/24/should-you-buy-main-street-capital-stock-nearly-14-below-its-record-high-after-its-latest-dividend-raise/?.tsrc=rss",
-   "source": "Yahoo NVDA"
   }
  ]
 }
