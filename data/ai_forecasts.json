@@ -9212,7 +9212,33 @@
     "tnx": "up",
     "usdjpy": "down"
    },
-   "scenario": "米国金利上昇と日銀金融緩和継続で円安圧力が弱まり、米国株は利回り上昇でリスク資産が回復。"
+   "scenario": "米国金利上昇と日銀金融緩和継続で円安圧力が弱まり、米国株は利回り上昇でリスク資産が回復。",
+   "grade": {
+    "graded_on": "2027-01-01",
+    "actual_chg_pct": {
+     "sp500": -1.2,
+     "nikkei": 1.17,
+     "tnx": -0.24,
+     "usdjpy": 1.2
+    },
+    "hits": {
+     "sp500": false,
+     "nikkei": false,
+     "tnx": false,
+     "usdjpy": false
+    },
+    "baseline_hits": {
+     "sp500": false,
+     "nikkei": true,
+     "tnx": false,
+     "usdjpy": true
+    }
+   },
+   "judge": {
+    "verdict": "外れ",
+    "reason": "米利回り下落・円安加速でシナリオの「利回り上昇・円安圧力弱まり」矛盾。全ての要素不一致",
+    "judge_model": "Mistral (open-mistral-nemo)"
+   }
   },
   {
    "id": "2026-12-02-mistral",
@@ -9246,7 +9272,33 @@
     "tnx": "down",
     "usdjpy": "up"
    },
-   "scenario": "米利下げ期待強まり（Fedのテーパリング懸念）で長期金利低下、リスク資産回復。日米金利差縮小で円安が継続。日経は企業業績改善と米景気回復で上昇。"
+   "scenario": "米利下げ期待強まり（Fedのテーパリング懸念）で長期金利低下、リスク資産回復。日米金利差縮小で円安が継続。日経は企業業績改善と米景気回復で上昇。",
+   "grade": {
+    "graded_on": "2027-01-01",
+    "actual_chg_pct": {
+     "sp500": -1.2,
+     "nikkei": 1.17,
+     "tnx": -0.24,
+     "usdjpy": 1.2
+    },
+    "hits": {
+     "sp500": false,
+     "nikkei": true,
+     "tnx": true,
+     "usdjpy": true
+    },
+    "baseline_hits": {
+     "sp500": false,
+     "nikkei": true,
+     "tnx": false,
+     "usdjpy": true
+    }
+   },
+   "judge": {
+    "verdict": "外れ",
+    "reason": "S&Pが下落し、リスク資産全体の回復が示唆されていない",
+    "judge_model": "Groq (openai/gpt-oss-20b)"
+   }
   },
   {
    "id": "2026-12-02-openrouter",
@@ -9280,7 +9332,33 @@
     "tnx": "up",
     "usdjpy": "down"
    },
-   "scenario": "米国景気軟着でリスク資産は下落、日経も弱含み、金利は高止まり、円は一時高値"
+   "scenario": "米国景気軟着でリスク資産は下落、日経も弱含み、金利は高止まり、円は一時高値",
+   "grade": {
+    "graded_on": "2027-01-01",
+    "actual_chg_pct": {
+     "sp500": -1.2,
+     "nikkei": 1.17,
+     "tnx": -0.24,
+     "usdjpy": 1.2
+    },
+    "hits": {
+     "sp500": true,
+     "nikkei": false,
+     "tnx": false,
+     "usdjpy": false
+    },
+    "baseline_hits": {
+     "sp500": false,
+     "nikkei": true,
+     "tnx": false,
+     "usdjpy": true
+    }
+   },
+   "judge": {
+    "verdict": "一部当たり",
+    "reason": "S&P500のみ予想と一致し、他は逆転",
+    "judge_model": "Groq (openai/gpt-oss-20b)"
+   }
   },
   {
    "id": "2026-12-03-groq",
@@ -11185,7 +11263,109 @@
     "usdjpy": "down"
    },
    "scenario": "米長期金利上昇で株安、162円台で介入警戒感強まり円高進行"
+  },
+  {
+   "id": "2027-01-01-groq",
+   "date": "2027-01-01",
+   "model": "Groq (openai/gpt-oss-20b)",
+   "snapshot": {
+    "sp500": {
+     "value": 7265.61,
+     "chg20_pct": -1.83,
+     "date": "2026-12-31"
+    },
+    "nikkei": {
+     "value": 61060.461,
+     "chg20_pct": 0.71,
+     "date": "2026-12-30"
+    },
+    "tnx": {
+     "value": 5.2,
+     "chg20_pct": 2.44,
+     "date": "2026-12-31"
+    },
+    "usdjpy": {
+     "value": 162.864,
+     "chg20_pct": 1.42,
+     "date": "2027-01-01"
+    }
+   },
+   "calls": {
+    "sp500": "down",
+    "nikkei": "up",
+    "tnx": "up",
+    "usdjpy": "up"
+   },
+   "scenario": "米国金利上昇とインフレ懸念が続き、リスク資産は売られ、円は安全資産として買われる。"
+  },
+  {
+   "id": "2027-01-01-mistral",
+   "date": "2027-01-01",
+   "model": "Mistral (open-mistral-nemo)",
+   "snapshot": {
+    "sp500": {
+     "value": 7265.61,
+     "chg20_pct": -1.83,
+     "date": "2026-12-31"
+    },
+    "nikkei": {
+     "value": 61060.461,
+     "chg20_pct": 0.71,
+     "date": "2026-12-30"
+    },
+    "tnx": {
+     "value": 5.2,
+     "chg20_pct": 2.44,
+     "date": "2026-12-31"
+    },
+    "usdjpy": {
+     "value": 162.864,
+     "chg20_pct": 1.42,
+     "date": "2027-01-01"
+    }
+   },
+   "calls": {
+    "sp500": "down",
+    "nikkei": "down",
+    "tnx": "up",
+    "usdjpy": "up"
+   },
+   "scenario": "米利上げペースの不透明性と金融緩和期待の先延ばし、リスクオフ基調が続き、米国株・日経は下落。米長期金利はインフレ懸念で上昇、ドル円は米利上振るいと日本金融緩和の継続で円安が加速。"
+  },
+  {
+   "id": "2027-01-01-nvidia",
+   "date": "2027-01-01",
+   "model": "NVIDIA (nvidia/nemotron-3-ultra-550b-a55b)",
+   "snapshot": {
+    "sp500": {
+     "value": 7265.61,
+     "chg20_pct": -1.83,
+     "date": "2026-12-31"
+    },
+    "nikkei": {
+     "value": 61060.461,
+     "chg20_pct": 0.71,
+     "date": "2026-12-30"
+    },
+    "tnx": {
+     "value": 5.2,
+     "chg20_pct": 2.44,
+     "date": "2026-12-31"
+    },
+    "usdjpy": {
+     "value": 162.864,
+     "chg20_pct": 1.42,
+     "date": "2027-01-01"
+    }
+   },
+   "calls": {
+    "sp500": "down",
+    "nikkei": "down",
+    "tnx": "up",
+    "usdjpy": "down"
+   },
+   "scenario": "米長期金利上昇で株安、165円目前で日銀介入・円買い警戒で円高進行"
   }
  ],
- "updated_at": "2026-12-31T02:59:46Z"
+ "updated_at": "2027-01-01T03:06:20Z"
 }
